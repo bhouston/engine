@@ -98,6 +98,118 @@ function numCharsToTakeForNextSymbol(string, index) {
 }
 
 /**
+ * Return a string with \{n\} replaced with the n-th argument.
+ *
+ * @param {string} s - The string to format.
+ * @param {...*} args - All other arguments are substituted into the string.
+ * @returns {string} The formatted string.
+ * @example
+ * const s = string.format("Hello {0}", "world");
+ * console.log(s); // Prints "Hello world"
+ */
+function format(s, ...args) {
+    for (let i = 0; i < args.length; i++) {
+        s = s.replace(`{${i}}`, args[i]);
+    }
+    return s;
+}
+
+/**
+ * Get the code point number for a character in a string. Polyfill for
+ * [`codePointAt`]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt}.
+ *
+ * @param {string} string - The string to get the code point from.
+ * @param {number} [i] - The index in the string.
+ * @returns {number} The code point value for the character in the string.
+ */
+function getCodePoint(string, i) {
+    const codePointData = getCodePointData(string, i);
+    return codePointData && codePointData.code;
+}
+
+/**
+ * Gets an array of all code points in a string.
+ *
+ * @param {string} string - The string to get code points from.
+ * @returns {number[]} The code points in the string.
+ */
+function getCodePoints(string) {
+    if (typeof string !== 'string') {
+        throw new TypeError('Not a string');
+    }
+    let i = 0;
+    const arr = [];
+    let codePoint;
+    while (!!(codePoint = getCodePointData(string, i))) {
+        arr.push(codePoint.code);
+        i += codePoint.long ? 2 : 1;
+    }
+    return arr;
+}
+
+/**
+ * Gets an array of all grapheme clusters (visible symbols) in a string. This is needed because
+ * some symbols (such as emoji or accented characters) are actually made up of multiple
+ * character codes. See {@link https://mathiasbynens.be/notes/javascript-unicode here} for more
+ * info.
+ *
+ * @param {string} string - The string to break into symbols.
+ * @returns {string[]} The symbols in the string.
+ */
+function getSymbols(string) {
+    if (typeof string !== 'string') {
+        throw new TypeError('Not a string');
+    }
+    let index = 0;
+    const length = string.length;
+    const output = [];
+    let take = 0;
+    let ch;
+    while (index < length) {
+        take += numCharsToTakeForNextSymbol(string, index + take);
+        ch = string[index + take];
+        // Handle special cases
+        if (isCodeBetween(ch, DIACRITICAL_MARKS_BEGIN, DIACRITICAL_MARKS_END)) {
+            ch = string[index + (take++)];
+        }
+        if (isCodeBetween(ch, VARIATION_MODIFIER_BEGIN, VARIATION_MODIFIER_END)) {
+            ch = string[index + (take++)];
+        }
+        if (ch && ch.charCodeAt(0) === ZERO_WIDTH_JOINER) {
+            ch = string[index + (take++)];
+            // Not a complete char yet
+            continue;
+        }
+        const char = string.substring(index, index + take);
+        output.push(char);
+        index += take;
+        take = 0;
+    }
+    return output;
+}
+
+/**
+ * Get the string for a given code point or set of code points. Polyfill for
+ * [`fromCodePoint`]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/fromCodePoint}.
+ *
+ * @param {...number} args - The code points to convert to a string.
+ * @returns {string} The converted string.
+ * @ignore
+ */
+function fromCodePoint(...args) {
+    return args.map((codePoint) => {
+        if (codePoint > 0xFFFF) {
+            codePoint -= 0x10000;
+            return String.fromCharCode(
+                (codePoint >> 10) + 0xD800,
+                (codePoint % 0x400) + 0xDC00
+            );
+        }
+        return String.fromCharCode(codePoint);
+    }).join('');
+}
+
+/**
  * Extended String API.
  *
  * @namespace
@@ -124,117 +236,15 @@ const string = {
      */
     ASCII_LETTERS: ASCII_LETTERS,
 
-    /**
-     * Return a string with \{n\} replaced with the n-th argument.
-     *
-     * @param {string} s - The string to format.
-     * @param {...*} args - All other arguments are substituted into the string.
-     * @returns {string} The formatted string.
-     * @example
-     * const s = string.format("Hello {0}", "world");
-     * console.log(s); // Prints "Hello world"
-     */
-    format(s, ...args) {
-        for (let i = 0; i < args.length; i++) {
-            s = s.replace(`{${i}}`, args[i]);
-        }
-        return s;
-    },
+    format,
 
-    /**
-     * Get the code point number for a character in a string. Polyfill for
-     * [`codePointAt`]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt}.
-     *
-     * @param {string} string - The string to get the code point from.
-     * @param {number} [i] - The index in the string.
-     * @returns {number} The code point value for the character in the string.
-     */
-    getCodePoint(string, i) {
-        const codePointData = getCodePointData(string, i);
-        return codePointData && codePointData.code;
-    },
+    getCodePoint,
 
-    /**
-     * Gets an array of all code points in a string.
-     *
-     * @param {string} string - The string to get code points from.
-     * @returns {number[]} The code points in the string.
-     */
-    getCodePoints(string) {
-        if (typeof string !== 'string') {
-            throw new TypeError('Not a string');
-        }
-        let i = 0;
-        const arr = [];
-        let codePoint;
-        while (!!(codePoint = getCodePointData(string, i))) {
-            arr.push(codePoint.code);
-            i += codePoint.long ? 2 : 1;
-        }
-        return arr;
-    },
+    getCodePoints,
 
-    /**
-     * Gets an array of all grapheme clusters (visible symbols) in a string. This is needed because
-     * some symbols (such as emoji or accented characters) are actually made up of multiple
-     * character codes. See {@link https://mathiasbynens.be/notes/javascript-unicode here} for more
-     * info.
-     *
-     * @param {string} string - The string to break into symbols.
-     * @returns {string[]} The symbols in the string.
-     */
-    getSymbols(string) {
-        if (typeof string !== 'string') {
-            throw new TypeError('Not a string');
-        }
-        let index = 0;
-        const length = string.length;
-        const output = [];
-        let take = 0;
-        let ch;
-        while (index < length) {
-            take += numCharsToTakeForNextSymbol(string, index + take);
-            ch = string[index + take];
-            // Handle special cases
-            if (isCodeBetween(ch, DIACRITICAL_MARKS_BEGIN, DIACRITICAL_MARKS_END)) {
-                ch = string[index + (take++)];
-            }
-            if (isCodeBetween(ch, VARIATION_MODIFIER_BEGIN, VARIATION_MODIFIER_END)) {
-                ch = string[index + (take++)];
-            }
-            if (ch && ch.charCodeAt(0) === ZERO_WIDTH_JOINER) {
-                ch = string[index + (take++)];
-                // Not a complete char yet
-                continue;
-            }
-            const char = string.substring(index, index + take);
-            output.push(char);
-            index += take;
-            take = 0;
-        }
-        return output;
-    },
+    getSymbols,
 
-    /**
-     * Get the string for a given code point or set of code points. Polyfill for
-     * [`fromCodePoint`]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/fromCodePoint}.
-     *
-     * @param {...number} args - The code points to convert to a string.
-     * @returns {string} The converted string.
-     * @ignore
-     */
-    fromCodePoint(...args) {
-        return args.map((codePoint) => {
-            if (codePoint > 0xFFFF) {
-                codePoint -= 0x10000;
-                return String.fromCharCode(
-                    (codePoint >> 10) + 0xD800,
-                    (codePoint % 0x400) + 0xDC00
-                );
-            }
-            return String.fromCharCode(codePoint);
-        }).join('');
-    }
+    fromCodePoint
 };
 
 export { string };
