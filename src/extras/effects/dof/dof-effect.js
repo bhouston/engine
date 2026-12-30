@@ -111,6 +111,8 @@ class DofEffect extends CameraFrameEffect {
 
     /**
      * @returns {string} The key.
+     * @ensures implies(this.nearBlur && this.highQuality, result === 'true-true')
+     * @ensures implies(!this.nearBlur && this.highQuality, result === 'false-true')
      * @ignore
      */
     buildKey() {

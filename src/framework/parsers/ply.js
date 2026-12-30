@@ -573,6 +573,7 @@ const defaultElementFilter = val => true;
  *
  * @param {string[]} comments - The header comments, without the leading `comment `.
  * @returns {boolean} True if the splats were trained with anti-aliasing.
+ * @ensures implies(comments.length === 0, !result)
  * @ignore
  */
 function isAntiAliased(comments) {

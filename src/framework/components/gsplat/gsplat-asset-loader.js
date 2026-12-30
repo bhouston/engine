@@ -391,6 +391,8 @@ class GSplatAssetLoader extends GSplatAssetLoaderBase {
      *
      * @param {string} url - The URL to check.
      * @returns {boolean} True if the load has permanently failed.
+     * @ensures implies(this._failed.size === 0, !result)
+     * @ensures implies(this._failed.has(url), result)
      */
     hasFailed(url) {
         return this._failed.has(url);

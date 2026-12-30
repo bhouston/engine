@@ -68,6 +68,7 @@ class ObjectPool {
     /**
      * All object instances in the pool will be available again. The pool itself will not be
      * resized.
+     * @ensures this._count === 0
      */
     freeAll() {
         this._count = 0;

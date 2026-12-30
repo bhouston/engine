@@ -51,6 +51,12 @@ function usesSecondarySource(factor) {
 }
 
 // True if any blend factor of the supplied packed state uses the secondary fragment output.
+/**
+ * @param {number} state - The packed state.
+ * @returns {boolean} True if a factor reads the second source.
+ * @requires Number.isInteger(state) && 0 <= state && state <= 4294967295
+ * @ensures implies(state === 0, !result)
+ */
 function stateUsesSecondarySource(state) {
     return usesSecondarySource(get(state, colorSrcFactorShift, factorMask)) ||
         usesSecondarySource(get(state, colorDstFactorShift, factorMask)) ||

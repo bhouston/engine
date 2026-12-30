@@ -57,6 +57,11 @@ const shCoeffs = shBands => ({ 1: 3, 2: 8, 3: 15, 4: 24 })[shBands] ?? 0;
  *
  * @param {number} b - The byte, 0..255.
  * @returns {number} True opacity, 0..1.5625.
+ * @requires 0 <= b && b <= 255
+ * @ensures result >= 0
+ * @ensures implies(b === 0, result === 0)
+ * @ensures implies(b === 204, result === 1)
+ * @ensures implies(b === 255, result === 1.5625)
  * @ignore
  */
 function decodeSogOpacity(b) {

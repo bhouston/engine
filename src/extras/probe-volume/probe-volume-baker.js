@@ -362,6 +362,7 @@ class ProbeVolumeBaker {
      * Whether the geometry of the probes has been captured.
      *
      * @type {boolean}
+     * @ensures implies(this._geometryTarget === null || this._positions === null, !result)
      */
     get hasGeometry() {
         return this._geometryTarget !== null && this._positions !== null;

@@ -38,6 +38,9 @@ function getTransform(world, position, rotation) {
  *
  * @param {Vec3|null} scale - The source scale, or null.
  * @returns {boolean} True for unit scale.
+ * @ensures implies(scale === null, result)
+ * @ensures implies(scale !== null && scale.x === 1 && scale.y === 1 && scale.z === 1, result)
+ * @ensures implies(result && scale !== null, scale.x > 0 && scale.y > 0 && scale.z > 0)
  */
 function isUnitScale(scale) {
     return !scale || (

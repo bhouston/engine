@@ -265,6 +265,9 @@ class Render2d {
         this.dirty = true;
     }
 
+    /**
+     * @ensures this.quads === 0 && this.prim.count === 0
+     */
     startFrame() {
         this.quads = 0;
         this.prim.count = 0;
@@ -279,6 +282,9 @@ class Render2d {
         }
     }
 
+    /**
+     * @ensures !this.rendered && this.meshInstance.shaderPassMask === 0
+     */
     frameUpdate() {
         this.rendered = false;
         this.meshInstance.shaderPassMask = 0;
@@ -294,6 +300,9 @@ class Render2d {
         }
     }
 
+    /**
+     * @ensures this.meshInstance.shaderPassMask === 0
+     */
     onPostRenderLayer() {
         this.meshInstance.shaderPassMask = 0;
     }

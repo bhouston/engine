@@ -39,6 +39,10 @@ const tmpBlock = new Uint32Array(2);
  *
  * @param {number} value - The value.
  * @returns {number} The number of set bits.
+ * @requires Number.isInteger(value) && 0 <= value && value <= 255
+ * @ensures implies(value === 0, result === 0)
+ * @ensures implies(value === 1 || value === 128, result === 1)
+ * @ensures implies(value === 255, result === 8)
  */
 function countBits8(value) {
     value -= (value >> 1) & 0x55;

@@ -588,6 +588,13 @@ function recreateMeshShapes(system, component) {
 
 // Returns whether an entity world scale differs from the scale a mesh shape was built with by
 // more than float noise
+/**
+ * @param {Vec3} scale - The scale.
+ * @param {Vec3} builtScale - The scale of the shape.
+ * @returns {boolean} True if the scale differs.
+ * @ensures implies(scale.x === 1 && scale.y === 1 && scale.z === 1 && builtScale.x === 1 && builtScale.y === 1 && builtScale.z === 1, !result)
+ * @ensures implies(scale.x === 2 && builtScale.x === 1, result)
+ */
 function scaleChanged(scale, builtScale) {
     return Math.abs(scale.x - builtScale.x) > SCALE_CHANGE_TOLERANCE * Math.max(1, Math.abs(builtScale.x)) ||
            Math.abs(scale.y - builtScale.y) > SCALE_CHANGE_TOLERANCE * Math.max(1, Math.abs(builtScale.y)) ||

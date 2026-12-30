@@ -67,6 +67,9 @@ class LineWriter {
      * @param {number} first - The first vertex of the region.
      * @param {number} count - The number of vertices in the region.
      * @param {Color} color - The color used by {@link LineWriter#segment}.
+     * @ensures Object.is(this._cursor, first)
+     * @ensures Object.is(this._end, first + count)
+     * @ensures Object.is(this._r, color.r) && Object.is(this._a, color.a)
      * @ignore
      */
     reset(positions, colors, first, count, color) {
@@ -83,6 +86,7 @@ class LineWriter {
      * vertex, and there is nothing meaningful to read back.
      *
      * @param {Color} color - The color to use.
+     * @ensures Object.is(this._r, color.r) && Object.is(this._g, color.g) && Object.is(this._b, color.b) && Object.is(this._a, color.a)
      */
     setColor(color) {
         this._r = color.r;

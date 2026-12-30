@@ -656,6 +656,7 @@ class WebgpuRenderPipeline extends WebgpuPipeline {
      * Abandons the asynchronous creations, when the device is lost or destroyed: those waiting are
      * dropped, and those being created are no longer counted, as their device is gone, and they
      * may never finish.
+     * @ensures this.pendingCount === 0 && this._asyncCreations === 0 && this._asyncQueueIndex === 0
      */
     clearAsync() {
         this._asyncGeneration++;

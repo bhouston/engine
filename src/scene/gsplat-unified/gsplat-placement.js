@@ -287,6 +287,9 @@ class GSplatPlacement {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @requires Number.isSafeInteger(this.dirtyVersion + 1) && 0 <= this.dirtyVersion
+     * @ensures implies(value === WORKBUFFER_UPDATE_ONCE, this.dirtyVersion === old(this.dirtyVersion) + 1 && Object.is(this._workBufferUpdate, old(this._workBufferUpdate)))
+     * @ensures implies(value !== WORKBUFFER_UPDATE_ONCE, Object.is(this._workBufferUpdate, value) && this.dirtyVersion === old(this.dirtyVersion))
      */
     set workBufferUpdate(value) {
         if (value === WORKBUFFER_UPDATE_ONCE) {
@@ -308,6 +311,7 @@ class GSplatPlacement {
     /**
      * Marks the placement as needing a one-time re-copy to the work buffer by all of its
      * consumers.
+     * @ensures Object.is(this.dirtyVersion, old(this.dirtyVersion) + 1)
      */
     markDirty() {
         this.dirtyVersion++;

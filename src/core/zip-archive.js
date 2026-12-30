@@ -135,6 +135,7 @@ const getCrc32 = (data, table) => {
  * @param {Date} date - The date.
  * @returns {number} The local date and time in the MS-DOS format, which has a resolution of two
  * seconds.
+ * @ensures (result | 0) === result
  */
 function getDosTime(date) {
     return ((date.getFullYear() - 1980) << 25) | ((date.getMonth() + 1) << 21) | (date.getDate() << 16) |

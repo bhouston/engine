@@ -296,14 +296,23 @@ class AnimClip {
         this._time = 0;
     }
 
+    /**
+     * @ensures !this._playing && Object.is(this._time, old(this._time))
+     */
     pause() {
         this._playing = false;
     }
 
+    /**
+     * @ensures this._playing && Object.is(this._time, old(this._time))
+     */
     resume() {
         this._playing = true;
     }
 
+    /**
+     * @ensures this._time === 0 && this._playing === old(this._playing)
+     */
     reset() {
         this._time = 0;
     }

@@ -112,6 +112,7 @@ class ColorLutEffect extends CameraFrameEffect {
      * {@link ColorLutEffect#texture} is assigned.
      *
      * @type {boolean}
+     * @ensures implies(!this.enabled, !result)
      */
     get active() {
         return this.enabled && !!this.texture;

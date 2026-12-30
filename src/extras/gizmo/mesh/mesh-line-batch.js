@@ -217,6 +217,7 @@ class MeshLineBatch {
 
     /**
      * Ends the current run, so the next line draws after the shapes placed in between.
+     * @ensures this._run === null
      */
     split() {
         this._run = null;

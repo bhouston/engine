@@ -386,6 +386,8 @@ const funcNameRegex = /^\s*function(?:\s|\s*\/\*.*\*\/\s*)+([^(\s\/]*)\s*/;
  *
  * @param {string} str - The string to convert.
  * @returns {string} The converted string.
+ * @ensures implies(str === '', result === '')
+ * @ensures implies(str.length > 0, result.endsWith(str.substring(1)))
  */
 export function toLowerCamelCase(str) {
     return str ? str[0].toLowerCase() + str.substring(1) : str;

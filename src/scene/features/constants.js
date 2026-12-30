@@ -13,6 +13,7 @@
  * @param {GraphicsDevice} device - The graphics device.
  * @param {string} name - The name of the feature, one of the `FEATURE_*` constants.
  * @returns {boolean} True if the feature is installed.
+ * @ensures result === device.featureNames.has(name)
  * @ignore
  */
 export function hasFeature(device, name) {

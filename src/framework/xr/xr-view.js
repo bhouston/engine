@@ -501,6 +501,9 @@ class XrView extends RenderView {
         if (resized) this.fire('depth:resize', width, height);
     }
 
+    /**
+     * @ensures this._depthInfo === null
+     */
     _onDeviceLost() {
         this._depthInfo = null;
     }

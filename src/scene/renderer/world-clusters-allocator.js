@@ -120,6 +120,7 @@ class WorldClustersAllocator {
      * Discards the previous frame's cluster requests. Called once at the start of the frame (before
      * any {@link WorldClustersAllocator#request}), so a frame that builds but never uploads - e.g.
      * one interrupted before rendering - does not carry stale steps into the next.
+     * @ensures this._requestedSteps.length === 0
      */
     reset() {
         this._requestedSteps.length = 0;

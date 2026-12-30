@@ -346,6 +346,9 @@ class BoundingBox {
      *
      * @param {Vec3} point - Point to test.
      * @returns {boolean} True if the point is inside the AABB and false otherwise.
+     * @ensures implies(point.x > this.center.x + this.halfExtents.x, !result)
+     * @ensures implies(point.y < this.center.y - this.halfExtents.y, !result)
+     * @ensures implies(result && !Number.isNaN(point.z) && !Number.isNaN(this.center.z) && !Number.isNaN(this.halfExtents.z), !(point.z > this.center.z + this.halfExtents.z))
      */
     containsPoint(point) {
         const c = this.center;

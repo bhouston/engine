@@ -317,6 +317,11 @@ class AnimController {
         return this._isTransitioning;
     }
 
+    /**
+     * @returns {number} The progress of the transition.
+     * @requires 0 <= this._currTransitionTime && 0 < this._totalTransitionTime
+     * @ensures implies(this._currTransitionTime === 0, result === 0)
+     */
     get transitionProgress() {
         return this._currTransitionTime / this._totalTransitionTime;
     }

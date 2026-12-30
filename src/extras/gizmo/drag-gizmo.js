@@ -76,6 +76,9 @@ class DragGizmo extends Gizmo {
      * @param {number} increment - The increment.
      * @returns {number} The value, snapped while {@link DragGizmo#snap} is on.
      * @protected
+     * @requires Number.isFinite(value) && 0 < increment && increment < 1e6
+     * @ensures implies(!this.snap, result === value)
+     * @ensures implies(value === 0, result === 0)
      */
     _snapValue(value, increment) {
         return this.snap ? Math.round(value / increment) * increment : value;
@@ -120,6 +123,8 @@ class DragGizmo extends Gizmo {
      * @param {number} value - The angle in degrees.
      * @returns {number} The angle, snapped while {@link DragGizmo#snap} is on.
      * @protected
+     * @requires Number.isFinite(value) && 0 < this.snapAngleIncrement && this.snapAngleIncrement < 1e6
+     * @ensures implies(!this.snap, result === value)
      */
     _snapAngle(value) {
         return this._snapValue(value, this.snapAngleIncrement);

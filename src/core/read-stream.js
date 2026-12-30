@@ -34,6 +34,7 @@ class ReadStream {
      * Resets the offset to a given value. If no value is given, the offset is reset to 0.
      *
      * @param {number} offset - The new offset.
+     * @ensures Object.is(this.offset, offset)
      */
     reset(offset = 0) {
         this.offset = offset;
@@ -43,6 +44,7 @@ class ReadStream {
      * Skips a number of bytes.
      *
      * @param {number} bytes - The number of bytes to skip.
+     * @ensures Object.is(this.offset, old(this.offset) + bytes)
      */
     skip(bytes) {
         this.offset += bytes;

@@ -77,6 +77,7 @@ class NodeInfo {
 
     /**
      * Resets the rendered LOD to -1 (invisible).
+     * @ensures this.currentLod === -1
      */
     resetLod() {
         this.currentLod = -1;

@@ -489,7 +489,10 @@ class Layer {
         this._meshInstancesDirty = false;
     }
 
-    /** @private */
+    /**
+     * @ensures this._meshInstances.length === 0 && this._shadowCasters.length === 0
+     * @private
+     */
     _clearMeshInstanceCaches() {
         // Release removed instances even if the layer is never rendered or read again.
         this._meshInstances.length = 0;
@@ -596,6 +599,8 @@ class Layer {
      * Gets whether the layer contains omni or spot lights.
      *
      * @type {boolean}
+     * @ensures implies(this._clusteredLightsSet.size === 0, !result)
+     * @ensures implies(this._clusteredLightsSet.size === 1, result)
      * @ignore
      */
     get hasClusteredLights() {
@@ -839,6 +844,10 @@ class Layer {
      *
      * @param {boolean} [skipShadowCasters] - Set it to true if you want to continue the existing mesh
      * instances to cast shadows. Defaults to false, which removes shadow casters as well.
+     * @requires this.meshInstancesSet !== this.shadowCastersSet
+     * @ensures this._meshInstances.length === 0 && this.meshInstancesSet.size === 0
+     * @ensures implies(!skipShadowCasters, this._shadowCasters.length === 0 && this.shadowCastersSet.size === 0)
+     * @ensures implies(skipShadowCasters, this.shadowCastersSet.size === old(this.shadowCastersSet.size))
      */
     clearMeshInstances(skipShadowCasters = false) {
         this._meshInstances.length = 0;
@@ -859,6 +868,12 @@ class Layer {
         this._lightListDirty = true;
     }
 
+    /**
+     * @param {Light} light - The light.
+     * @returns {boolean} True if the layer has the light.
+     * @ensures result === this._lightsSet.has(light)
+     * @ensures implies(this._lightsSet.size === 0, !result)
+     */
     hasLight(light) {
         return this._lightsSet.has(light);
     }
@@ -1008,6 +1023,7 @@ class Layer {
 
     /**
      * Removes all cameras from this layer.
+     * @ensures this.cameras.length === 0 && this.camerasSet.size === 0 && this._dirtyComposition
      */
     clearCameras() {
         this.cameras.length = 0;

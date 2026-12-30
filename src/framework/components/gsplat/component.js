@@ -849,6 +849,7 @@ class GSplatComponent extends Component {
 
     /**
      * Stop rendering this component without removing its mesh instance from the scene hierarchy.
+     * @ensures implies(this._instance !== null, !this._instance.meshInstance.visible)
      */
     hide() {
         if (this._instance) {
@@ -858,6 +859,7 @@ class GSplatComponent extends Component {
 
     /**
      * Enable rendering of the component if hidden using {@link hide}.
+     * @ensures implies(this._instance !== null, this._instance.meshInstance.visible)
      */
     show() {
         if (this._instance) {

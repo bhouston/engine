@@ -112,10 +112,17 @@ class StandardMaterialMapTransforms {
         this._mutable = false;
     }
 
+    /**
+     * @ensures this._dirty
+     * @ensures this._mutable === old(this._mutable)
+     */
     markDirty() {
         this._dirty = true;
     }
 
+    /**
+     * @ensures this._dirty && this._mutable
+     */
     markMutable() {
         this._dirty = true;
         this._mutable = true;

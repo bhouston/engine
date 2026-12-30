@@ -115,6 +115,11 @@ class ScreenComponentSystem extends ComponentSystem {
         }
     }
 
+    /**
+     * @param {number} width - The new width.
+     * @param {number} height - The new height.
+     * @ensures Object.is(this.windowResolution.x, width) && Object.is(this.windowResolution.y, height)
+     */
     _onResize(width, height) {
         this.windowResolution.x = width;
         this.windowResolution.y = height;

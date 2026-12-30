@@ -176,6 +176,7 @@ class Sky {
      *
      * @type {Vec3}
      * @param {Vec3} value - The new value.
+     * @ensures Object.is(this._center.x, old(value.x)) && Object.is(this._center.y, old(value.y)) && Object.is(this._center.z, old(value.z))
      */
     set center(value) {
         this._center.copy(value);

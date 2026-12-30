@@ -1121,6 +1121,11 @@ class CameraComponent extends Component {
         }
     }
 
+    /**
+     * @returns {boolean} True if the camera renders the color map.
+     * @ensures implies(this._renderSceneColorMap === 0, !result)
+     * @ensures implies(this._renderSceneColorMap >= 1, result)
+     */
     get renderSceneColorMap() {
         return this._renderSceneColorMap > 0;
     }
@@ -1135,6 +1140,11 @@ class CameraComponent extends Component {
         }
     }
 
+    /**
+     * @returns {boolean} True if the camera renders the depth map.
+     * @ensures implies(this._renderSceneDepthMap === 0, !result)
+     * @ensures implies(this._renderSceneDepthMap >= 1, result)
+     */
     get renderSceneDepthMap() {
         return this._renderSceneDepthMap > 0;
     }
@@ -1512,6 +1522,7 @@ class CameraComponent extends Component {
     /**
      * Called before application renders the scene.
      *
+     * @ensures this._camera._viewMatDirty && this._camera._viewProjMatDirty
      * @ignore
      */
     onAppPrerender() {

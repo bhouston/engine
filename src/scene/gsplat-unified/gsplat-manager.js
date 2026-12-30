@@ -663,6 +663,8 @@ class GSplatManager {
      * depth keys keep the bins.
      *
      * @returns {boolean} True when the depth keys are log spaced.
+     * @ensures implies(this.cameraNode.camera.projection === PROJECTION_ORTHOGRAPHIC, !result)
+     * @ensures implies(this.gsplat.fisheye > 0, !result)
      * @private
      */
     _logDepthKeys() {
@@ -674,6 +676,8 @@ class GSplatManager {
      * 'depthBins'.
      *
      * @returns {string} The sort key mode.
+     * @ensures result === 'radial' || result === 'logDepth' || result === 'depthBins'
+     * @ensures (result === 'radial') === this.gsplat.radialSorting
      * @private
      */
     _sortKeyMode() {

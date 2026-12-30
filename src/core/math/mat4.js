@@ -63,6 +63,16 @@ class Mat4 {
     }
 
     // Static function which evaluates perspective projection matrix half size at the near plane
+    /**
+     * @param {Vec2} halfSize - Receives the half size.
+     * @param {number} fov - The field of view in degrees.
+     * @param {number} aspect - The aspect ratio.
+     * @param {number} znear - The near clip plane.
+     * @param {boolean} fovIsHorizontal - True if the field of view is horizontal.
+     * @requires 0 < aspect
+     * @ensures implies(fovIsHorizontal, Object.is(halfSize.y, halfSize.x / aspect))
+     * @ensures implies(!fovIsHorizontal, Object.is(halfSize.x, halfSize.y * aspect))
+     */
     static _getPerspectiveHalfSize(halfSize, fov, aspect, znear, fovIsHorizontal) {
         if (fovIsHorizontal) {
             halfSize.x = znear * Math.tan(fov * Math.PI / 360);

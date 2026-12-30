@@ -390,6 +390,9 @@ class GSplatProjector {
      * @param {boolean} antiAliasMixed - Per-splat anti-aliasing mode.
      * @param {boolean} stereo - XR stereo (2-view) projection mode.
      * @returns {string} The cache key.
+     * @ensures result.startsWith('r') === radialSort
+     * @ensures implies(!radialSort && !pickMode && !fisheyeMode && !antiAlias && !antiAliasMixed && !stereo, result === 'l')
+     * @ensures result.endsWith('s') === stereo
      * @private
      */
     _projectorKey(radialSort, pickMode, fisheyeMode, antiAlias, antiAliasMixed, stereo) {

@@ -410,6 +410,7 @@ class TransformGizmo extends DragGizmo {
      * Gets whether to show the drag delta below the gizmo.
      *
      * @type {boolean}
+     * @ensures implies(this._readout === null, !result)
      */
     get readout() {
         return !!this._readout;

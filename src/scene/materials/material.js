@@ -323,6 +323,7 @@ class Material {
      * Returns true if the material has custom shader chunks.
      *
      * @type {boolean}
+     * @ensures implies(this._shaderChunks === null, !result)
      * @ignore
      */
     get hasShaderChunks() {
@@ -716,6 +717,7 @@ class Material {
      * replaces the uniform buffer and the bind group when it differs.
      *
      * @protected
+     * @ensures this._layoutDirty
      */
     _markLayoutDirty() {
         this._layoutDirty = true;

@@ -44,6 +44,12 @@ const getPrimitiveType = (primitive) => {
 
 // returns true for the primitive types made up of triangles, which are the only ones a face normal
 // can be evaluated for
+/**
+ * @param {number} primitiveType - The type of the primitive, one of the PRIMITIVE_* constants.
+ * @returns {boolean} True for the types that are made up of triangles.
+ * @ensures implies(result, primitiveType === PRIMITIVE_TRIANGLES || primitiveType === PRIMITIVE_TRISTRIP || primitiveType === PRIMITIVE_TRIFAN)
+ * @ensures implies(primitiveType === PRIMITIVE_TRIANGLES, result)
+ */
 function isTriangleMode(primitiveType) {
     return primitiveType === PRIMITIVE_TRIANGLES ||
         primitiveType === PRIMITIVE_TRISTRIP ||

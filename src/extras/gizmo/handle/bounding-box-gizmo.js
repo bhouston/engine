@@ -206,6 +206,8 @@ class BoundingBoxGizmo extends HandleGizmo {
      * Adds a box to the bounds.
      *
      * @param {BoundingBox} aabb - The box to add.
+     * @requires aabb.halfExtents !== this._bounds.center && this._bounds.center !== this._bounds.halfExtents
+     * @ensures !this._empty
      * @private
      */
     _add(aabb) {

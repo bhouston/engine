@@ -391,6 +391,10 @@ class Light {
         this._renderData = null;
     }
 
+    /**
+     * @ensures this.shadowUpdateMode !== SHADOWUPDATE_NONE
+     * @ensures implies(old(this.shadowUpdateMode) !== SHADOWUPDATE_NONE, Object.is(this.shadowUpdateMode, old(this.shadowUpdateMode)))
+     */
     onDeviceRestored() {
         // when context is restored, re-render shadow map
         if (this.shadowUpdateMode === SHADOWUPDATE_NONE) {
@@ -405,10 +409,18 @@ class Light {
         }
     }
 
+    /**
+     * @param {Layer} layer - The layer.
+     * @ensures this.layers.has(layer)
+     */
     addLayer(layer) {
         this.layers.add(layer);
     }
 
+    /**
+     * @param {Layer} layer - The layer.
+     * @ensures !this.layers.has(layer)
+     */
     removeLayer(layer) {
         this.layers.delete(layer);
     }
@@ -983,6 +995,11 @@ class Light {
     }
 
     // prepares light for the frame rendering
+    /**
+     * @ensures implies(!this._enabled || this._type !== LIGHTTYPE_DIRECTIONAL, !this.visibleThisFrame)
+     * @ensures implies(this._enabled && this._type === LIGHTTYPE_DIRECTIONAL, this.visibleThisFrame)
+     * @ensures this.maxScreenSize === 0 && !this.atlasViewportAllocated && !this.atlasSlotUpdated
+     */
     beginFrame() {
         this.visibleThisFrame = this._type === LIGHTTYPE_DIRECTIONAL && this._enabled;
         this.maxScreenSize = 0;

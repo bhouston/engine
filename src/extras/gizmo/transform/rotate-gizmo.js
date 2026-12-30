@@ -464,6 +464,9 @@ class RotateGizmo extends TransformGizmo {
 
     /**
      * @type {boolean}
+     * @param {boolean} value - The new value.
+     * @ensures (this.rotationMode === 'orbit') === value
+     * @ensures implies(!value, this.rotationMode === 'absolute')
      * @deprecated Use {@link rotationMode} instead.
      * @ignore
      */
@@ -473,6 +476,8 @@ class RotateGizmo extends TransformGizmo {
 
     /**
      * @type {boolean}
+     * @ensures implies(this.rotationMode !== 'orbit', !result)
+     * @ensures implies(this.rotationMode === 'orbit', result)
      * @deprecated Use {@link rotationMode} instead.
      * @ignore
      */

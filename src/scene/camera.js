@@ -1031,6 +1031,8 @@ class Camera {
      * @param {Layer} layer - The layer to cull for this camera.
      * @returns {boolean} True if this is the first layer registered for this camera this frame,
      * letting the caller track the camera exactly once.
+     * @ensures this._cullLayers.has(layer)
+     * @ensures result === (old(this._cullLayers.size) === 0)
      * @ignore
      */
     addCullLayer(layer) {
@@ -1055,6 +1057,7 @@ class Camera {
      * Clears the set of layers registered to be culled for this camera, called once the camera's
      * culling has been performed.
      *
+     * @ensures this._cullLayers.size === 0
      * @ignore
      */
     clearCullLayers() {

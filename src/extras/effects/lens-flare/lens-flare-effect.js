@@ -163,6 +163,7 @@ class LensFlareEffect extends CameraFrameEffect {
      * positive and it has flares.
      *
      * @type {boolean}
+     * @ensures implies(!this.enabled || this.intensity <= 0, !result)
      */
     get active() {
         return this.enabled && this.intensity > 0 && this.flares.length > 0;

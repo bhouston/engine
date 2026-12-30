@@ -172,6 +172,7 @@ class RenderView extends EventHandler {
      * @param {number} y - The y coordinate of the viewport.
      * @param {number} width - The width of the viewport.
      * @param {number} height - The height of the viewport.
+     * @ensures Object.is(this._viewport.x, x) && Object.is(this._viewport.y, y) && Object.is(this._viewport.z, width) && Object.is(this._viewport.w, height)
      * @ignore
      */
     setViewport(x, y, width, height) {

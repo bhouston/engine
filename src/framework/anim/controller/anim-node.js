@@ -81,10 +81,19 @@ class AnimNode {
         return this.weight / totalWeight;
     }
 
+    /**
+     * @returns {number} The speed, multiplied by the speed that the blend tree sets.
+     * @ensures implies(this._weightedSpeed === 1, Object.is(result, this._speed))
+     */
     get speed() {
         return this._weightedSpeed * this._speed;
     }
 
+    /**
+     * @returns {number} The speed without its sign.
+     * @ensures implies(!Number.isNaN(this._speed), result >= 0)
+     * @ensures implies(this._speed >= 0, result === this._speed)
+     */
     get absoluteSpeed() {
         return Math.abs(this._speed);
     }

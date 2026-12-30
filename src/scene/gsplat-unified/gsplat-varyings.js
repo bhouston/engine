@@ -62,6 +62,8 @@ const WGSL_CHUNK_NAMES = [
 /**
  * @param {string} name - The stream name.
  * @returns {string} The name with the first letter upper-cased.
+ * @ensures implies(name === '', result === '')
+ * @ensures result.endsWith(name.slice(1))
  */
 function pascal(name) {
     return name.charAt(0).toUpperCase() + name.slice(1);

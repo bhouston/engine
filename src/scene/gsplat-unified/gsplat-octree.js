@@ -808,6 +808,7 @@ class GSplatOctree {
 
     /**
      * Increments reference count for environment.
+     * @ensures Object.is(this.environmentRefCount, old(this.environmentRefCount) + 1)
      */
     incEnvironmentRefCount() {
         this.environmentRefCount++;

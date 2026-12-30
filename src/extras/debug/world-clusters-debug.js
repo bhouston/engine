@@ -106,6 +106,8 @@ class WorldClustersDebug {
      * visualization.
      *
      * @type {Layer|null}
+     * @param {Layer|null} value - The new value.
+     * @ensures this._layer === value
      */
     set layer(value) {
         this._layer = value;
@@ -144,7 +146,10 @@ class WorldClustersDebug {
         this._layer = null;
     }
 
-    /** @private */
+    /**
+     * @ensures implies(this._meshInstance !== null, !this._meshInstance.visible)
+     * @private
+     */
     _hideCells() {
         if (this._meshInstance) {
             this._meshInstance.visible = false;

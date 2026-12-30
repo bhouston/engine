@@ -357,6 +357,10 @@ class AnimComponentLayer {
      *
      * @param {number} weight - The new weight value to blend to.
      * @param {number} time - The duration of the blend in seconds.
+     * @ensures Object.is(this._startingWeight, old(this._weight)) && Object.is(this._targetWeight, weight)
+     * @ensures implies(!Number.isNaN(time), this._blendTime >= 0)
+     * @ensures implies(time >= 0, this._blendTime === time)
+     * @ensures this._blendTimeElapsed === 0
      */
     blendToWeight(weight, time) {
         this._startingWeight = this.weight;

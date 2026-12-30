@@ -202,6 +202,7 @@ class FramePassLensFlare extends FramePass {
      * Sets the baked shapes.
      *
      * @param {Texture|null} texture - The shape texture array.
+     * @ensures this.spritePass.shapesTexture === texture
      */
     setShapes(texture) {
         this.spritePass.shapesTexture = texture;

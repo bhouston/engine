@@ -227,6 +227,8 @@ class RenderPassForward extends RenderPass {
 
     /**
      * @type {boolean}
+     * @ensures implies(this.layerRenderSteps.length === 0, !result)
+     * @ensures implies(this.layerRenderSteps.length === 1, result)
      * @ignore
      */
     get rendersAnything() {

@@ -591,6 +591,8 @@ class RenderComponent extends Component {
      * are clipped.
      *
      * @type {boolean}
+     * @returns {boolean} True if the planes clip the intersection.
+     * @ensures implies(this._clipPlanes === null, !result)
      */
     get clipIntersection() {
         return this._clipPlanes?.intersection ?? false;

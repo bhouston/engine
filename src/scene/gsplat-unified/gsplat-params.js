@@ -197,6 +197,9 @@ class GSplatParams {
      *
      * @param {number} value - The requested renderer mode.
      * @returns {number} The resolved renderer mode.
+     * @ensures result !== GSPLAT_RENDERER_AUTO
+     * @ensures implies(!this._device.isWebGPU, result !== GSPLAT_RENDERER_RASTER_GPU_SORT)
+     * @ensures implies(value !== GSPLAT_RENDERER_AUTO && value !== GSPLAT_RENDERER_RASTER_GPU_SORT, Object.is(result, value))
      * @private
      */
     _resolveRenderer(value) {
@@ -370,6 +373,8 @@ class GSplatParams {
 
     /**
      * @type {boolean}
+     * @ensures implies(this._debug === GSPLAT_DEBUG_NONE, !result)
+     * @ensures implies(this._debug === GSPLAT_DEBUG_AABBS, result)
      * @deprecated Use {@link debug} with {@link GSPLAT_DEBUG_AABBS} instead.
      * @ignore
      */
@@ -390,6 +395,8 @@ class GSplatParams {
 
     /**
      * @type {boolean}
+     * @ensures implies(this._debug === GSPLAT_DEBUG_NONE, !result)
+     * @ensures implies(this._debug === GSPLAT_DEBUG_NODE_AABBS, result)
      * @deprecated Use {@link debug} with {@link GSPLAT_DEBUG_NODE_AABBS} instead.
      * @ignore
      */
@@ -704,6 +711,8 @@ class GSplatParams {
     }
 
     /**
+     * @ensures implies(this._debug === GSPLAT_DEBUG_NONE, !result)
+     * @ensures implies(this._debug === GSPLAT_DEBUG_SH_UPDATE, result)
      * @deprecated Use {@link debug} with {@link GSPLAT_DEBUG_SH_UPDATE} instead.
      * @returns {boolean} Whether SH update colorization is enabled.
      */
@@ -1191,6 +1200,7 @@ class GSplatParams {
     /**
      * Called at the end of the frame to clear the parameter dirty flag.
      *
+     * @ensures !this.dirty
      * @ignore
      */
     frameEnd() {

@@ -288,6 +288,8 @@ class SpriteComponentSystem extends ComponentSystem {
      * Registers a clip that started or resumed playing, so the update advances it.
      *
      * @param {SpriteAnimationClip} clip - The clip.
+     * @ensures this._playingClips.has(clip)
+     * @ensures implies(this._updating, this._clipsAddedInUpdate.has(clip))
      * @ignore
      */
     _addPlayingClip(clip) {
@@ -301,6 +303,7 @@ class SpriteComponentSystem extends ComponentSystem {
      * Unregisters a clip that is being destroyed.
      *
      * @param {SpriteAnimationClip} clip - The clip.
+     * @ensures !this._playingClips.has(clip)
      * @ignore
      */
     _removePlayingClip(clip) {

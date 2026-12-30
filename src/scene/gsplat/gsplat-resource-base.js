@@ -56,6 +56,7 @@ class GSplatResourceBase {
      * Reads internal storage only so checks do not trigger lazy allocation in {@link GSplatContainer}.
      *
      * @type {boolean}
+     * @ensures implies(this._centers === null, !result)
      * @ignore
      */
     get hasCenters() {
@@ -192,6 +193,7 @@ class GSplatResourceBase {
     /**
      * Increments the reference count.
      *
+     * @ensures Object.is(this._refCount, old(this._refCount) + 1)
      * @ignore
      */
     incRefCount() {
@@ -201,6 +203,7 @@ class GSplatResourceBase {
     /**
      * Decrements the reference count.
      *
+     * @ensures Object.is(this._refCount, old(this._refCount) - 1)
      * @ignore
      */
     decRefCount() {
@@ -241,6 +244,9 @@ class GSplatResourceBase {
      * Releases reference to mesh. When all references are released, cleans up instanceIndices.
      * The mesh itself is destroyed by MeshInstance when its internal refCount reaches zero.
      *
+     * @ensures Object.is(this._meshRefCount, old(this._meshRefCount) - 1)
+     * @ensures implies(old(this._meshRefCount) === 1, this.mesh === null)
+     * @ensures implies(old(this._meshRefCount) >= 2, this.mesh === old(this.mesh))
      * @ignore
      */
     releaseMesh() {

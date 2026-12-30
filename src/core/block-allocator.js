@@ -341,6 +341,10 @@ class BlockAllocator {
      *
      * @param {MemBlock} block - The block to insert.
      * @param {MemBlock|null} after - Insert after this node (null = insert at head).
+     * @requires block !== after && block !== this._headAll && block !== this._tailAll
+     * @requires after === null || after._next !== block
+     * @ensures implies(after === null, this._headAll === block && block._prev === null)
+     * @ensures implies(after !== null, block._prev === after)
      * @private
      */
     _insertAfterInMainList(block, after) {
@@ -363,6 +367,7 @@ class BlockAllocator {
      * Remove a block from the main list.
      *
      * @param {MemBlock} block - The block to remove.
+     * @ensures block._prev === null && block._next === null
      * @private
      */
     _removeFromMainList(block) {

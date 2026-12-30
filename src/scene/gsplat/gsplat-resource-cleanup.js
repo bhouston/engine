@@ -46,6 +46,7 @@ class GSplatResourceCleanup {
     /**
      * Called by DeviceCache when device is destroyed.
      * Just releases references - GPU resources are already gone.
+     * @ensures this._pendingDestroy.size === 0
      */
     destroy() {
         this._pendingDestroy.clear();

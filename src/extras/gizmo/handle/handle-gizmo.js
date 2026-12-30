@@ -839,6 +839,8 @@ class HandleGizmo extends DragGizmo {
      * @param {number} half - The half extent, padding included.
      * @param {number} pad - The padding on each side.
      * @returns {number} The half extent.
+     * @requires Number.isFinite(half) && Math.abs(half) < 1e6 && Number.isFinite(pad) && Math.abs(pad) < 1e6
+     * @ensures implies(!this.snap, result === half)
      * @private
      */
     _snapBoxHalf(half, pad) {

@@ -599,6 +599,9 @@ class Scene extends EventHandler {
      * needs to be a positive non-zero value. Defaults to 10.
      *
      * @type {number}
+     * @param {number} value - The new value.
+     * @ensures implies(!Number.isNaN(value), this._lightmapFilterRange >= 0.001)
+     * @ensures implies(value >= 0.001, this._lightmapFilterRange === value)
      */
     set lightmapFilterRange(value) {
         this._lightmapFilterRange = Math.max(value, 0.001);
@@ -619,6 +622,9 @@ class Scene extends EventHandler {
      * needs to be a positive non-zero value. Defaults to 0.2.
      *
      * @type {number}
+     * @param {number} value - The new value.
+     * @ensures implies(!Number.isNaN(value), this._lightmapFilterSmoothness >= 0.001)
+     * @ensures implies(value >= 0.001, this._lightmapFilterSmoothness === value)
      */
     set lightmapFilterSmoothness(value) {
         this._lightmapFilterSmoothness = Math.max(value, 0.001);

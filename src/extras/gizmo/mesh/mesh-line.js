@@ -62,6 +62,8 @@ class MeshLine {
 
     /**
      * @type {number}
+     * @param {number} value - The new value.
+     * @ensures this._thickness === value || Number.isNaN(value)
      */
     set thickness(value) {
         this._thickness = value ?? this._thickness;

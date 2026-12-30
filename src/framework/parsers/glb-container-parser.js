@@ -17,6 +17,12 @@ class GlbContainerParser {
         return true;
     }
 
+    /**
+     * @param {string} url - The URL.
+     * @returns {string} The URL without its query.
+     * @ensures !result.includes('?')
+     * @ensures implies(!url.includes('?'), result === url)
+     */
     _getUrlWithoutParams(url) {
         return url.indexOf('?') >= 0 ? url.split('?')[0] : url;
     }

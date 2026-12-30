@@ -85,6 +85,8 @@ class TaaEffect extends CameraFrameEffect {
 
     /**
      * @returns {string} The key.
+     * @ensures implies(this.upscale, result === 'true')
+     * @ensures implies(!this.upscale, result === 'false')
      * @ignore
      */
     buildKey() {

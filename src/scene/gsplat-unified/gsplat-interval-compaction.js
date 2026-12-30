@@ -394,6 +394,7 @@ class GSplatIntervalCompaction {
      * Forces the next {@link uploadIntervals} call to re-upload interval metadata, even for the
      * same world-state version. Used after a work-buffer rebuild, where boundsBaseIndex values may
      * have shifted and the cached upload is stale.
+     * @ensures this._uploadedVersion === -1
      */
     invalidateUpload() {
         this._uploadedVersion = -1;

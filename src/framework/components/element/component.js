@@ -412,6 +412,7 @@ class ElementComponent extends Component {
 
     /**
      * @type {number}
+     * @ensures implies(this._margin.z === 0, result === this._localAnchor.z || Number.isNaN(this._localAnchor.z))
      * @private
      */
     get _absRight() {
@@ -420,6 +421,7 @@ class ElementComponent extends Component {
 
     /**
      * @type {number}
+     * @ensures implies(this._margin.w === 0, result === this._localAnchor.w || Number.isNaN(this._localAnchor.w))
      * @private
      */
     get _absTop() {
