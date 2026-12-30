@@ -2332,7 +2332,9 @@ function _defineTex2D(name, channel = 'rgb', vertexColor = true, uv = 0) {
 
 // Adding or removing an object selects different shader code (e.g. the reflection or ambient
 // source), while replacing one object with another only changes uniform data.
-const dirtyShaderOnPresence = (oldValue, newValue) => !!oldValue !== !!newValue;
+function dirtyShaderOnPresence(oldValue, newValue) {
+    return !!oldValue !== !!newValue;
+}
 
 // Environment textures additionally need a different decode when the encoding changes.
 const dirtyShaderOnEnvTexture = (oldValue, newValue) => {

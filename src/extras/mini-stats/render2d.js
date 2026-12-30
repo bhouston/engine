@@ -97,6 +97,12 @@ const fragmentShaderWGSL = /* wgsl */ `
 `;
 
 class Render2d {
+    data = null;
+
+    buffer = null;
+
+    indexBuffer = null;
+
     constructor(device, maxQuads = 128) {
         this.device = device;
         this.format = new VertexFormat(device, [

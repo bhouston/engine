@@ -373,7 +373,10 @@ class ElementComponent extends Component {
         this._type = ELEMENTTYPE_GROUP;
 
         // element types
+        /** @type {ImageElement|null} */
         this._image = null;
+
+        /** @type {TextElement|null} */
         this._text = null;
         this._group = null;
 

@@ -202,7 +202,7 @@ class RigidBodyComponent extends Component {
     _simulationEnabled = false;
 
     /**
-     * @type {typeof BODYTYPE_DYNAMIC|typeof BODYTYPE_KINEMATIC|typeof BODYTYPE_STATIC}
+     * @type {string}
      * @private
      */
     _type = BODYTYPE_STATIC;

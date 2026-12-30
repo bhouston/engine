@@ -154,6 +154,21 @@ class Light {
 
     _shape = LIGHTSHAPE_PUNCTUAL;
 
+    /** @type {BoundingBox|null} */
+    _shadowBounds = null;
+
+    _cascadeBlend = 0;
+
+    _normalOffsetBias = 0;
+
+    shadowUpdateMode = SHADOWUPDATE_REALTIME;
+
+    /** @type {number[]|null} */
+    shadowUpdateOverrides = null;
+
+    /** @type {boolean} */
+    _usePhysicalUnits = false;
+
     /**
      * The Layers the light is on.
      *

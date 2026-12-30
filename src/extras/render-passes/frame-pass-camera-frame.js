@@ -84,8 +84,18 @@ class FramePassCameraFrame extends FramePass {
 
     scenePassHalf;
 
+    /** @type {FramePassColorGrab|null} */
+    colorGrabPass = null;
+
+    scenePassTransparent = null;
+
+    afterPass = null;
+
     /** @type {Texture|null} */
     sceneTextureHalf = null;
+
+    /** @type {RenderTarget|null} */
+    rtHalf = null;
 
     /**
      * The values of the frame being prepared, handed to the effects - one object, refilled every

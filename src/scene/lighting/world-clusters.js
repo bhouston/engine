@@ -37,6 +37,9 @@ class WorldClusters {
     /** @type {Texture} */
     clusterTexture;
 
+    /** @type {boolean} */
+    _cellsDirty = false;
+
     constructor(device) {
         this.device = device;
         this.name = 'Untitled';

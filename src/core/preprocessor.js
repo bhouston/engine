@@ -70,7 +70,9 @@ const getKeyword = (source, position) => {
     return undefined;
 };
 
-const isBlank = character => character === ' ' || character === '\t';
+function isBlank(character) {
+    return character === ' ' || character === '\t';
+}
 
 /**
  * Pure static class implementing subset of C-style preprocessor.

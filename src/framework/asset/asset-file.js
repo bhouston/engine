@@ -4,6 +4,24 @@
  * @ignore
  */
 class AssetFile {
+    /** @type {string} */
+    url = '';
+
+    /** @type {string} */
+    filename = '';
+
+    /** @type {string|null} */
+    hash = null;
+
+    /** @type {number|null} */
+    size = null;
+
+    /** @type {object|null} */
+    opt = null;
+
+    /** @type {object|null} */
+    contents = null;
+
     /**
      * @param {string} [url] - The url.
      * @param {string} [filename] - The file name.

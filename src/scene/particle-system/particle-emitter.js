@@ -243,6 +243,294 @@ class ParticleEmitter {
     /** @type {Texture|null} */
     colorMap = null;
 
+    // set by the constructor from the options
+    numParticles = 1;
+
+    emitterShape = 0;
+
+    emitterExtents = null;
+
+    emitterRadius = 0;
+
+    sort = 0;
+
+    particleTexIN = null;
+
+    particleTexOUT = null;
+
+    particleTexStart = null;
+
+    rtParticleTexIN = null;
+
+    rtParticleTexOUT = null;
+
+    internalTex3 = null;
+
+    mesh = null;
+
+    localVelocityGraph = null;
+
+    velocityGraph = null;
+
+    colorGraph = null;
+
+    rotationSpeedGraph = null;
+
+    scaleGraph = null;
+
+    alphaGraph = null;
+
+    radialSpeedGraph = null;
+
+    localVelocityGraph2 = null;
+
+    velocityGraph2 = null;
+
+    colorGraph2 = null;
+
+    rotationSpeedGraph2 = null;
+
+    scaleGraph2 = null;
+
+    alphaGraph2 = null;
+
+    radialSpeedGraph2 = null;
+
+    lifetime = 0;
+
+    node = null;
+
+    /** @type {boolean} */
+    localSpace = false;
+
+    emitterExtentsInner = null;
+
+    blendType = 0;
+
+    /** @type {boolean} */
+    depthWrite = false;
+
+    stretch = 0;
+
+    animNumFrames = 0;
+
+    animTilesX = 0;
+
+    animTilesY = 0;
+
+    normalMap = null;
+
+    intensity = 0;
+
+    rate = 0;
+
+    rate2 = 0;
+
+    /** @type {boolean} */
+    wrap = false;
+
+    wrapBounds = null;
+
+    /** @type {boolean} */
+    lighting = false;
+
+    depthSoftening = 0;
+
+    orientation = 0;
+
+    particleNormal = null;
+
+    animStartFrame = 0;
+
+    animSpeed = 0;
+
+    animNumAnimations = 0;
+
+    animIndex = 0;
+
+    /** @type {boolean} */
+    randomizeAnimIndex = false;
+
+    scene = null;
+
+    /** @type {boolean} */
+    loop = false;
+
+    onFinished = null;
+
+    /** @type {boolean} */
+    preWarm = false;
+
+    /** @type {VertexBuffer|undefined} */
+    vertexBuffer = undefined;
+
+    /** @type {IndexBuffer|undefined} */
+    indexBuffer = undefined;
+
+    graphicsDevice = null;
+
+    precision = null;
+
+    _addTimeTime = null;
+
+    useFog = null;
+
+    _gpuUpdater = null;
+
+    _cpuUpdater = null;
+
+    emitterPosUniform = null;
+
+    wrapBoundsUniform = null;
+
+    emitterScaleUniform = null;
+
+    animTilesParams = null;
+
+    animParams = null;
+
+    animIndexParams = null;
+
+    vbToSort = null;
+
+    vbOld = null;
+
+    particleDistance = null;
+
+    camera = null;
+
+    swapTex = null;
+
+    useMesh = null;
+
+    useCpu = null;
+
+    localBounds = null;
+
+    worldBoundsNoTrail = null;
+
+    worldBoundsTrail = null;
+
+    worldBounds = null;
+
+    prevEmitterExtents = null;
+
+    prevEmitterRadius = null;
+
+    timeToSwitchBounds = null;
+
+    shaderParticleUpdateRespawn = null;
+
+    shaderParticleUpdateNoRespawn = null;
+
+    shaderParticleUpdateOnStop = null;
+
+    numParticleVerts = null;
+
+    numParticleIndices = null;
+
+    meshInstance = null;
+
+    drawOrder = null;
+
+    seed = null;
+
+    fixedTimeStep = null;
+
+    maxSubSteps = null;
+
+    simTime = null;
+
+    simTimeTotal = null;
+
+    beenReset = null;
+
+    spawnBounds = null;
+
+    numParticlesPot = null;
+
+    particleTex = null;
+
+    qLocalVelocity = null;
+
+    qVelocity = null;
+
+    qColor = null;
+
+    qRotSpeed = null;
+
+    qScale = null;
+
+    qAlpha = null;
+
+    qRadialSpeed = null;
+
+    qLocalVelocity2 = null;
+
+    qVelocity2 = null;
+
+    qColor2 = null;
+
+    qRotSpeed2 = null;
+
+    qScale2 = null;
+
+    qAlpha2 = null;
+
+    qRadialSpeed2 = null;
+
+    localVelocityUMax = null;
+
+    velocityUMax = null;
+
+    colorUMax = null;
+
+    rotSpeedUMax = null;
+
+    scaleUMax = null;
+
+    alphaUMax = null;
+
+    radialSpeedUMax = null;
+
+    qLocalVelocityDiv = null;
+
+    qVelocityDiv = null;
+
+    qColorDiv = null;
+
+    qRotSpeedDiv = null;
+
+    qScaleDiv = null;
+
+    qAlphaDiv = null;
+
+    qRadialSpeedDiv = null;
+
+    vbCPU = null;
+
+    endTime = null;
+
+    emitterRadiusInner = null;
+
+    initialVelocity = null;
+
+    screenSpace = null;
+
+    mode = null;
+
+    halfLambert = null;
+
+    alignToMotion = null;
+
+    useTonemap = null;
+
+    startAngle = null;
+
+    startAngle2 = null;
+
+    animLoop = null;
+
     constructor(graphicsDevice, options) {
         Debug.assert(hasFeature(graphicsDevice, FEATURE_PARTICLES), 'A particle emitter needs the particles feature to be installed.');
         this.graphicsDevice = graphicsDevice;

@@ -149,9 +149,9 @@ class GSplatWorkBuffer {
     /**
      * Color-only render target for updating just the dataColor stream.
      *
-     * @type {RenderTarget}
+     * @type {RenderTarget|null}
      */
-    colorRenderTarget;
+    colorRenderTarget = null;
 
     /** @type {Texture|undefined} */
     orderTexture;
@@ -162,11 +162,11 @@ class GSplatWorkBuffer {
     /** @type {UploadStream} */
     uploadStream;
 
-    /** @type {GSplatWorkBufferRenderPass} */
-    renderPass;
+    /** @type {GSplatWorkBufferRenderPass|null} */
+    renderPass = null;
 
-    /** @type {GSplatWorkBufferRenderPass} */
-    colorRenderPass;
+    /** @type {GSplatWorkBufferRenderPass|null} */
+    colorRenderPass = null;
 
     /**
      * Stream-set version the render targets were created for.
