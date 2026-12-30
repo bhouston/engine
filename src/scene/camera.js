@@ -313,6 +313,7 @@ class Camera {
         this._aspectRatioMode = ASPECT_AUTO;
         this._calculateProjection = null;
         this._calculateTransform = null;
+        /** @type {Color} */
         this._clearColor = new Color(0.75, 0.75, 0.75, 1);
         this._clearColors = null;
         /** @type {boolean} */
@@ -333,15 +334,20 @@ class Camera {
         this._frustumCulling = true;
         /** @type {boolean} */
         this._horizontalFov = false;
+        /** @type {number[]} */
         this._layers = [LAYERID_WORLD, LAYERID_DEPTH, LAYERID_SKYBOX, LAYERID_UI, LAYERID_IMMEDIATE];
+        /** @type {Set<number>} */
         this._layersSet = new Set(this._layers);
         this._nearClip = 0.1;
         this._node = null;
         this._orthoHeight = 10;
         this._projection = PROJECTION_PERSPECTIVE;
+        /** @type {Vec2} */
         this._projectionOffset = new Vec2();
+        /** @type {Vec4} */
         this._rect = new Vec4(0, 0, 1, 1);
         this._renderTarget = null;
+        /** @type {Vec4} */
         this._scissorRect = new Vec4(0, 0, 1, 1);
         /** @type {boolean} */
         this._scissorRectClear = false; // by default rect is used when clearing. this allows scissorRect to be used when clearing.
@@ -349,10 +355,13 @@ class Camera {
         this._shutter = 1.0 / 1000.0;
         this._sensitivity = 1000;
 
+        /** @type {Mat4} */
         this._projMat = new Mat4();
         /** @type {boolean} */
         this._projMatDirty = true;
+        /** @type {Mat4} */
         this._projMatSkybox = new Mat4(); // projection matrix used by skybox rendering shader is always perspective
+        /** @type {Mat4} */
         this._viewMat = new Mat4();
         /** @type {boolean} */
         this._viewMatDirty = true;
@@ -525,6 +534,8 @@ class Camera {
 
     /**
      * True if the camera clears the full render target. (viewport / scissor are full size)
+     * @ensures implies(!this._scissorRectClear, result === (this._rect.x === 0 && this._rect.y === 0 && this._rect.z === 1 && this._rect.w === 1))
+     * @ensures implies(this._scissorRectClear, result === (this._scissorRect.x === 0 && this._scissorRect.y === 0 && this._scissorRect.z === 1 && this._scissorRect.w === 1))
      */
     get fullSizeClearRect() {
         const rect = this._scissorRectClear ? this.scissorRect : this._rect;

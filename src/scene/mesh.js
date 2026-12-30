@@ -289,6 +289,7 @@ class Mesh extends RefCountedObject {
      * AABB representing object space bounds of the mesh.
      *
      * @private
+     * @type {BoundingBox}
      */
     _aabb = new BoundingBox();
 
@@ -332,6 +333,7 @@ class Mesh extends RefCountedObject {
         super();
         this.id = id++;
         Debug.assert(graphicsDevice, 'Mesh constructor takes a GraphicsDevice as a parameter, and it was not provided.');
+        /** @type {GraphicsDevice} */
         this.device = graphicsDevice;
 
         this._storageIndex = options?.storageIndex || false;
@@ -430,6 +432,9 @@ class Mesh extends RefCountedObject {
      * Sets the axis-aligned bounding box for the object space vertices of this mesh.
      *
      * @type {BoundingBox}
+     * @param {BoundingBox} aabb - The new bounding box.
+     * @requires Number.isSafeInteger(this._aabbVer + 1) && 0 <= this._aabbVer
+     * @ensures this._aabb === aabb && this._aabbVer === old(this._aabbVer) + 1
      */
     set aabb(aabb) {
         this._aabb = aabb;

@@ -128,11 +128,13 @@ class ScaleGizmo extends TransformGizmo {
      * Whether planes scale uniformly.
      *
      * @protected
+     * @type {boolean}
      */
     _uniform = false;
 
     /**
      * Flips the planes to face the camera.
+     * @type {boolean}
      */
     flipPlanes = true;
 
@@ -202,6 +204,8 @@ class ScaleGizmo extends TransformGizmo {
      * Sets whether planes scale uniformly.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
+     * @ensures this._uniform === value
      */
     set uniform(value) {
         this._uniform = value ?? this._uniform;

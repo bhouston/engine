@@ -117,6 +117,7 @@ class Material {
 
     /**
      * The name of the material.
+     * @type {string}
      */
     name = 'Untitled';
 
@@ -180,10 +181,14 @@ class Material {
      * render target to use a blendable format with an alpha channel, and is silently ignored
      * otherwise - note that {@link PIXELFORMAT_RG11B10F}, the default HDR format used by
      * {@link CameraFrame}, has no alpha channel.
+     * @type {boolean}
      */
     alphaToCoverage = false;
 
-    /** @ignore */
+    /**
+     * @ignore
+     * @type {BlendState}
+     */
     _blendState = new BlendState();
 
     /**
@@ -194,7 +199,10 @@ class Material {
      */
     _sceneTexturesWrite;
 
-    /** @ignore */
+    /**
+     * @ignore
+     * @type {DepthState}
+     */
     _depthState = new DepthState();
 
     /**
@@ -249,6 +257,7 @@ class Material {
     // this is deprecated, keeping for backwards compatibility
     _oldChunks = {};
 
+    /** @type {boolean} */
     _dirtyShader = true;
 
     /**
@@ -999,6 +1008,9 @@ class Material {
      * {@link depthFunc} and {@link depthWrite}.
      *
      * @type {DepthState}
+     * @param {DepthState} value - The new value.
+     * @ensures Object.is(this._depthState.data, old(value.data)) && Object.is(this._depthState.key, old(value.key))
+     * @ensures Object.is(this._depthState._depthBias, old(value._depthBias))
      */
     set depthState(value) {
         this._depthState.copy(value);

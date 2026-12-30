@@ -140,6 +140,7 @@ class AutoExposureEffect extends CameraFrameEffect {
      * The latest histogram read back.
      *
      * @private
+     * @type {Uint32Array}
      */
     _histogram = new Uint32Array(AUTO_EXPOSURE_BINS);
 
@@ -163,6 +164,7 @@ class AutoExposureEffect extends CameraFrameEffect {
      * Whether the next measurement is adapted to at once.
      *
      * @private
+     * @type {boolean}
      */
     _snap = true;
 
@@ -263,6 +265,8 @@ class AutoExposureEffect extends CameraFrameEffect {
     /**
      * Adapts the exposure to the next measurement at once, rather than gradually - for a cut to a
      * different view, after which a gradual adaptation would look out of place.
+     * @requires Number.isSafeInteger(this._measurement + 1) && 0 <= this._measurement
+     * @ensures this._measurement === old(this._measurement) + 1 && this._averageLog2 === null && this._snap
      */
     reset() {
         this._measurement++;

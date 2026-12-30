@@ -62,6 +62,7 @@ class Untar extends EventHandler {
      * Any data after it is ignored.
      *
      * @private
+     * @type {boolean}
      */
     ended = false;
 
@@ -276,6 +277,8 @@ class Untar extends EventHandler {
     /**
      * Stop reading the archive and release the received data.
      *
+     * @ensures this.ended && this.chunks.length === 0 && this.bytesAvailable === 0
+     * @ensures this.chunkIndex === 0 && this.chunkOffset === 0
      * @private
      */
     end() {

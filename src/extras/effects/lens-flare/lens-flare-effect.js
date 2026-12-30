@@ -103,7 +103,10 @@ class LensFlareEffect extends CameraFrameEffect {
      */
     _shapeLibrary = null;
 
-    /** @private */
+    /**
+     * @private
+     * @type {boolean}
+     */
     _shapesDirty = true;
 
     /**
@@ -176,6 +179,8 @@ class LensFlareEffect extends CameraFrameEffect {
      * again, so assign it after editing its shapes in place, or when a texture has loaded.
      *
      * @type {LensFlareShapeLibrary|null}
+     * @param {LensFlareShapeLibrary|null} value - The new value.
+     * @ensures this._shapeLibrary === value && this._shapesDirty
      */
     set shapes(value) {
         this._shapeLibrary = value;

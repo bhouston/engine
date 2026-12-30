@@ -555,10 +555,13 @@ class WideLineRenderer {
     /** @type {Layer} @ignore */
     _layer;
 
+    /** @type {boolean} */
     _depthTest = true;
 
+    /** @type {boolean} */
     _depthWrite = true;
 
+    /** @type {boolean} */
     _enabled = true;
 
     _widthUnits = LINEWIDTH_SCREEN;
@@ -567,8 +570,10 @@ class WideLineRenderer {
 
     _segmentCount = 0;
 
+    /** @type {boolean} */
     _dirty = true;
 
+    /** @type {boolean} */
     _destroyed = false;
 
     /** @type {VertexBuffer|null} @ignore */
@@ -583,6 +588,7 @@ class WideLineRenderer {
      * @param {AppBase} app - The application.
      */
     constructor(app) {
+        /** @type {AppBase} */
         this.app = app;
         this.device = app.graphicsDevice;
 
@@ -620,6 +626,7 @@ class WideLineRenderer {
         this.material.depthWrite = this._depthWrite;
         this.material.update();
 
+        /** @type {MeshInstance} */
         this.meshInstance = new MeshInstance(
             createTemplateMesh(this.device),
             this.material,
@@ -793,6 +800,8 @@ class WideLineRenderer {
      * Whether this renderer is visible. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
+     * @ensures this._enabled === value
      */
     set enabled(value) {
         value = !!value;
@@ -1018,7 +1027,11 @@ class WideLineRenderer {
         return offset;
     }
 
-    /** @ignore */
+    /**
+     * @ensures implies(!this._enabled || this._segmentCount <= 0, !this.meshInstance.visible)
+     * @ensures implies(this._enabled && this._segmentCount > 0, this.meshInstance.visible)
+     * @ignore
+     */
     _updateVisibility() {
         this.meshInstance.visible = this._enabled && this._segmentCount > 0;
     }

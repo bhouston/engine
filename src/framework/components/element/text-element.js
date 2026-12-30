@@ -803,20 +803,47 @@ class TextElement {
     }
 
     // char is space, tab, or dash
+    /**
+     * @param {string} char - One character.
+     * @returns {boolean} Whether a line can break after this character.
+     * @ensures implies(char === ' ' || char === '\t' || char === '-' || char === '\u200b', result)
+     * @ensures implies(char === 'a' || char === '', !result)
+     */
     _isWordBoundary(char) {
         return WORD_BOUNDARY_CHAR.test(char);
     }
 
+    /**
+     * @param {string|null} nextchar - The next character, or null at the end of the text.
+     * @returns {boolean} Whether a line can break before this character.
+     * @ensures implies(nextchar === null, !result)
+     * @ensures implies(nextchar === '」' || nextchar === '々', !result)
+     * @ensures implies(nextchar === 'a', result)
+     */
     _isValidNextChar(nextchar) {
         return (nextchar !== null) && !NO_LINE_BREAK_CJK_CHAR.test(nextchar);
     }
 
     // char is a CJK character and next character is a CJK boundary
+    /**
+     * @param {string} char - One character.
+     * @param {string} nextchar - The next character.
+     * @returns {boolean} Whether the word ends between the two characters.
+     * @ensures implies(char === 'a', !result)
+     * @ensures implies(char === '漢' && (nextchar === ' ' || nextchar === 'a' || nextchar === '7'), result)
+     * @ensures implies(nextchar === '字', !result)
+     */
     _isNextCJKBoundary(char, nextchar) {
         return CJK_CHAR.test(char) && (WORD_BOUNDARY_CHAR.test(nextchar) || ALPHANUMERIC_CHAR.test(nextchar));
     }
 
     // next character is a CJK character that can be a whole word
+    /**
+     * @param {string} nextchar - The next character.
+     * @returns {boolean} Whether the next character is a word of its own.
+     * @ensures implies(nextchar === '漢' || nextchar === '한', result)
+     * @ensures implies(nextchar === 'a' || nextchar === ' ', !result)
+     */
     _isNextCJKWholeWord(nextchar) {
         return CJK_CHAR.test(nextchar);
     }

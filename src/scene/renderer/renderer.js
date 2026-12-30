@@ -380,6 +380,7 @@ class Renderer {
      * @param {Scene} scene - The scene.
      */
     constructor(graphicsDevice, scene) {
+        /** @type {GraphicsDevice} */
         this.device = graphicsDevice;
         this.scene = scene;
 
@@ -1192,6 +1193,9 @@ class Renderer {
      *
      * @param {MeshInstance} meshInstance - The mesh instance being drawn.
      * @returns {boolean} True when the mesh instance overrides a uniform or a texture.
+     * @param {MeshInstance} meshInstance - The mesh instance.
+     * @ensures implies(meshInstance._materialOverrides.length === 0 && meshInstance._materialTextureOverrides.length === 0, !result)
+     * @ensures implies(meshInstance._materialOverrides.length > 0 || meshInstance._materialTextureOverrides.length > 0, result)
      */
     hasMaterialOverrides(meshInstance) {
         return meshInstance._materialOverrides.length > 0 ||
@@ -1207,6 +1211,10 @@ class Renderer {
      * @param {MeshInstance} meshInstance - The mesh instance being drawn.
      * @param {Material} material - Its material.
      * @returns {boolean} True when the copy is needed.
+     * @param {MeshInstance} meshInstance - The mesh instance.
+     * @param {Material} material - The material.
+     * @ensures implies(meshInstance._materialOverrides.length > 0, result)
+     * @ensures implies(meshInstance._materialOverrides.length === 0 && meshInstance._materialTextureOverrides.length === 0, result === (meshInstance._materialLayoutVersion !== material._layoutVersion))
      */
     needsMaterialOverrideBindGroup(meshInstance, material) {
         return this.hasMaterialOverrides(meshInstance) ||

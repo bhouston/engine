@@ -179,6 +179,9 @@ class WireRenderer {
 
     /**
      * @returns {number} The circle segment count, clamped to a usable range.
+     * @requires !Number.isNaN(this.segments)
+     * @ensures result >= 3 && Math.floor(result) === result
+     * @ensures implies(this.segments < 4, result === 3)
      * @ignore
      */
     _steps() {

@@ -203,15 +203,19 @@ class ScriptComponent extends Component {
         // this is reliable for any script name, and unlike `_scripts` it is not affected by move()
         this._declarationOrder = [];
         this._destroyedScripts = [];
+        /** @type {boolean} */
         this._destroyed = false;
         this._scriptsData = null;
+        /** @type {boolean} */
         this._oldState = true;
 
         // whether this component is currently being enabled
+        /** @type {boolean} */
         this._beingEnabled = false;
         // if true then we are currently looping through
         // script instances. This is used to prevent a scripts array
         // from being modified while a loop is being executed
+        /** @type {boolean} */
         this._isLoopingThroughScripts = false;
 
         // the order that this component will be updated
@@ -321,6 +325,10 @@ class ScriptComponent extends Component {
 
     // Sets isLoopingThroughScripts to false and returns
     // its previous value
+    /**
+     * @returns {boolean} The previous value.
+     * @ensures result === old(this._isLoopingThroughScripts) && this._isLoopingThroughScripts
+     */
     _beginLooping() {
         const looping = this._isLoopingThroughScripts;
         this._isLoopingThroughScripts = true;
