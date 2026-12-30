@@ -267,6 +267,15 @@ class GraphicsDevice extends EventHandler {
     maxSamples = 1;
 
     /**
+     * The number of texture units, including those of the vertex shader. The WebGL device replaces it
+     * with the value of the context.
+     *
+     * @type {number}
+     * @ignore
+     */
+    maxCombinedTextures = 16;
+
+    /**
      * True if the main framebuffer contains stencil attachment.
      *
      * @ignore

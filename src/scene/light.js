@@ -144,6 +144,9 @@ class LightRenderData {
  * @ignore
  */
 class Light {
+    /** @type {LightRenderData[]|null} */
+    _renderData = null;
+
     /**
      * The Layers the light is on.
      *

@@ -81,6 +81,9 @@ class WorldClusters {
         return this._usedLights;
     }
 
+    /** @type {number} */
+    _maxCellLightCount = 0;
+
     set maxCellLightCount(count) {
 
         if (count !== this._maxCellLightCount) {

@@ -68,4 +68,4 @@ const BitPacking = {
     any
 };
 
-export { BitPacking };
+export { BitPacking, all, any, get, set };

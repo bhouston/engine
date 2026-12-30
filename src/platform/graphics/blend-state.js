@@ -1,5 +1,5 @@
 import { Debug } from '../../core/debug.js';
-import { BitPacking } from '../../core/math/bit-packing.js';
+import { all, get, set } from '../../core/math/bit-packing.js';
 import { StringIds } from '../../core/string-ids.js';
 import {
     BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ZERO, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA,
@@ -45,10 +45,10 @@ const usesSecondarySource = factor => factor >= BLENDMODE_SRC1_COLOR && factor <
 
 // True if any blend factor of the supplied packed state uses the secondary fragment output.
 const stateUsesSecondarySource = state => (
-    usesSecondarySource(BitPacking.get(state, colorSrcFactorShift, factorMask)) ||
-    usesSecondarySource(BitPacking.get(state, colorDstFactorShift, factorMask)) ||
-    usesSecondarySource(BitPacking.get(state, alphaSrcFactorShift, factorMask)) ||
-    usesSecondarySource(BitPacking.get(state, alphaDstFactorShift, factorMask))
+    usesSecondarySource(get(state, colorSrcFactorShift, factorMask)) ||
+    usesSecondarySource(get(state, colorDstFactorShift, factorMask)) ||
+    usesSecondarySource(get(state, alphaSrcFactorShift, factorMask)) ||
+    usesSecondarySource(get(state, alphaDstFactorShift, factorMask))
 );
 
 /**
@@ -169,7 +169,7 @@ class BlendState {
      * @type {boolean}
      */
     set blend(value) {
-        this.attachment0 = BitPacking.set(this.attachment0, value ? 1 : 0, blendShift);
+        this.attachment0 = set(this.attachment0, value ? 1 : 0, blendShift);
         this._keyDirty = true;
     }
 
@@ -179,20 +179,20 @@ class BlendState {
      * @type {boolean}
      */
     get blend() {
-        return BitPacking.all(this.attachment0, blendShift);
+        return all(this.attachment0, blendShift);
     }
 
     setColorBlend(op, srcFactor, dstFactor) {
-        this.attachment0 = BitPacking.set(this.attachment0, op, colorOpShift, opMask);
-        this.attachment0 = BitPacking.set(this.attachment0, srcFactor, colorSrcFactorShift, factorMask);
-        this.attachment0 = BitPacking.set(this.attachment0, dstFactor, colorDstFactorShift, factorMask);
+        this.attachment0 = set(this.attachment0, op, colorOpShift, opMask);
+        this.attachment0 = set(this.attachment0, srcFactor, colorSrcFactorShift, factorMask);
+        this.attachment0 = set(this.attachment0, dstFactor, colorDstFactorShift, factorMask);
         this._keyDirty = true;
     }
 
     setAlphaBlend(op, srcFactor, dstFactor) {
-        this.attachment0 = BitPacking.set(this.attachment0, op, alphaOpShift, opMask);
-        this.attachment0 = BitPacking.set(this.attachment0, srcFactor, alphaSrcFactorShift, factorMask);
-        this.attachment0 = BitPacking.set(this.attachment0, dstFactor, alphaDstFactorShift, factorMask);
+        this.attachment0 = set(this.attachment0, op, alphaOpShift, opMask);
+        this.attachment0 = set(this.attachment0, srcFactor, alphaSrcFactorShift, factorMask);
+        this.attachment0 = set(this.attachment0, dstFactor, alphaDstFactorShift, factorMask);
         this._keyDirty = true;
     }
 
@@ -204,68 +204,68 @@ class BlendState {
     }
 
     get colorOp() {
-        return BitPacking.get(this.attachment0, colorOpShift, opMask);
+        return get(this.attachment0, colorOpShift, opMask);
     }
 
     get colorSrcFactor() {
-        return BitPacking.get(this.attachment0, colorSrcFactorShift, factorMask);
+        return get(this.attachment0, colorSrcFactorShift, factorMask);
     }
 
     get colorDstFactor() {
-        return BitPacking.get(this.attachment0, colorDstFactorShift, factorMask);
+        return get(this.attachment0, colorDstFactorShift, factorMask);
     }
 
     get alphaOp() {
-        return BitPacking.get(this.attachment0, alphaOpShift, opMask);
+        return get(this.attachment0, alphaOpShift, opMask);
     }
 
     get alphaSrcFactor() {
-        return BitPacking.get(this.attachment0, alphaSrcFactorShift, factorMask);
+        return get(this.attachment0, alphaSrcFactorShift, factorMask);
     }
 
     get alphaDstFactor() {
-        return BitPacking.get(this.attachment0, alphaDstFactorShift, factorMask);
+        return get(this.attachment0, alphaDstFactorShift, factorMask);
     }
 
     set redWrite(value) {
-        this.attachment0 = BitPacking.set(this.attachment0, value ? 1 : 0, redWriteShift);
+        this.attachment0 = set(this.attachment0, value ? 1 : 0, redWriteShift);
         this._keyDirty = true;
     }
 
     get redWrite() {
-        return BitPacking.all(this.attachment0, redWriteShift);
+        return all(this.attachment0, redWriteShift);
     }
 
     set greenWrite(value) {
-        this.attachment0 = BitPacking.set(this.attachment0, value ? 1 : 0, greenWriteShift);
+        this.attachment0 = set(this.attachment0, value ? 1 : 0, greenWriteShift);
         this._keyDirty = true;
     }
 
     get greenWrite() {
-        return BitPacking.all(this.attachment0, greenWriteShift);
+        return all(this.attachment0, greenWriteShift);
     }
 
     set blueWrite(value) {
-        this.attachment0 = BitPacking.set(this.attachment0, value ? 1 : 0, blueWriteShift);
+        this.attachment0 = set(this.attachment0, value ? 1 : 0, blueWriteShift);
         this._keyDirty = true;
     }
 
     get blueWrite() {
-        return BitPacking.all(this.attachment0, blueWriteShift);
+        return all(this.attachment0, blueWriteShift);
     }
 
     set alphaWrite(value) {
-        this.attachment0 = BitPacking.set(this.attachment0, value ? 1 : 0, alphaWriteShift);
+        this.attachment0 = set(this.attachment0, value ? 1 : 0, alphaWriteShift);
         this._keyDirty = true;
     }
 
     get alphaWrite() {
-        return BitPacking.all(this.attachment0, alphaWriteShift);
+        return all(this.attachment0, alphaWriteShift);
     }
 
     get allWrite() {
         // return a number with all 4 bits, for fast compare
-        return BitPacking.get(this.attachment0, allWriteShift, allWriteMasks);
+        return get(this.attachment0, allWriteShift, allWriteMasks);
     }
 
     /**

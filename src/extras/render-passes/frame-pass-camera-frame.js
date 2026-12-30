@@ -76,7 +76,7 @@ const _sceneDepthFormats = [PIXELFORMAT_R32F, PIXELFORMAT_R16F];
 class FramePassCameraFrame extends FramePass {
     app;
 
-    prePass;
+    prePass = null;
 
     scenePass;
 

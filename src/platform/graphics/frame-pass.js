@@ -30,7 +30,7 @@ class FramePass {
      * @type {string}
      * @private
      */
-    _name;
+    _name = '';
 
     /**
      * The graphics device.

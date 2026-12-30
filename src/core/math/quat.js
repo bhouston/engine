@@ -569,16 +569,16 @@ class Quat {
         }
 
         const halfToRad = 0.5 * DEG_TO_RAD;
-        ex *= halfToRad;
-        ey *= halfToRad;
-        ez *= halfToRad;
+        const hx = ex * halfToRad;
+        const hy = /** @type {number} */ (ey) * halfToRad;
+        const hz = /** @type {number} */ (ez) * halfToRad;
 
-        const sx = Math.sin(ex);
-        const cx = Math.cos(ex);
-        const sy = Math.sin(ey);
-        const cy = Math.cos(ey);
-        const sz = Math.sin(ez);
-        const cz = Math.cos(ez);
+        const sx = Math.sin(hx);
+        const cx = Math.cos(hx);
+        const sy = Math.sin(hy);
+        const cy = Math.cos(hy);
+        const sz = Math.sin(hz);
+        const cz = Math.cos(hz);
 
         this.x = sx * cy * cz - cx * sy * sz;
         this.y = cx * sy * cz + sx * cy * sz;

@@ -36,26 +36,19 @@ function getCodePointData(string, i = 0) {
         const second = string.charCodeAt(i + 1);
         if (second >= LOW_SURROGATE_BEGIN && second <= LOW_SURROGATE_END) {
             // https://mathiasbynens.be/notes/javascript-encoding#surrogate-formulae
-            return {
-                code: (first - HIGH_SURROGATE_BEGIN) * 0x400 + second - LOW_SURROGATE_BEGIN + 0x10000,
-                long: true
-            };
+            return (first - HIGH_SURROGATE_BEGIN) * 0x400 + second - LOW_SURROGATE_BEGIN + 0x10000;
         }
     }
 
-    return {
-        code: first,
-        long: false
-    };
+    return first;
 }
 
 function isCodeBetween(string, begin, end) {
     if (!string) {
         return false;
     }
-    const codeData = getCodePointData(string);
-    if (codeData) {
-        const code = codeData.code;
+    const code = getCodePointData(string);
+    if (code !== null) {
         return code >= begin && code <= end;
     }
     return false;
@@ -123,8 +116,7 @@ function format(s, ...args) {
  * @returns {number} The code point value for the character in the string.
  */
 function getCodePoint(string, i) {
-    const codePointData = getCodePointData(string, i);
-    return codePointData && codePointData.code;
+    return getCodePointData(string, i);
 }
 
 /**
@@ -140,9 +132,10 @@ function getCodePoints(string) {
     let i = 0;
     const arr = [];
     let codePoint;
-    while (!!(codePoint = getCodePointData(string, i))) {
-        arr.push(codePoint.code);
-        i += codePoint.long ? 2 : 1;
+    while ((codePoint = getCodePointData(string, i)) !== null) {
+        arr.push(codePoint);
+        // code points above 0xFFFF take two characters
+        i += codePoint > 0xFFFF ? 2 : 1;
     }
     return arr;
 }

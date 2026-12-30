@@ -115,7 +115,7 @@ class RenderTarget {
      * @type {Texture[]}
      * @private
      */
-    _colorBuffers;
+    _colorBuffers = null;
 
     /**
      * @type {Texture}

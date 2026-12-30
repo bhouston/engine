@@ -1,4 +1,4 @@
-import { BitPacking } from '../../core/math/bit-packing.js';
+import { all, get, set } from '../../core/math/bit-packing.js';
 import { StringIds } from '../../core/string-ids.js';
 import {
     FUNC_NEVER, FUNC_LESS, FUNC_EQUAL, FUNC_LESSEQUAL, FUNC_GREATER, FUNC_NOTEQUAL, FUNC_GREATEREQUAL,
@@ -102,7 +102,7 @@ class DepthState {
      * @type {boolean}
      */
     set write(value) {
-        this.data = BitPacking.set(this.data, value ? 1 : 0, writeShift);
+        this.data = set(this.data, value ? 1 : 0, writeShift);
         this.updateKey();
     }
 
@@ -112,7 +112,7 @@ class DepthState {
      * @type {boolean}
      */
     get write() {
-        return BitPacking.all(this.data, writeShift);
+        return all(this.data, writeShift);
     }
 
     /**
@@ -131,7 +131,7 @@ class DepthState {
      * @type {number}
      */
     set func(value) {
-        this.data = BitPacking.set(this.data, value, funcShift, funcMask);
+        this.data = set(this.data, value, funcShift, funcMask);
         this.updateKey();
     }
 
@@ -141,7 +141,7 @@ class DepthState {
      * @type {number}
      */
     get func() {
-        return BitPacking.get(this.data, funcShift, funcMask);
+        return get(this.data, funcShift, funcMask);
     }
 
     /**
@@ -214,7 +214,7 @@ class DepthState {
      * @ignore
      */
     copyReversed(rhs) {
-        this.data = BitPacking.set(rhs.data, reverseZFunc[rhs.func], funcShift, funcMask);
+        this.data = set(rhs.data, reverseZFunc[rhs.func], funcShift, funcMask);
         this._depthBias = -rhs._depthBias;
         this._depthBiasSlope = -rhs._depthBiasSlope;
         this.key = rhs.key;

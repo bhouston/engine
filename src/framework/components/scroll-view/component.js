@@ -57,6 +57,9 @@ const _tempScrollValue = new Vec2();
  * @category User Interface
  */
 class ScrollViewComponent extends Component {
+    /** @private */
+    _hasElementListeners = false;
+
     /**
      * Fired whenever the scroll position changes. The handler is passed a {@link Vec2} containing
      * the horizontal and vertical scroll values in the range 0..1.

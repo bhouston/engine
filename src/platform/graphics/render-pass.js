@@ -320,7 +320,7 @@ class RenderPass extends FramePass {
      * @type {DepthStencilAttachmentOps}
      * @ignore
      */
-    depthStencilOps;
+    depthStencilOps = null;
 
     /**
      * True if the render pass uses the full viewport / scissor for rendering into the render target.

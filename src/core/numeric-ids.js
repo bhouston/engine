@@ -14,7 +14,8 @@ class NumericIds {
      * @returns {number} A unique sequential ID.
      */
     get() {
-        return this._counter++;
+        this._counter++;
+        return this._counter - 1;
     }
 }
 
