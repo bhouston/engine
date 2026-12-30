@@ -1,4 +1,4 @@
-import { math } from './math.js';
+import { math, clamp } from './math.js';
 
 /**
  * Converts a 0-1 color component to a 0-255 byte, clamping values outside that range.
@@ -6,7 +6,7 @@ import { math } from './math.js';
  * @param {number} v - The color component.
  * @returns {number} The byte value.
  */
-const toByte = v => math.clamp(Math.round(v * 255), 0, 255);
+const toByte = v => clamp(Math.round(v * 255), 0, 255);
 
 // The sRGB transfer functions (IEC 61966-2-1), which GPUs apply when they sample an sRGB texture
 // or write an sRGB render target, so a color converted here matches theirs exactly
@@ -86,28 +86,28 @@ class Color {
          *
          * @type {number}
          */
-        this.r = r;
+        this.r = /** @type {number} */ (r);
 
         /**
          * The green component of the color.
          *
          * @type {number}
          */
-        this.g = g;
+        this.g = /** @type {number} */ (g);
 
         /**
          * The blue component of the color.
          *
          * @type {number}
          */
-        this.b = b;
+        this.b = /** @type {number} */ (b);
 
         /**
          * The alpha component of the color.
          *
          * @type {number}
          */
-        this.a = a;
+        this.a = /** @type {number} */ (a);
     }
 
     /**
@@ -222,11 +222,12 @@ class Color {
      * c.linear();
      * // c is now approximately [0.214, 0.214, 0.214, 1]
      */
-    linear(src = this) {
-        this.r = srgbToLinear(src.r);
-        this.g = srgbToLinear(src.g);
-        this.b = srgbToLinear(src.b);
-        this.a = src.a;
+    linear(src) {
+        const from = src === undefined ? this : src;
+        this.r = srgbToLinear(from.r);
+        this.g = srgbToLinear(from.g);
+        this.b = srgbToLinear(from.b);
+        this.a = from.a;
         return this;
     }
 
@@ -242,11 +243,12 @@ class Color {
      * c.gamma();
      * // c is now approximately [0.5, 0.5, 0.5, 1]
      */
-    gamma(src = this) {
-        this.r = linearToSrgb(src.r);
-        this.g = linearToSrgb(src.g);
-        this.b = linearToSrgb(src.b);
-        this.a = src.a;
+    gamma(src) {
+        const from = src === undefined ? this : src;
+        this.r = linearToSrgb(from.r);
+        this.g = linearToSrgb(from.g);
+        this.b = linearToSrgb(from.b);
+        this.a = from.a;
         return this;
     }
 

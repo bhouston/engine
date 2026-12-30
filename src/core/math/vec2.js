@@ -1,5 +1,5 @@
 import { Debug } from '../debug.js';
-import { math } from './math.js';
+import { DEG_TO_RAD, RAD_TO_DEG } from './math.js';
 
 /**
  * A 2-dimensional vector. Vec2 is commonly used to represent 2D positions, directions, texture
@@ -65,14 +65,14 @@ class Vec2 {
          *
          * @type {number}
          */
-        this.x = x;
+        this.x = /** @type {number} */ (x);
 
         /**
          * The second component of the vector.
          *
          * @type {number}
          */
-        this.y = y;
+        this.y = /** @type {number} */ (y);
     }
 
     /**
@@ -500,12 +500,13 @@ class Vec2 {
      * // Outputs 1, 0
      * console.log("The result of the vector normalization is: " + v.toString());
      */
-    normalize(src = this) {
-        const lengthSq = src.x * src.x + src.y * src.y;
+    normalize(src) {
+        const from = src === undefined ? this : src;
+        const lengthSq = from.x * from.x + from.y * from.y;
         if (lengthSq > 0) {
             const invLength = 1 / Math.sqrt(lengthSq);
-            this.x = src.x * invLength;
-            this.y = src.y * invLength;
+            this.x = from.x * invLength;
+            this.y = from.y * invLength;
         }
 
         return this;
@@ -525,7 +526,7 @@ class Vec2 {
      * console.log("Vector after rotation is: " + v.toString());
      */
     rotate(degrees) {
-        const angle = Math.atan2(this.x, this.y) + (degrees * math.DEG_TO_RAD);
+        const angle = Math.atan2(this.x, this.y) + (degrees * DEG_TO_RAD);
         const len = Math.sqrt(this.x * this.x + this.y * this.y);
         this.x = Math.sin(angle) * len;
         this.y = Math.cos(angle) * len;
@@ -543,7 +544,7 @@ class Vec2 {
      * console.log("The angle of the vector is: " + angle);
      */
     angle() {
-        return Math.atan2(this.x, this.y) * math.RAD_TO_DEG;
+        return Math.atan2(this.x, this.y) * RAD_TO_DEG;
     }
 
     /**
@@ -559,7 +560,7 @@ class Vec2 {
      * console.log("The angle between vectors a and b: " + angle);
      */
     angleTo(rhs) {
-        return Math.atan2(this.y * rhs.x - this.x * rhs.y, this.x * rhs.x + this.y * rhs.y) * math.RAD_TO_DEG;
+        return Math.atan2(this.y * rhs.x - this.x * rhs.y, this.x * rhs.x + this.y * rhs.y) * RAD_TO_DEG;
     }
 
     /**
@@ -572,9 +573,10 @@ class Vec2 {
      * v.floor();
      * // v is now [1, 3]
      */
-    floor(src = this) {
-        this.x = Math.floor(src.x);
-        this.y = Math.floor(src.y);
+    floor(src) {
+        const from = src === undefined ? this : src;
+        this.x = Math.floor(from.x);
+        this.y = Math.floor(from.y);
         return this;
     }
 
@@ -588,9 +590,10 @@ class Vec2 {
      * v.ceil();
      * // v is now [2, 4]
      */
-    ceil(src = this) {
-        this.x = Math.ceil(src.x);
-        this.y = Math.ceil(src.y);
+    ceil(src) {
+        const from = src === undefined ? this : src;
+        this.x = Math.ceil(from.x);
+        this.y = Math.ceil(from.y);
         return this;
     }
 
@@ -604,9 +607,10 @@ class Vec2 {
      * v.round();
      * // v is now [1, 4]
      */
-    round(src = this) {
-        this.x = Math.round(src.x);
-        this.y = Math.round(src.y);
+    round(src) {
+        const from = src === undefined ? this : src;
+        this.x = Math.round(from.x);
+        this.y = Math.round(from.y);
         return this;
     }
 

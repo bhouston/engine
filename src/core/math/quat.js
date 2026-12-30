@@ -1,4 +1,4 @@
-import { math } from './math.js';
+import { DEG_TO_RAD, RAD_TO_DEG } from './math.js';
 import { Vec3 } from './vec3.js';
 
 /**
@@ -78,28 +78,28 @@ class Quat {
          *
          * @type {number}
          */
-        this.x = x;
+        this.x = /** @type {number} */ (x);
 
         /**
          * The y component of the quaternion.
          *
          * @type {number}
          */
-        this.y = y;
+        this.y = /** @type {number} */ (y);
 
         /**
          * The z component of the quaternion.
          *
          * @type {number}
          */
-        this.z = z;
+        this.z = /** @type {number} */ (z);
 
         /**
          * The w component of the quaternion.
          *
          * @type {number}
          */
-        this.w = w;
+        this.w = /** @type {number} */ (w);
     }
 
     /**
@@ -129,11 +129,12 @@ class Quat {
      * // q is now [-1, -2, -3, 4]
      * @ignore
      */
-    conjugate(src = this) {
-        this.x = src.x * -1;
-        this.y = src.y * -1;
-        this.z = src.z * -1;
-        this.w = src.w;
+    conjugate(src) {
+        const from = src === undefined ? this : src;
+        this.x = from.x * -1;
+        this.y = from.y * -1;
+        this.z = from.z * -1;
+        this.w = from.w;
 
         return this;
     }
@@ -247,7 +248,7 @@ class Quat {
             axis.y = 0;
             axis.z = 0;
         }
-        return rad * math.RAD_TO_DEG;
+        return rad * RAD_TO_DEG;
     }
 
     /**
@@ -293,7 +294,7 @@ class Quat {
             z = Math.atan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz));
         }
 
-        return eulers.set(x, y, z).mulScalar(math.RAD_TO_DEG);
+        return eulers.set(x, y, z).mulScalar(RAD_TO_DEG);
     }
 
     /**
@@ -308,8 +309,9 @@ class Quat {
      * // Invert in place
      * rot.invert();
      */
-    invert(src = this) {
-        return this.conjugate(src).normalize();
+    invert(src) {
+        const from = src === undefined ? this : src;
+        return this.conjugate(from).normalize();
     }
 
     /**
@@ -413,11 +415,12 @@ class Quat {
      * q.mulScalar(2);
      * // q is now [2, 4, 6, 8]
      */
-    mulScalar(scalar, src = this) {
-        this.x = src.x * scalar;
-        this.y = src.y * scalar;
-        this.z = src.z * scalar;
-        this.w = src.w * scalar;
+    mulScalar(scalar, src) {
+        const from = src === undefined ? this : src;
+        this.x = from.x * scalar;
+        this.y = from.y * scalar;
+        this.z = from.z * scalar;
+        this.w = from.w * scalar;
         return this;
     }
 
@@ -466,17 +469,18 @@ class Quat {
      * // Outputs [0, 0, 0, 1]
      * console.log(v.toString());
      */
-    normalize(src = this) {
-        let len = src.length();
+    normalize(src) {
+        const from = src === undefined ? this : src;
+        let len = from.length();
         if (len === 0) {
             this.x = this.y = this.z = 0;
             this.w = 1;
         } else {
             len = 1 / len;
-            this.x = src.x * len;
-            this.y = src.y * len;
-            this.z = src.z * len;
-            this.w = src.w * len;
+            this.x = from.x * len;
+            this.y = from.y * len;
+            this.z = from.z * len;
+            this.w = from.w * len;
         }
 
         return this;
@@ -517,7 +521,7 @@ class Quat {
      * q.setFromAxisAngle(Vec3.UP, 90);
      */
     setFromAxisAngle(axis, angle) {
-        angle *= 0.5 * math.DEG_TO_RAD;
+        angle *= 0.5 * DEG_TO_RAD;
 
         const sa = Math.sin(angle);
         const ca = Math.cos(angle);
@@ -564,7 +568,7 @@ class Quat {
             ez = vec.z;
         }
 
-        const halfToRad = 0.5 * math.DEG_TO_RAD;
+        const halfToRad = 0.5 * DEG_TO_RAD;
         ex *= halfToRad;
         ey *= halfToRad;
         ez *= halfToRad;

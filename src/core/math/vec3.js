@@ -73,21 +73,21 @@ class Vec3 {
          *
          * @type {number}
          */
-        this.x = x;
+        this.x = /** @type {number} */ (x);
 
         /**
          * The second component of the vector.
          *
          * @type {number}
          */
-        this.y = y;
+        this.y = /** @type {number} */ (y);
 
         /**
          * The third component of the vector.
          *
          * @type {number}
          */
-        this.z = z;
+        this.z = /** @type {number} */ (z);
     }
 
     /**
@@ -541,13 +541,14 @@ class Vec3 {
      * // Outputs [1, 0, 0]
      * console.log("The result of the vector normalization is: " + v.toString());
      */
-    normalize(src = this) {
-        const lengthSq = src.x * src.x + src.y * src.y + src.z * src.z;
+    normalize(src) {
+        const from = src === undefined ? this : src;
+        const lengthSq = from.x * from.x + from.y * from.y + from.z * from.z;
         if (lengthSq > 0) {
             const invLength = 1 / Math.sqrt(lengthSq);
-            this.x = src.x * invLength;
-            this.y = src.y * invLength;
-            this.z = src.z * invLength;
+            this.x = from.x * invLength;
+            this.y = from.y * invLength;
+            this.z = from.z * invLength;
         }
 
         return this;
@@ -563,10 +564,11 @@ class Vec3 {
      * v.floor();
      * // v is now [1, 3, 5]
      */
-    floor(src = this) {
-        this.x = Math.floor(src.x);
-        this.y = Math.floor(src.y);
-        this.z = Math.floor(src.z);
+    floor(src) {
+        const from = src === undefined ? this : src;
+        this.x = Math.floor(from.x);
+        this.y = Math.floor(from.y);
+        this.z = Math.floor(from.z);
         return this;
     }
 
@@ -580,10 +582,11 @@ class Vec3 {
      * v.ceil();
      * // v is now [2, 4, 6]
      */
-    ceil(src = this) {
-        this.x = Math.ceil(src.x);
-        this.y = Math.ceil(src.y);
-        this.z = Math.ceil(src.z);
+    ceil(src) {
+        const from = src === undefined ? this : src;
+        this.x = Math.ceil(from.x);
+        this.y = Math.ceil(from.y);
+        this.z = Math.ceil(from.z);
         return this;
     }
 
@@ -597,10 +600,11 @@ class Vec3 {
      * v.round();
      * // v is now [1, 4, 6]
      */
-    round(src = this) {
-        this.x = Math.round(src.x);
-        this.y = Math.round(src.y);
-        this.z = Math.round(src.z);
+    round(src) {
+        const from = src === undefined ? this : src;
+        this.x = Math.round(from.x);
+        this.y = Math.round(from.y);
+        this.z = Math.round(from.z);
         return this;
     }
 
