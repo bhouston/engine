@@ -3,14 +3,13 @@
 The JSDoc comments of some functions in `src` contain contracts: `@requires` states what a function
 needs, and `@ensures` states what it guarantees. VerifyScript proves them for all inputs.
 
-Install the dependencies without lifecycle scripts, then run the check:
+Run the check after installing dependencies without lifecycle scripts.
 
 ```sh
-npm ci --ignore-scripts
-npx verifyscript@0.0.22 check --isolated $(git grep -l '@ensures' -- src)
+npm run verify
 ```
 
-Expected result: `437 verified, 0 diagnostics`. To check a single file, name it in place of the list.
+Expected result: `437 verified, 0 diagnostics`.
 
 The contracts cover vectors, colors, curves, quaternions, boxes, spheres, planes and rays, texts,
 paths and sorted lists, texture and vertex formats, render states, animation clips and
