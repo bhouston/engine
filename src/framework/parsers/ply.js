@@ -575,7 +575,7 @@ const defaultElementFilter = val => true;
  * @returns {boolean} True if the splats were trained with anti-aliasing.
  * @ignore
  */
-const isAntiAliased = (comments) => {
+function isAntiAliased(comments) {
     let antiAliased = false;
     for (const comment of comments) {
         const lower = comment.toLowerCase().trim();
@@ -592,7 +592,7 @@ const isAntiAliased = (comments) => {
         }
     }
     return antiAliased;
-};
+}
 
 class PlyParser {
     /** @type {AppBase} */

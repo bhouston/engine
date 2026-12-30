@@ -23,9 +23,9 @@ import { _matTex2D } from '../shader-lib/programs/standard.js';
 import { LitMaterialOptionsBuilder } from './lit-material-options-builder.js';
 import { shaderDefsToLightMask } from '../light-mask.js';
 
-const notBlack = (color) => {
+function notBlack(color) {
     return color.r !== 0 || color.g !== 0 || color.b !== 0;
-};
+}
 
 class StandardMaterialOptionsBuilder {
     // Minimal options for Depth and Shadow passes, and the outline pass

@@ -15,12 +15,12 @@ import {
  * @param {Light} light - The light.
  * @returns {number} The rank, lowest first.
  */
-const lightSlotRank = (light) => {
+function lightSlotRank(light) {
     const mask = light.mask & MASK_AFFECT_RUNTIME;
     if (mask === MASK_AFFECT_RUNTIME) return 0;     // carries both bits, so reaches every mesh instance
     if (mask & MASK_AFFECT_DYNAMIC) return 1;       // dynamic geometry is usually most of the draws
     return 2;
-};
+}
 
 /**
  * Orders the light slots: by type, so directional lights come first; then by how broadly a light

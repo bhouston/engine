@@ -23,7 +23,9 @@ class ViewBindGroupFormatCache extends Map {
 
 const _formatCache = new DeviceCache();
 
-const byName = (a, b) => (a.name < b.name ? -1 : (a.name > b.name ? 1 : 0));
+function byName(a, b) {
+    return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+}
 
 /**
  * Returns the format of a view bind group: the view uniform buffer at binding 0, followed by the

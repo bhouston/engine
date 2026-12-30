@@ -387,7 +387,9 @@ const funcNameRegex = /^\s*function(?:\s|\s*\/\*.*\*\/\s*)+([^(\s\/]*)\s*/;
  * @param {string} str - The string to convert.
  * @returns {string} The converted string.
  */
-export const toLowerCamelCase = str => (str ? str[0].toLowerCase() + str.substring(1) : str);
+export function toLowerCamelCase(str) {
+    return str ? str[0].toLowerCase() + str.substring(1) : str;
+}
 
 /**
  * Returns the intrinsic (display) name of a script class - either a `scriptName` declared on the

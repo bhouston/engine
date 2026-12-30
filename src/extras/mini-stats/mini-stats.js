@@ -35,13 +35,15 @@ const TEXT = 0xfffaf5f2;
 const MUTED = 0xffc8b8ad;
 const graphColors = [0xff6db1d9, 0xfff7b884, 0xffb6d16d, 0xffdda0b8, 0xff6db1d9, 0xffc8b8ad, 0xffa4cfb0];
 
-const graphOrder = (graph) => {
+function graphOrder(graph) {
     if (graph.headerOnly) return 0;
     if (graph.name === 'DrawCalls') return 1;
     if (graph.name === 'Frame') return 2;
     return 3;
-};
-const groupOrder = graph => (graph.group === 5 ? 0 : graph.group === 4 ? 1 : graph.group + 1);
+}
+function groupOrder(graph) {
+    return graph.group === 5 ? 0 : graph.group === 4 ? 1 : graph.group + 1;
+}
 const compareGraphs = (a, b) => groupOrder(a) - groupOrder(b) || graphOrder(a) - graphOrder(b);
 
 /**

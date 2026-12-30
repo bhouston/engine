@@ -24,7 +24,9 @@ import { ShaderUtils } from '../../scene/shader-lib/shader-utils.js';
 
 // Whether a render or model component currently has its mesh instances in the scene's layers.
 // Entity#enabled already accounts for the whole ancestor chain.
-const isRendered = component => component.enabled && component.entity.enabled;
+function isRendered(component) {
+    return component.enabled && component.entity.enabled;
+}
 
 // Fragment shader which works on a source image containing objects rendered using a constant color.
 // The shader removes the original object color and outputs outline color only.

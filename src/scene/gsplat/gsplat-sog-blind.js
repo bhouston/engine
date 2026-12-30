@@ -59,8 +59,12 @@ const CHANNEL_SWIZZLE = 'xyzw';
 
 const DEFAULT_RANGE = [0, 1];
 
-const isIntegerType = type => type === 'uint' || (type[0] === 'u' && !type.startsWith('unorm'));
-const isUnormType = type => type.startsWith('unorm');
+function isIntegerType(type) {
+    return type === 'uint' || (type.startsWith('u') && !type.startsWith('unorm'));
+}
+function isUnormType(type) {
+    return type.startsWith('unorm');
+}
 
 // Pre-compiled regex patterns for template replacement
 const RE_ID = /\{id\}/g;
@@ -198,10 +202,10 @@ const hasRange = field => isUnormType(field.type);
 const blindRangeParameters = fields => fields.filter(hasRange).map(f => [blindRangeUniform(f), [f.min, f.max]]);
 
 // a float literal both GLSL and WGSL accept
-const floatLiteral = (v) => {
+function floatLiteral(v) {
     const s = String(v);
     return /[.e]/i.test(s) ? s : `${s}.0`;
-};
+}
 
 /**
  * Shader code for the blind field accessors, appended to the SOG read code: the

@@ -6,12 +6,18 @@ import { math, clamp } from './math.js';
  * @param {number} v - The color component.
  * @returns {number} The byte value.
  */
-const toByte = v => clamp(Math.round(v * 255), 0, 255);
+function toByte(v) {
+    return clamp(Math.round(v * 255), 0, 255);
+}
 
 // The sRGB transfer functions (IEC 61966-2-1), which GPUs apply when they sample an sRGB texture
 // or write an sRGB render target, so a color converted here matches theirs exactly
-const srgbToLinear = c => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-const linearToSrgb = c => (c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+function srgbToLinear(c) {
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+function linearToSrgb(c) {
+    return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+}
 
 /**
  * An RGBA color.

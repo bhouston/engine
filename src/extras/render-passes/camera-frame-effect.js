@@ -107,7 +107,9 @@ import { SHADERLANGUAGE_WGSL } from '../../platform/graphics/constants.js';
  */
 
 // capitalizes the first character of a name, to derive the identifiers an effect's chunk uses
-const capitalize = name => name.charAt(0).toUpperCase() + name.slice(1);
+function capitalize(name) {
+    return name.charAt(0).toUpperCase() + name.slice(1);
+}
 
 // the identifier of the next effect instance constructed
 let uid = 0;

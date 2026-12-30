@@ -116,7 +116,9 @@ const cloudQualityValue = (values, quality) => {
 };
 
 // wraps a value into the 0..period range
-const wrap = (value, period) => value - Math.floor(value / period) * period;
+function wrap(value, period) {
+    return value - Math.floor(value / period) * period;
+}
 
 // the type of the fog an effect with the haze gives its camera. The camera sets the FOG define of its
 // shaders to the type in upper case, which the fog chunk of the effect hazes the lit materials for

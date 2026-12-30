@@ -12,7 +12,7 @@ import {
  * @returns {number} Number of primitives.
  * @ignore
  */
-const getPrimitiveCount = (type, count) => {
+function getPrimitiveCount(type, count) {
     switch (type) {
         case PRIMITIVE_POINTS:
             return count;
@@ -30,6 +30,6 @@ const getPrimitiveCount = (type, count) => {
         default:
             return 0;
     }
-};
+}
 
 export { getPrimitiveCount };

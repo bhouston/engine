@@ -22,17 +22,17 @@ const LINEJOIN_BEVEL = 1;
 /** Round joins connect segments using a circular edge. */
 const LINEJOIN_ROUND = 2;
 
-const validateStyle = (value, min, max, name) => {
+function validateStyle(value, min, max, name) {
     if (!Number.isInteger(value) || value < min || value > max) {
         throw new RangeError(`${name} must be an integer between ${min} and ${max}.`);
     }
-};
+}
 
-const validateNumber = (value, min, name) => {
+function validateNumber(value, min, name) {
     if (!Number.isFinite(value) || value < min) {
         throw new RangeError(`${name} must be a finite number greater than or equal to ${min}.`);
     }
-};
+}
 
 /**
  * A connected, variable-width line rendered by a {@link WideLineRenderer}. Point data is supplied

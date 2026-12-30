@@ -18,7 +18,9 @@ import { AnimTransition } from './anim-transition.js';
 
 // The START and END states play no animation, so they have no timeline to measure the exit time
 // of a transition out of them against.
-const hasTimeline = stateName => stateName !== ANIM_STATE_START && stateName !== ANIM_STATE_END;
+function hasTimeline(stateName) {
+    return stateName !== ANIM_STATE_START && stateName !== ANIM_STATE_END;
+}
 
 /**
  * The AnimController manages the animations for its entity, based on the provided state graph and

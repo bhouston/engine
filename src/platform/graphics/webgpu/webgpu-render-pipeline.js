@@ -57,7 +57,9 @@ const _primitiveTopology = [
 ];
 
 // WebGPU applies a depth bias only to triangles, and requires it to be zero for other topologies
-const _usesDepthBias = topology => topology === 'triangle-list' || topology === 'triangle-strip';
+function _usesDepthBias(topology) {
+    return topology === 'triangle-list' || topology === 'triangle-strip';
+}
 
 const _blendOperation = [
     'add',              // BLENDEQUATION_ADD

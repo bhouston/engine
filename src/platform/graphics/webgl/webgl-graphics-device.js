@@ -96,7 +96,7 @@ const _clearOptions = {
  * @returns {number} Number of channels (1, 2, or 3), or 0 if format doesn't require RGBA readback.
  * @ignore
  */
-const getPixelFormatChannelsForRgbaReadback = (format) => {
+function getPixelFormatChannelsForRgbaReadback(format) {
     switch (format) {
         case PIXELFORMAT_R8:
             return 1;
@@ -105,7 +105,7 @@ const getPixelFormatChannelsForRgbaReadback = (format) => {
         default:
             return 0;
     }
-};
+}
 
 const invalidateAttachments = [];
 

@@ -136,10 +136,10 @@ const getCrc32 = (data, table) => {
  * @returns {number} The local date and time in the MS-DOS format, which has a resolution of two
  * seconds.
  */
-const getDosTime = (date) => {
+function getDosTime(date) {
     return ((date.getFullYear() - 1980) << 25) | ((date.getMonth() + 1) << 21) | (date.getDate() << 16) |
         (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1);
-};
+}
 
 /**
  * Creates a ZIP archive that stores files without compression.

@@ -63,18 +63,20 @@ const WGSL_CHUNK_NAMES = [
  * @param {string} name - The stream name.
  * @returns {string} The name with the first letter upper-cased.
  */
-const pascal = name => name.charAt(0).toUpperCase() + name.slice(1);
+function pascal(name) {
+    return name.charAt(0).toUpperCase() + name.slice(1);
+}
 
 // per-component encode to a u32 cache word
-const encodeWord = (type, expr) => {
+function encodeWord(type, expr) {
     return type === TYPE_UINT32 ? expr : `bitcast<u32>(${expr})`;
-};
+}
 
 // per-component decode from a u32 cache word
-const decodeWord = (type, expr) => {
+function decodeWord(type, expr) {
     if (type === TYPE_UINT32) return expr;
     return type === TYPE_INT32 ? `bitcast<i32>(${expr})` : `bitcast<f32>(${expr})`;
-};
+}
 
 /**
  * Manages custom varying streams for the gsplat render customization. Streams added here generate

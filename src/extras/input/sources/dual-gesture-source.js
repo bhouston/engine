@@ -8,14 +8,18 @@ import { VirtualJoystick } from './virtual-joystick.js';
  * @param {string} prefix - The prefix to check for.
  * @returns {boolean} - True if the string starts with the prefix, false otherwise.
  */
-const startsWith = (str, prefix) => str.indexOf(prefix) === 0;
+function startsWith(str, prefix) {
+    return str.indexOf(prefix) === 0;
+}
 
 /**
  * @param {string} str - The string to check.
  * @param {string} suffix - The suffix to check for.
  * @returns {boolean} - True if the string ends with the suffix, false otherwise.
  */
-const endsWith = (str, suffix) => str.indexOf(suffix, str.length - suffix.length) !== -1;
+function endsWith(str, suffix) {
+    return str.indexOf(suffix, str.length - suffix.length) !== -1;
+}
 
 /**
  * Dual gesture input source. Two virtual controls for a touch screen, one on the left of the

@@ -44,11 +44,11 @@ const getPrimitiveType = (primitive) => {
 
 // returns true for the primitive types made up of triangles, which are the only ones a face normal
 // can be evaluated for
-const isTriangleMode = (primitiveType) => {
+function isTriangleMode(primitiveType) {
     return primitiveType === PRIMITIVE_TRIANGLES ||
         primitiveType === PRIMITIVE_TRISTRIP ||
         primitiveType === PRIMITIVE_TRIFAN;
-};
+}
 
 // returns a function for dequantizing the data type
 const getDequantizeFunc = (srcType) => {

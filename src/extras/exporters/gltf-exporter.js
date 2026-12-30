@@ -30,16 +30,16 @@ import { BLEND_NONE, BLEND_NORMAL, PROJECTION_ORTHOGRAPHIC } from '../../scene/c
 const ARRAY_BUFFER = 34962;
 const ELEMENT_ARRAY_BUFFER = 34963;
 
-const getIndexComponentType = (indexFormat) => {
+function getIndexComponentType(indexFormat) {
     switch (indexFormat) {
         case INDEXFORMAT_UINT8: return 5121;
         case INDEXFORMAT_UINT16: return 5123;
         case INDEXFORMAT_UINT32: return 5125;
     }
     return 0;
-};
+}
 
-const getComponentType = (dataType) => {
+function getComponentType(dataType) {
     switch (dataType) {
         case TYPE_INT8: return 5120;
         case TYPE_UINT8: return 5121;
@@ -50,9 +50,9 @@ const getComponentType = (dataType) => {
         case TYPE_FLOAT32: return 5126;
     }
     return 0;
-};
+}
 
-const getAccessorType = (componentCount) => {
+function getAccessorType(componentCount) {
     switch (componentCount) {
         case 1: return 'SCALAR';
         case 2: return 'VEC2';
@@ -60,9 +60,9 @@ const getAccessorType = (componentCount) => {
         case 4: return 'VEC4';
     }
     return 0;
-};
+}
 
-const getSemantic = (engineSemantic) => {
+function getSemantic(engineSemantic) {
     switch (engineSemantic) {
         case SEMANTIC_POSITION: return 'POSITION';
         case SEMANTIC_NORMAL: return 'NORMAL';
@@ -80,7 +80,7 @@ const getSemantic = (engineSemantic) => {
         case SEMANTIC_TEXCOORD7: return 'TEXCOORD_7';
     }
     return '';
-};
+}
 
 const getFilter = function (filter) {
     switch (filter) {

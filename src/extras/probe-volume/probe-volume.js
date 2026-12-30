@@ -35,7 +35,7 @@ const SQRT3 = Math.sqrt(3);
  * @returns {number} The float.
  * @ignore
  */
-const halfToFloat = (half) => {
+function halfToFloat(half) {
     const sign = half & 0x8000 ? -1 : 1;
     const exponent = (half >> 10) & 0x1f;
     const mantissa = half & 0x3ff;
@@ -46,7 +46,7 @@ const halfToFloat = (half) => {
         return mantissa ? NaN : sign * Infinity;
     }
     return sign * (1 + mantissa / 1024) * 2 ** (exponent - 15);
-};
+}
 
 /**
  * A regular grid of light probes covering a box, providing the ambient lighting of the surfaces of

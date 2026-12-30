@@ -10,9 +10,9 @@ import {
 import { DebugGraphics } from '../../platform/graphics/debug-graphics.js';
 
 // calculate the number of mipmap levels given texture dimensions
-const calcLevels = (width, height = 0) => {
+function calcLevels(width, height = 0) {
     return 1 + Math.floor(Math.log2(Math.max(width, height)));
-};
+}
 
 const supportsFloat16 = (device) => {
     return device.textureHalfFloatRenderable;

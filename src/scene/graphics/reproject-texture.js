@@ -21,7 +21,7 @@ import { drawQuadWithShader } from './quad-render-utils.js';
  * @import { Vec4 } from '../../core/math/vec4.js'
  */
 
-const getProjectionName = (projection) => {
+function getProjectionName(projection) {
     switch (projection) {
         case TEXTUREPROJECTION_CUBE:
             return 'Cubemap';
@@ -30,7 +30,7 @@ const getProjectionName = (projection) => {
         default: // for anything else, assume equirect
             return 'Equirect';
     }
-};
+}
 
 // pack a 32bit floating point value into RGBA8
 const packFloat32ToRGBA8 = (value, array, offset) => {
@@ -120,11 +120,11 @@ const hemisphereSampleGGX = (dstVec, x, y, a) => {
     dstVec.set(Math.cos(phi) * sinTheta, Math.sin(phi) * sinTheta, cosTheta).normalize();
 };
 
-const D_GGX = (NoH, linearRoughness) => {
+function D_GGX(NoH, linearRoughness) {
     const a = NoH * linearRoughness;
     const k = linearRoughness / (1.0 - NoH * NoH + a * a);
     return k * k * (1 / Math.PI);
-};
+}
 
 // generate precomputed samples for phong reflections of the given power
 const generatePhongSamples = (numSamples, specularPower) => {

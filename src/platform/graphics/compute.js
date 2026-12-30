@@ -30,7 +30,9 @@ const isSceneMapName = name => name === DEPTH_MAP || name === DEPTH_CAMERA_PARAM
 const DISPATCH_THREAD_COUNT = 'computeDispatchThreadCount';
 const DISPATCH_ROW_THREADS = 'computeDispatchRowThreads';
 
-const isDispatchName = name => name === DISPATCH_THREAD_COUNT || name === DISPATCH_ROW_THREADS;
+function isDispatchName(name) {
+    return name === DISPATCH_THREAD_COUNT || name === DISPATCH_ROW_THREADS;
+}
 
 const _dispatchSize = new Vec2();
 

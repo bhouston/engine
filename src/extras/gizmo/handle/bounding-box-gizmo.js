@@ -32,12 +32,12 @@ const MIN_EXTENT = 1e-6;
  * @param {Vec3} dir - A unit direction.
  * @returns {'x' | 'y' | 'z'} The world axis nearest the direction.
  */
-const nearest = (dir) => {
+function nearest(dir) {
     const x = Math.abs(dir.x);
     const y = Math.abs(dir.y);
     const z = Math.abs(dir.z);
     return x >= y && x >= z ? 'x' : y >= z ? 'y' : 'z';
-};
+}
 
 /**
  * @param {number} half - The half extent, padding included.
@@ -45,8 +45,10 @@ const nearest = (dir) => {
  * @param {number} pad - The padding.
  * @returns {number} The factor the extent scaled by, 1 for a flat extent, which cannot scale.
  */
-const fitFactor = (half, start, pad) => (start - pad > MIN_EXTENT ?
-    Math.max((half - pad) / (start - pad), MIN_FACTOR) : 1);
+function fitFactor(half, start, pad) {
+    return (start - pad > MIN_EXTENT ?
+        Math.max((half - pad) / (start - pad), MIN_FACTOR) : 1);
+}
 
 /**
  * Draws corner brackets around the world bounds of the attached nodes, with a dot at each node's

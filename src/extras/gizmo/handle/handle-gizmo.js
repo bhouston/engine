@@ -102,7 +102,9 @@ const DETAIL_FADE_END = 100;
  * @param {number} axis - The axis index.
  * @returns {number} The side of the corner along the axis, -1 or 1.
  */
-const boxSide = (corner, axis) => (corner & (1 << axis) ? 1 : -1);
+function boxSide(corner, axis) {
+    return corner & (1 << axis) ? 1 : -1;
+}
 
 /**
  * @returns {GizmoHandle} A new handle record.

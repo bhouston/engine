@@ -144,9 +144,9 @@ const _envBoxProperties = [_properties.envBoxMin, _properties.envBoxMax];
 const _propertyList = Object.values(_properties);
 const _propertiesByUniform = new Map(_propertyList.map(property => [property.uniformName, property]));
 
-const isBlack = (color) => {
+function isBlack(color) {
     return color.r === 0 && color.g === 0 && color.b === 0;
-};
+}
 
 /**
  * @callback UpdateShaderCallback

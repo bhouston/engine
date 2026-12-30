@@ -104,13 +104,13 @@ class GlbResources {
     }
 }
 
-const isDataURI = (uri) => {
+function isDataURI(uri) {
     return /^data:[^\n\r,\u2028\u2029]*,.*$/i.test(uri);
-};
+}
 
-const getDataURIMimeType = (uri) => {
+function getDataURIMimeType(uri) {
     return uri.substring(uri.indexOf(':') + 1, uri.indexOf(';'));
-};
+}
 
 // order vertexDesc to match the rest of the engine
 const attributeOrder = {

@@ -59,10 +59,10 @@ const shCoeffs = shBands => ({ 1: 3, 2: 8, 3: 15, 4: 24 })[shBands] ?? 0;
  * @returns {number} True opacity, 0..1.5625.
  * @ignore
  */
-const decodeSogOpacity = (b) => {
+function decodeSogOpacity(b) {
     const s = b / 204;
     return s * s;
-};
+}
 
 const resolve = (scope, values) => {
     for (const key in values) {

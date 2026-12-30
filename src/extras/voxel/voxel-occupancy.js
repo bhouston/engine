@@ -40,11 +40,11 @@ const tmpBlock = new Uint32Array(2);
  * @param {number} value - The value.
  * @returns {number} The number of set bits.
  */
-const countBits8 = (value) => {
+function countBits8(value) {
     value -= (value >> 1) & 0x55;
     value = (value & 0x33) + ((value >> 2) & 0x33);
     return (value + (value >> 4)) & 0x0f;
-};
+}
 
 /**
  * The solid voxels of a scene, which

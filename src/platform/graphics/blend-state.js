@@ -41,7 +41,9 @@ const stateMask = 0x7fffffff;
 // by the graphics APIs
 const maxAttachments = 8;
 
-const usesSecondarySource = factor => factor >= BLENDMODE_SRC1_COLOR && factor <= BLENDMODE_ONE_MINUS_SRC1_ALPHA;
+function usesSecondarySource(factor) {
+    return factor >= BLENDMODE_SRC1_COLOR && factor <= BLENDMODE_ONE_MINUS_SRC1_ALPHA;
+}
 
 // True if any blend factor of the supplied packed state uses the secondary fragment output.
 const stateUsesSecondarySource = state => (

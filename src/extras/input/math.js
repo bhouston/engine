@@ -5,4 +5,6 @@
  * @param {number} dt - The delta time.
  * @returns {number} - The lerp rate.
  */
-export const damp = (damping, dt) => 1 - Math.pow(damping, dt * 1000);
+export function damp(damping, dt) {
+    return 1 - Math.pow(damping, dt * 1000);
+}

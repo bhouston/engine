@@ -1218,10 +1218,10 @@ export const isIntegerPixelFormat = (format) => {
  * @returns {boolean} True if the format stores 32-bit floats.
  * @ignore
  */
-export const isFloat32PixelFormat = (format) => {
+export function isFloat32PixelFormat(format) {
     return format === PIXELFORMAT_R32F || format === PIXELFORMAT_RG32F ||
         format === PIXELFORMAT_RGB32F || format === PIXELFORMAT_RGBA32F;
-};
+}
 
 /**
  * Returns true if the specified pixel format can be used to create a multisampled texture on

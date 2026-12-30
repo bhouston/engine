@@ -144,7 +144,9 @@ def Xform "${nodeName}" (
 }
 `;
 
-const materialValueTemplate = (type, name, value) => `                    ${type} inputs:${name} = ${value}`;
+function materialValueTemplate(type, name, value) {
+    return `                    ${type} inputs:${name} = ${value}`;
+}
 
 /**
  * Implementation of the USDZ format exporter. Note that ASCII version of the format (USDA) is used.

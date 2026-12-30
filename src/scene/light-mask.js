@@ -12,9 +12,11 @@ import {
  * `SHADERDEF_BAKE` flags.
  * @ignore
  */
-const lightMaskToShaderDefs = mask => ((mask & MASK_AFFECT_DYNAMIC) ? SHADERDEF_AFFECT_DYNAMIC : 0) |
+function lightMaskToShaderDefs(mask) {
+    return ((mask & MASK_AFFECT_DYNAMIC) ? SHADERDEF_AFFECT_DYNAMIC : 0) |
     ((mask & MASK_AFFECT_LIGHTMAPPED) ? SHADERDEF_AFFECT_LIGHTMAPPED : 0) |
     ((mask & MASK_BAKE) ? SHADERDEF_BAKE : 0);
+}
 
 /**
  * Returns the light mask held in the shader defines of a mesh instance.
@@ -24,8 +26,10 @@ const lightMaskToShaderDefs = mask => ((mask & MASK_AFFECT_DYNAMIC) ? SHADERDEF_
  * `MASK_AFFECT_LIGHTMAPPED` and `MASK_BAKE`.
  * @ignore
  */
-const shaderDefsToLightMask = shaderDefs => ((shaderDefs & SHADERDEF_AFFECT_DYNAMIC) ? MASK_AFFECT_DYNAMIC : 0) |
+function shaderDefsToLightMask(shaderDefs) {
+    return ((shaderDefs & SHADERDEF_AFFECT_DYNAMIC) ? MASK_AFFECT_DYNAMIC : 0) |
     ((shaderDefs & SHADERDEF_AFFECT_LIGHTMAPPED) ? MASK_AFFECT_LIGHTMAPPED : 0) |
     ((shaderDefs & SHADERDEF_BAKE) ? MASK_BAKE : 0);
+}
 
 export { lightMaskToShaderDefs, shaderDefsToLightMask };

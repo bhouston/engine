@@ -16,12 +16,12 @@ import { Texture } from '../../../platform/graphics/texture.js';
  * @param {number} seed - The seed.
  * @returns {number} The hash.
  */
-const noiseHash = (x, y, seed) => {
+function noiseHash(x, y, seed) {
     let h = (x * 374761393 + y * 668265263 + seed * 1442695041) | 0;
     h = Math.imul(h ^ (h >>> 13), 1274126177);
     h ^= h >>> 16;
     return (h & 0xffff) / 65535;
-};
+}
 
 /**
  * Value noise with a period of `px` x `py` lattice cells across the texture, so it tiles.
@@ -112,7 +112,9 @@ const cellularNoise = (u, v, period, seed) => {
  * @param {number} value - The noise value.
  * @returns {number} The stretched value, 0..1.
  */
-const stretchNoise = value => Math.min(Math.max((value - 0.5) * 2.2 + 0.5, 0), 1);
+function stretchNoise(value) {
+    return Math.min(Math.max((value - 0.5) * 2.2 + 0.5, 0), 1);
+}
 
 /**
  * Creates a tileable RGBA8 noise texture, filled by a function returning the four channels.
@@ -182,12 +184,12 @@ const createNoiseTexture = (device, name, size, fill, equalize) => {
  * @param {number} seed - The seed.
  * @returns {number} The hash.
  */
-const noiseHash3 = (x, y, z, seed) => {
+function noiseHash3(x, y, z, seed) {
     let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 0x9e3779b1) + Math.imul(seed, 1442695041)) | 0;
     h = Math.imul(h ^ (h >>> 13), 1274126177);
     h ^= h >>> 16;
     return (h & 0xffff) / 65535;
-};
+}
 
 /**
  * Creates tileable 3D cellular noise of `period` lattice cells along each axis, with a randomly
