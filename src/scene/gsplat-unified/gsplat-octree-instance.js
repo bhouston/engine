@@ -99,6 +99,8 @@ class GSplatOctreeInstance {
     /**
      * Set to true when placements are added or removed, signaling that the manager needs to
      * create a new world state and trigger a full work buffer rebuild.
+     *
+     * @type {boolean}
      */
     dirtyPlacementSetChanged = false;
 
@@ -147,11 +149,15 @@ class GSplatOctreeInstance {
     /**
      * Previous node position at which LOD was last updated. This is used to determine if LOD needs
      * to be updated as the octree splat moves.
+     *
+     * @type {Vec3}
      */
     previousPosition = new Vec3();
 
     /**
      * Set when a resource has completed loading and LOD should be re-evaluated.
+     *
+     * @type {boolean}
      */
     needsLodUpdate = false;
 

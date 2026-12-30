@@ -143,6 +143,7 @@ class ScrollbarComponent extends Component {
      * Defaults to {@link ORIENTATION_HORIZONTAL}.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set orientation(arg) {
         if (this._orientation === arg) {
@@ -173,6 +174,7 @@ class ScrollbarComponent extends Component {
      * Sets the current position value of the scrollbar, in the range 0 to 1. Defaults to 0.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set value(arg) {
         if (Math.abs(arg - this._value) > 1e-5) {
@@ -197,6 +199,7 @@ class ScrollbarComponent extends Component {
      * track.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set handleSize(arg) {
         if (Math.abs(arg - this._handleSize) > 1e-5) {
@@ -219,6 +222,7 @@ class ScrollbarComponent extends Component {
      * {@link ElementComponent} (with `useInput: true` for the handle to be draggable).
      *
      * @type {Entity|string|null}
+     * @param {Entity|string|null} arg - The new value.
      */
     set handleEntity(arg) {
         let newEntity;

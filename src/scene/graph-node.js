@@ -136,13 +136,22 @@ class GraphNode extends EventHandler {
     tags = new Tags(this);
 
     // Local space properties of transform (only first 3 are settable by the user)
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     localPosition = new Vec3();
 
-    /** @private */
+    /**
+     * @type {Quat}
+     * @private
+     */
     localRotation = new Quat();
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     localScale = new Vec3(1, 1, 1);
 
     /**
@@ -152,13 +161,22 @@ class GraphNode extends EventHandler {
     localEulerAngles = new Vec3(); // Only calculated on request
 
     // World space properties of transform
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     position = new Vec3();
 
-    /** @private */
+    /**
+     * @type {Quat}
+     * @private
+     */
     rotation = new Quat();
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     eulerAngles = new Vec3();
 
     /**
@@ -167,10 +185,16 @@ class GraphNode extends EventHandler {
      */
     _scale = null;
 
-    /** @private */
+    /**
+     * @type {Mat4}
+     * @private
+     */
     localTransform = new Mat4();
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _dirtyLocal = false;
 
     /** @private */
@@ -182,13 +206,20 @@ class GraphNode extends EventHandler {
      * stationary nodes into subhierarchies allows to reduce sync time significantly.
      *
      * @private
+     * @type {boolean}
      */
     _frozen = false;
 
-    /** @private */
+    /**
+     * @type {Mat4}
+     * @private
+     */
     worldTransform = new Mat4();
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _dirtyWorld = false;
 
     /**
@@ -210,10 +241,16 @@ class GraphNode extends EventHandler {
      */
     _worldScaleSign = 0;
 
-    /** @private */
+    /**
+     * @type {Mat3}
+     * @private
+     */
     _normalMatrix = new Mat3();
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _dirtyNormal = true;
 
     /**
@@ -254,6 +291,7 @@ class GraphNode extends EventHandler {
      * children are excluded from updates.
      *
      * @private
+     * @type {boolean}
      */
     _enabled = true;
 
@@ -262,10 +300,14 @@ class GraphNode extends EventHandler {
      * all parent entities all the way to the scene's root are enabled.
      *
      * @private
+     * @type {boolean}
      */
     _enabledInHierarchy = false;
 
-    /** @ignore */
+    /**
+     * @type {boolean}
+     * @ignore
+     */
     scaleCompensation = false;
 
     /**
@@ -338,6 +380,7 @@ class GraphNode extends EventHandler {
      * activate or deactivate all the enabled children of the GraphNode.
      *
      * @type {boolean}
+     * @param {boolean} enabled - The new value.
      */
     set enabled(enabled) {
         if (this._enabled !== enabled) {

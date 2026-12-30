@@ -355,6 +355,9 @@ class ElementSelectEvent extends ElementInputEvent {
  * @category User Interface
  */
 class ElementInput {
+    /** @private */
+    _clickedEntities = null;
+
     /**
      * Create a new ElementInput instance.
      *

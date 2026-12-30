@@ -47,6 +47,7 @@ class AnimTransition {
         this._time = time;
         this._priority = priority;
         this._conditions = conditions;
+        /** @type {number|null} */
         this._exitTime = exitTime;
         this._transitionOffset = transitionOffset;
         this._interruptionSource = interruptionSource;

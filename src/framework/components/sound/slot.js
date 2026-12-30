@@ -170,10 +170,13 @@ class SoundSlot extends EventHandler {
 
         this._volume = options.volume !== undefined ? math.clamp(Number(options.volume) || 0, 0, 1) : 1;
         this._pitch = options.pitch !== undefined ? Math.max(0.01, Number(options.pitch) || 0) : 1;
+        /** @type {boolean} */
         this._loop = !!(options.loop !== undefined ? options.loop : false);
         this._duration = options.duration > 0 ? options.duration : null;
         this._startTime = Math.max(0, Number(options.startTime) || 0);
+        /** @type {boolean} */
         this._overlap = !!(options.overlap);
+        /** @type {boolean} */
         this._autoPlay = !!(options.autoPlay);
         this._firstNode = null;
         this._lastNode = null;
@@ -534,6 +537,7 @@ class SoundSlot extends EventHandler {
      * Sets the asset id.
      *
      * @type {number|null}
+     * @param {number|null} value - The new value.
      */
     set asset(value) {
         const old = this._asset;
@@ -570,6 +574,7 @@ class SoundSlot extends EventHandler {
      * Sets whether the slot will begin playing as soon as it is loaded.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set autoPlay(value) {
         this._autoPlay = !!value;
@@ -588,6 +593,7 @@ class SoundSlot extends EventHandler {
      * Sets the duration of the sound that the slot will play starting from startTime.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set duration(value) {
         this._duration = Math.max(0, Number(value) || 0) || null;
@@ -695,6 +701,7 @@ class SoundSlot extends EventHandler {
      * Sets whether the slot will restart when it finishes playing.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set loop(value) {
         this._loop = !!value;
@@ -720,6 +727,7 @@ class SoundSlot extends EventHandler {
      * Otherwise, the slot will first stop the current sound before starting the new one.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set overlap(value) {
         this._overlap = !!value;
@@ -738,6 +746,7 @@ class SoundSlot extends EventHandler {
      * Sets the pitch modifier to play the sound with. Must be larger than 0.01.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set pitch(value) {
         this._pitch = Math.max(Number(value) || 0, 0.01);
@@ -764,6 +773,7 @@ class SoundSlot extends EventHandler {
      * Sets the start time from which the sound will start playing.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set startTime(value) {
         this._startTime = Math.max(0, Number(value) || 0);
@@ -790,6 +800,7 @@ class SoundSlot extends EventHandler {
      * Sets the volume modifier to play the sound with. In range 0-1.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set volume(value) {
         this._volume = math.clamp(Number(value) || 0, 0, 1);

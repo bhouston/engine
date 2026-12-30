@@ -84,6 +84,9 @@ const releaseSource = (source) => {
  * @category Graphics
  */
 class Texture {
+    /** @ignore */
+    impl = null;
+
     /**
      * Creates a 2D data texture with nearest filtering, clamp-to-edge addressing and no mipmaps.
      *
@@ -122,13 +125,19 @@ class Texture {
     /** @ignore */
     _gpuSize = 0;
 
-    /** @ignore */
+    /**
+     * @type {boolean}
+     * @ignore
+     */
     releaseSourceAfterUpload = false;
 
     /** @protected */
     id = id++;
 
-    /** @protected */
+    /**
+     * @type {boolean}
+     * @protected
+     */
     _invalid = false;
 
     /** @protected */
@@ -155,7 +164,10 @@ class Texture {
      */
     uploadVersion = 0;
 
-    /** @protected */
+    /**
+     * @type {boolean}
+     * @protected
+     */
     _storage = false;
 
     /**
@@ -633,6 +645,7 @@ class Texture {
      * - {@link FILTER_LINEAR_MIPMAP_LINEAR}
      *
      * @type {number}
+     * @param {number} v - The new value.
      */
     set minFilter(v) {
         if (this._minFilter !== v) {
@@ -661,6 +674,7 @@ class Texture {
      * - {@link FILTER_LINEAR}
      *
      * @type {number}
+     * @param {number} v - The new value.
      */
     set magFilter(v) {
         if (this._magFilter !== v) {
@@ -690,6 +704,7 @@ class Texture {
      * - {@link ADDRESS_MIRRORED_REPEAT}
      *
      * @type {number}
+     * @param {number} v - The new value.
      */
     set addressU(v) {
         if (this._addressU !== v) {
@@ -715,6 +730,7 @@ class Texture {
      * - {@link ADDRESS_MIRRORED_REPEAT}
      *
      * @type {number}
+     * @param {number} v - The new value.
      */
     set addressV(v) {
         if (this._addressV !== v) {
@@ -740,6 +756,7 @@ class Texture {
      * - {@link ADDRESS_MIRRORED_REPEAT}
      *
      * @type {number}
+     * @param {number} addressW - The new value.
      */
     set addressW(addressW) {
         if (!this._volume) {
@@ -767,6 +784,7 @@ class Texture {
      * filtered results of comparison using texture() in your shader.
      *
      * @type {boolean}
+     * @param {boolean} v - The new value.
      */
     set compareOnRead(v) {
         if (this._compareOnRead !== v) {
@@ -795,6 +813,7 @@ class Texture {
      * - {@link FUNC_NOTEQUAL}
      *
      * @type {number}
+     * @param {number} v - The new value.
      */
     set compareFunc(v) {
         if (this._compareFunc !== v) {
@@ -818,6 +837,7 @@ class Texture {
      * device (see {@link GraphicsDevice#maxAnisotropy}).
      *
      * @type {number}
+     * @param {number} v - The new value.
      */
     set anisotropy(v) {
         if (this._anisotropy !== v) {
@@ -842,6 +862,7 @@ class Texture {
      * mipmaps setting from the start.
      *
      * @type {boolean}
+     * @param {boolean} v - The new value.
      */
     set mipmaps(v) {
         if (this._mipmaps !== v) {
@@ -896,6 +917,7 @@ class Texture {
      * filter. Defaults to {@link MIPMAPFILTER_BOX}.
      *
      * @type {string}
+     * @param {string} value - The new value.
      */
     set mipmapFilter(value) {
         this._mipmapFilter = value;
@@ -1049,6 +1071,7 @@ class Texture {
      *
      * @type {string}
      * @ignore
+     * @param {string} value - The new value.
      */
     set type(value) {
         if (this._type !== value) {
@@ -1122,6 +1145,7 @@ class Texture {
      *
      * @type {boolean}
      * @ignore
+     * @param {boolean} value - The new value.
      */
     set srgb(value) {
         const currentSrgb = isSrgbPixelFormat(this.format);
@@ -1172,6 +1196,7 @@ class Texture {
      * compressed textures or textures set from raw pixel data. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} flipY - The new value.
      */
     set flipY(flipY) {
         if (this._flipY !== flipY) {

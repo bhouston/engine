@@ -294,7 +294,10 @@ class ElementComponent extends Component {
      */
     static EVENT_SELECTMOVE = 'selectmove';
 
-    /** @private */
+    /**
+     * @type {LayerMembership}
+     * @private
+     */
     _layerMembership = new LayerMembership(this);
 
     /**
@@ -308,6 +311,7 @@ class ElementComponent extends Component {
 
         // set to true by the ElementComponentSystem while
         // the component is being initialized
+        /** @type {boolean} */
         this._beingInitialized = false;
 
         this._anchor = new Vec4();
@@ -328,6 +332,7 @@ class ElementComponent extends Component {
         // transform that updates local position according to anchor values
         this._anchorTransform = new Mat4();
 
+        /** @type {boolean} */
         this._anchorDirty = true;
 
         // transforms to calculate screen coordinates
@@ -346,8 +351,11 @@ class ElementComponent extends Component {
         // Order is bottom left, bottom right, top right, top left
         this._worldCorners = [new Vec3(), new Vec3(), new Vec3(), new Vec3()];
 
+        /** @type {boolean} */
         this._cornersDirty = true;
+        /** @type {boolean} */
         this._canvasCornersDirty = true;
+        /** @type {boolean} */
         this._worldCornersDirty = true;
 
         this.entity.on('insert', this._onInsert, this);
@@ -375,6 +383,7 @@ class ElementComponent extends Component {
         this._fitMode = FITMODE_STRETCH;
 
         // input related
+        /** @type {boolean} */
         this._useInput = false;
 
         this._layers = [LAYERID_UI]; // assign to the default UI layer
@@ -461,6 +470,7 @@ class ElementComponent extends Component {
      * the component will be resized to cover that entire area. For example, a value of `[0, 0, 1, 1]`
      * will make the component resize exactly as its parent.
      *
+     * @param {Vec4 | number[]} value - The new value.
      * @example
      * this.entity.element.anchor = new Vec4(Math.random() * 0.1, 0, 1, 0);
      * @example
@@ -503,6 +513,7 @@ class ElementComponent extends Component {
      * Sets the batch group (see {@link BatchGroup}) for this element. Default is -1 (no group).
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set batchGroupId(value) {
         if (this._batchGroupId === value) {
@@ -540,6 +551,7 @@ class ElementComponent extends Component {
      * bottom.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set bottom(value) {
         this._margin.y = value;
@@ -569,6 +581,7 @@ class ElementComponent extends Component {
      * the editor.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set calculatedWidth(value) {
         this._setCalculatedWidth(value, true);
@@ -591,6 +604,7 @@ class ElementComponent extends Component {
      * in the editor.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set calculatedHeight(value) {
         this._setCalculatedHeight(value, true);
@@ -637,6 +651,7 @@ class ElementComponent extends Component {
      * rendered on top of other components.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set drawOrder(value) {
         let priority = 0;
@@ -670,6 +685,7 @@ class ElementComponent extends Component {
      * ensure you are reading the true height at which the element will be rendered.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set height(value) {
         this._height = value;
@@ -695,6 +711,7 @@ class ElementComponent extends Component {
      * push, pop, splice or modify this array. If you want to change it, set a new one instead.
      *
      * @type {number[]}
+     * @param {number[]} value - The new value.
      */
     set layers(value) {
         const oldLayers = this._layers;
@@ -716,6 +733,7 @@ class ElementComponent extends Component {
      * anchor to make the component's left edge always be 'left' units away from the left.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set left(value) {
         this._margin.x = value;
@@ -743,6 +761,7 @@ class ElementComponent extends Component {
      * component will be the same width and height as its parent.
      *
      * @type {Vec4}
+     * @param {Vec4} value - The new value.
      */
     set margin(value) {
         this._margin.copy(value);
@@ -774,6 +793,7 @@ class ElementComponent extends Component {
      * Sets the position of the pivot of the component relative to its anchor. Each value ranges
      * from 0 to 1 where `[0, 0]` is the bottom left and `[1, 1]` is the top right.
      *
+     * @param {Vec2 | number[]} value - The new value.
      * @example
      * this.entity.element.pivot = [Math.random() * 0.1, Math.random() * 0.1];
      * @example
@@ -830,6 +850,7 @@ class ElementComponent extends Component {
      * anchor to make the component's right edge always be 'right' units away from the right.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set right(value) {
         this._margin.z = value;
@@ -927,6 +948,7 @@ class ElementComponent extends Component {
      * anchor to make the component's top edge always be 'top' units away from the top.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set top(value) {
         this._margin.w = value;
@@ -957,6 +979,7 @@ class ElementComponent extends Component {
      * - {@link ELEMENTTYPE_TEXT}: The component will render text
      *
      * @type {string}
+     * @param {string} value - The new value.
      */
     set type(value) {
         if (value !== this._type) {
@@ -998,6 +1021,7 @@ class ElementComponent extends Component {
      * Sets whether the component will receive mouse and touch input events.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set useInput(value) {
         if (this._useInput === value) {
@@ -1044,6 +1068,7 @@ class ElementComponent extends Component {
      * preserving its Aspect Ratio.
      *
      * @type {string}
+     * @param {string} value - The new value.
      */
     set fitMode(value) {
         this._fitMode = value;
@@ -1069,6 +1094,7 @@ class ElementComponent extends Component {
      * ensure you are reading the true width at which the element will be rendered.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set width(value) {
         this._width = value;
@@ -1158,6 +1184,7 @@ class ElementComponent extends Component {
      * world space. Defaults to 32. Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set fontSize(arg) {
         this._setValue('fontSize', arg);
@@ -1181,6 +1208,7 @@ class ElementComponent extends Component {
      * {@link autoFitHeight} are true. Defaults to 8.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set minFontSize(arg) {
         this._setValue('minFontSize', arg);
@@ -1205,6 +1233,7 @@ class ElementComponent extends Component {
      * {@link autoFitHeight} are true. Defaults to 32.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set maxFontSize(arg) {
         this._setValue('maxFontSize', arg);
@@ -1229,6 +1258,7 @@ class ElementComponent extends Component {
      * appended to the last line. Set this to null to allow unlimited lines.
      *
      * @type {number|null}
+     * @param {number|null} arg - The new value.
      */
     set maxLines(arg) {
         this._setValue('maxLines', arg);
@@ -1255,6 +1285,7 @@ class ElementComponent extends Component {
      * is true.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set autoFitWidth(arg) {
         this._setValue('autoFitWidth', arg);
@@ -1281,6 +1312,7 @@ class ElementComponent extends Component {
      * {@link autoHeight} is true.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set autoFitHeight(arg) {
         this._setValue('autoFitHeight', arg);
@@ -1306,6 +1338,7 @@ class ElementComponent extends Component {
      * used; the alpha channel is ignored, so use {@link opacity} to control transparency.
      *
      * @type {Color}
+     * @param {Color} arg - The new value.
      */
     set color(arg) {
         this._setValue('color', arg);
@@ -1332,6 +1365,7 @@ class ElementComponent extends Component {
      * Sets the font used for rendering the text. Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {Font|CanvasFont}
+     * @param {Font|CanvasFont} arg - The new value.
      */
     set font(arg) {
         this._setValue('font', arg);
@@ -1355,6 +1389,7 @@ class ElementComponent extends Component {
      * Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {Asset | number | null}
+     * @param {Asset | number | null} arg - The new value.
      */
     set fontAsset(arg) {
         this._setValue('fontAsset', arg);
@@ -1381,6 +1416,7 @@ class ElementComponent extends Component {
      * for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set spacing(arg) {
         this._setValue('spacing', arg);
@@ -1408,6 +1444,7 @@ class ElementComponent extends Component {
      * {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set letterSpacing(arg) {
         this._setValue('letterSpacing', arg);
@@ -1432,6 +1469,7 @@ class ElementComponent extends Component {
      * spacing. Defaults to 32. Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set lineHeight(arg) {
         this._setValue('lineHeight', arg);
@@ -1455,6 +1493,7 @@ class ElementComponent extends Component {
      * {@link ELEMENTTYPE_TEXT} elements, and when {@link autoWidth} is set to false.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set wrapLines(arg) {
         this._setValue('wrapLines', arg);
@@ -1481,6 +1520,7 @@ class ElementComponent extends Component {
      * effect when {@link wrapLines} is set to true and the element has a fixed width.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set justify(arg) {
         this._setValue('justify', arg);
@@ -1543,6 +1583,7 @@ class ElementComponent extends Component {
      * {@link textWidth}. Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set autoWidth(arg) {
         this._setValue('autoWidth', arg);
@@ -1567,6 +1608,7 @@ class ElementComponent extends Component {
      * {@link textHeight}. Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set autoHeight(arg) {
         this._setValue('autoHeight', arg);
@@ -1591,6 +1633,7 @@ class ElementComponent extends Component {
      * registered by `app.systems.element.registerRtlReorder`.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set rtlReorder(arg) {
         this._setValue('rtlReorder', arg);
@@ -1614,6 +1657,7 @@ class ElementComponent extends Component {
      * `app.systems.element.registerUnicodeConverter`.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set unicodeConverter(arg) {
         this._setValue('unicodeConverter', arg);
@@ -1653,6 +1697,7 @@ class ElementComponent extends Component {
      * is set to true.
      *
      * @type {string}
+     * @param {string} arg - The new value.
      */
     set text(arg) {
         this._setValue('text', arg);
@@ -1676,6 +1721,7 @@ class ElementComponent extends Component {
      * Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {string}
+     * @param {string} arg - The new value.
      */
     set key(arg) {
         this._setValue('key', arg);
@@ -1698,6 +1744,7 @@ class ElementComponent extends Component {
      * Sets the texture to render. Only works for {@link ELEMENTTYPE_IMAGE} elements.
      *
      * @type {Texture}
+     * @param {Texture} arg - The new value.
      */
     set texture(arg) {
         this._setValue('texture', arg);
@@ -1721,6 +1768,7 @@ class ElementComponent extends Component {
      * {@link ELEMENTTYPE_IMAGE} elements.
      *
      * @type {Asset | number | null}
+     * @param {Asset | number | null} arg - The new value.
      */
     set textureAsset(arg) {
         this._setValue('textureAsset', arg);
@@ -1743,6 +1791,7 @@ class ElementComponent extends Component {
      * Sets the material to use when rendering an image. Only works for {@link ELEMENTTYPE_IMAGE} elements.
      *
      * @type {Material}
+     * @param {Material} arg - The new value.
      */
     set material(arg) {
         this._setValue('material', arg);
@@ -1766,6 +1815,7 @@ class ElementComponent extends Component {
      * asset id. Only works for {@link ELEMENTTYPE_IMAGE} elements.
      *
      * @type {Asset | number | null}
+     * @param {Asset | number | null} arg - The new value.
      */
     set materialAsset(arg) {
         this._setValue('materialAsset', arg);
@@ -1789,6 +1839,7 @@ class ElementComponent extends Component {
      * either a texture or a sprite.
      *
      * @type {Sprite}
+     * @param {Sprite} arg - The new value.
      */
     set sprite(arg) {
         this._setValue('sprite', arg);
@@ -1812,6 +1863,7 @@ class ElementComponent extends Component {
      * {@link ELEMENTTYPE_IMAGE} elements that can render either a texture or a sprite.
      *
      * @type {Asset | number | null}
+     * @param {Asset | number | null} arg - The new value.
      */
     set spriteAsset(arg) {
         this._setValue('spriteAsset', arg);
@@ -1835,6 +1887,7 @@ class ElementComponent extends Component {
      * sprite assigned.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set spriteFrame(arg) {
         this._setValue('spriteFrame', arg);
@@ -1859,6 +1912,7 @@ class ElementComponent extends Component {
      * the sprite's own pixels-per-unit value.
      *
      * @type {number|null}
+     * @param {number|null} arg - The new value.
      */
     set pixelsPerUnit(arg) {
         this._setValue('pixelsPerUnit', arg);
@@ -1882,6 +1936,7 @@ class ElementComponent extends Component {
      * {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set opacity(arg) {
         this._setValue('opacity', arg);
@@ -1909,6 +1964,7 @@ class ElementComponent extends Component {
      * and indicate u, v, width, height. Only works for {@link ELEMENTTYPE_IMAGE} elements.
      *
      * @type {Vec4}
+     * @param {Vec4} arg - The new value.
      */
     set rect(arg) {
         this._setValue('rect', arg);
@@ -1933,6 +1989,7 @@ class ElementComponent extends Component {
      * scene, but instead limit child elements to only be rendered where this element is rendered.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set mask(arg) {
         this._setValue('mask', arg);
@@ -1956,6 +2013,7 @@ class ElementComponent extends Component {
      * Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {Color}
+     * @param {Color} arg - The new value.
      */
     set outlineColor(arg) {
         this._setValue('outlineColor', arg);
@@ -1979,6 +2037,7 @@ class ElementComponent extends Component {
      * for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set outlineThickness(arg) {
         this._setValue('outlineThickness', arg);
@@ -2002,6 +2061,7 @@ class ElementComponent extends Component {
      * Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {Color}
+     * @param {Color} arg - The new value.
      */
     set shadowColor(arg) {
         this._setValue('shadowColor', arg);
@@ -2030,6 +2090,7 @@ class ElementComponent extends Component {
      * elements.
      *
      * @type {Vec2}
+     * @param {Vec2} arg - The new value.
      * @example
      * // drop shadow, down and to the right of the text
      * this.entity.element.shadowOffset = new Vec2(0.25, -0.25);
@@ -2056,6 +2117,7 @@ class ElementComponent extends Component {
      * {@link ELEMENTTYPE_TEXT} elements. Defaults to false.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set enableMarkup(arg) {
         this._setValue('enableMarkup', arg);
@@ -2078,6 +2140,7 @@ class ElementComponent extends Component {
      * Sets the index of the first character to render. Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set rangeStart(arg) {
         this._setValue('rangeStart', arg);
@@ -2100,6 +2163,7 @@ class ElementComponent extends Component {
      * Sets the index of the last character to render. Only works for {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set rangeEnd(arg) {
         this._setValue('rangeEnd', arg);

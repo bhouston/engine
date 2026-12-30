@@ -37,6 +37,10 @@ const stringIds = new StringIds();
  * @ignore
  */
 class WebgpuBindGroupFormat {
+    key = 0;
+
+    desc = null;
+
     /**
      * @param {BindGroupFormat} bindGroupFormat - Bind group format.
      */

@@ -162,11 +162,15 @@ class WebgpuGraphicsDevice extends GraphicsDevice {
 
     /**
      * Object responsible for caching and creation of render pipelines.
+     *
+     * @type {WebgpuRenderPipeline}
      */
     renderPipeline = new WebgpuRenderPipeline(this);
 
     /**
      * Object responsible for caching and creation of compute pipelines.
+     *
+     * @type {WebgpuComputePipeline}
      */
     computePipeline = new WebgpuComputePipeline(this);
 
@@ -449,6 +453,7 @@ class WebgpuGraphicsDevice extends GraphicsDevice {
         options = this.initOptions;
 
         this.backBufferAntialias = options.antialias ?? false;
+        /** @type {boolean} */
         this.isWebGPU = true;
         this._deviceType = DEVICETYPE_WEBGPU;
         this.featureLevel = options.featureLevel;

@@ -65,10 +65,16 @@ class VignetteEffect extends CameraFrameEffect {
      */
     color = new Color(0, 0, 0);
 
-    /** @private */
+    /**
+     * @type {Float32Array}
+     * @private
+     */
     _params = new Float32Array(4);
 
-    /** @private */
+    /**
+     * @type {Float32Array}
+     * @private
+     */
     _color = new Float32Array(3);
 
     /**

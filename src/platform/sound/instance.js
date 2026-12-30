@@ -324,6 +324,7 @@ class SoundInstance extends EventHandler {
      * value provided is bigger than the duration of the instance it will wrap from the beginning.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set currentTime(value) {
         value = Number(value) || 0;
@@ -384,6 +385,7 @@ class SoundInstance extends EventHandler {
      * Sets the duration of the sound that the instance will play starting from startTime.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set duration(value) {
         this._duration = Math.max(0, Number(value) || 0);
@@ -454,6 +456,7 @@ class SoundInstance extends EventHandler {
      * Sets whether the instance will restart when it finishes playing.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set loop(value) {
         const loop = !!value;
@@ -484,6 +487,7 @@ class SoundInstance extends EventHandler {
      * Sets the pitch modifier to play the sound with. Must be larger than 0.01.
      *
      * @type {number}
+     * @param {number} pitch - The new value.
      */
     set pitch(pitch) {
         // set offset to current time so that
@@ -523,6 +527,7 @@ class SoundInstance extends EventHandler {
      * Sets the sound resource that the instance will play.
      *
      * @type {Sound}
+     * @param {Sound} value - The new value.
      */
     set sound(value) {
         this._sound = value;
@@ -547,6 +552,7 @@ class SoundInstance extends EventHandler {
      * Sets the start time from which the sound will start playing.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set startTime(value) {
         this._startTime = Math.max(0, Number(value) || 0);
@@ -572,6 +578,7 @@ class SoundInstance extends EventHandler {
      * Sets the volume modifier to play the sound with. In range 0-1.
      *
      * @type {number}
+     * @param {number} volume - The new value.
      */
     set volume(volume) {
         volume = math.clamp(volume, 0, 1);

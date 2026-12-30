@@ -130,6 +130,7 @@ class LineWriter {
      *
      * @type {number}
      * @ignore
+     * @param {number} value - The new value.
      */
     set cursor(value) {
         this._cursor = value;

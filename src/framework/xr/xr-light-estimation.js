@@ -53,13 +53,22 @@ class XrLightEstimation extends EventHandler {
      */
     _manager;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _supported = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _available = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _lightProbeRequested = false;
 
     /**
@@ -71,10 +80,16 @@ class XrLightEstimation extends EventHandler {
     /** @private */
     _intensity = 0;
 
-    /** @private */
+    /**
+     * @type {Quat}
+     * @private
+     */
     _rotation = new Quat();
 
-    /** @private */
+    /**
+     * @type {Color}
+     * @private
+     */
     _color = new Color();
 
     /**

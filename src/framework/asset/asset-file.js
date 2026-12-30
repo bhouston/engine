@@ -4,6 +4,14 @@
  * @ignore
  */
 class AssetFile {
+    /**
+     * @param {string} [url] - The url.
+     * @param {string} [filename] - The file name.
+     * @param {string|null} [hash] - The hash.
+     * @param {number|null} [size] - The size in bytes.
+     * @param {object|null} [opt] - The compression option.
+     * @param {object|null} [contents] - The contents.
+     */
     constructor(url = '', filename = '', hash = null, size = null, opt = null, contents = null) {
         this.url = url;
         this.filename = filename;

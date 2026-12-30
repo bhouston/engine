@@ -26,6 +26,7 @@ class MemBlock {
      * True if this is a free region, false if allocated.
      *
      * @private
+     * @type {boolean}
      */
     _free = true;
 

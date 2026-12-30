@@ -132,6 +132,7 @@ class GraphicsDevice extends EventHandler {
      * The dimensions of the back buffer.
      *
      * @ignore
+     * @type {Vec2}
      */
     backBufferSize = new Vec2();
 
@@ -145,6 +146,8 @@ class GraphicsDevice extends EventHandler {
 
     /**
      * True if the back buffer should use anti-aliasing.
+     *
+     * @type {boolean}
      */
     backBufferAntialias = false;
 
@@ -177,6 +180,8 @@ class GraphicsDevice extends EventHandler {
      * rendered images in high dynamic range mode. This is true if the options.displayFormat is set
      * to {@link DISPLAYFORMAT_HDR} when creating the graphics device using
      * {@link createGraphicsDevice}, and HDR is supported by the device.
+     *
+     * @type {boolean}
      */
     isHdr = false;
 
@@ -284,8 +289,18 @@ class GraphicsDevice extends EventHandler {
     supportsStencil;
 
     /**
+     * True while the rendering context is lost.
+     *
+     * @ignore
+     * @type {boolean}
+     */
+    contextLost = false;
+
+    /**
      * True if the device supports multi-draw. This is always supported on WebGPU, and support on
      * WebGL2 is optional, but pretty common.
+     *
+     * @type {boolean}
      */
     supportsMultiDraw = true;
 
@@ -636,6 +651,7 @@ class GraphicsDevice extends EventHandler {
      * materials are used on every device.
      *
      * @ignore
+     * @type {boolean}
      */
     usesMeshBindGroups = false;
 
@@ -651,6 +667,8 @@ class GraphicsDevice extends EventHandler {
     /**
      * True if the device supports clip distances (WebGPU only). Clip distances allow you to restrict
      * primitives' clip volume with user-defined half-spaces in the output of vertex stage.
+     *
+     * @type {boolean}
      */
     supportsClipDistances = false;
 
@@ -828,6 +846,7 @@ class GraphicsDevice extends EventHandler {
      * An object representing current blend state
      *
      * @ignore
+     * @type {BlendState}
      */
     blendState = new BlendState();
 
@@ -835,6 +854,7 @@ class GraphicsDevice extends EventHandler {
      * The current depth state.
      *
      * @ignore
+     * @type {DepthState}
      */
     depthState = new DepthState();
 
@@ -842,6 +862,7 @@ class GraphicsDevice extends EventHandler {
      * True if stencil is enabled and stencilFront and stencilBack are used
      *
      * @ignore
+     * @type {boolean}
      */
     stencilEnabled = false;
 
@@ -849,6 +870,7 @@ class GraphicsDevice extends EventHandler {
      * The current front stencil parameters.
      *
      * @ignore
+     * @type {StencilParameters}
      */
     stencilFront = new StencilParameters();
 
@@ -856,6 +878,7 @@ class GraphicsDevice extends EventHandler {
      * The current back stencil parameters.
      *
      * @ignore
+     * @type {StencilParameters}
      */
     stencilBack = new StencilParameters();
 
@@ -874,7 +897,10 @@ class GraphicsDevice extends EventHandler {
      */
     gpuProfiler;
 
-    /** @ignore */
+    /**
+     * @type {boolean}
+     * @ignore
+     */
     _destroyed = false;
 
     defaultClearOptions = {
@@ -899,6 +925,7 @@ class GraphicsDevice extends EventHandler {
      * A very heavy handed way to force all shaders to be rebuilt. Avoid using as much as possible.
      *
      * @ignore
+     * @type {boolean}
      */
     _shadersDirty = false;
 
@@ -1986,6 +2013,7 @@ class GraphicsDevice extends EventHandler {
      * Sets whether the device is currently in fullscreen mode.
      *
      * @type {boolean}
+     * @param {boolean} fullscreen - The new value.
      */
     set fullscreen(fullscreen) {
         Debug.error('GraphicsDevice.fullscreen is not implemented on current device.');
@@ -2005,6 +2033,7 @@ class GraphicsDevice extends EventHandler {
      * Sets the maximum pixel ratio.
      *
      * @type {number}
+     * @param {number} ratio - The new value.
      */
     set maxPixelRatio(ratio) {
         this._maxPixelRatio = ratio;

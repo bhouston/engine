@@ -143,6 +143,8 @@ class GSplatParams {
      *
      * Note: Radial sorting helps reduce sorting artifacts when the camera rotates (looks around),
      * while linear sorting is better at minimizing artifacts when the camera translates (moves).
+     *
+     * @type {boolean}
      */
     radialSorting = false;
 
@@ -232,6 +234,7 @@ class GSplatParams {
      * after that start on GPU-side sorting again.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set renderer(value) {
         if (value === GSPLAT_RENDERER_COMPUTE) {
@@ -271,6 +274,7 @@ class GSplatParams {
      * Internal dirty flag to trigger update of gsplat managers when some params change.
      *
      * @ignore
+     * @type {boolean}
      */
     dirty = false;
 
@@ -295,6 +299,7 @@ class GSplatParams {
      * Only one debug mode can be active at a time. Defaults to {@link GSPLAT_DEBUG_NONE}.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set debug(value) {
         if (value === GSPLAT_DEBUG_HEATMAP) {
@@ -336,6 +341,7 @@ class GSplatParams {
      * @type {boolean}
      * @deprecated Use {@link debug} with {@link GSPLAT_DEBUG_LOD} instead.
      * @ignore
+     * @param {boolean} value - The new value.
      */
     set colorizeLod(value) {
         Debug.deprecated('GSplatParams#colorizeLod is deprecated. Use GSplatParams#debug = GSPLAT_DEBUG_LOD instead.');
@@ -355,6 +361,7 @@ class GSplatParams {
      * @type {boolean}
      * @deprecated Use {@link debug} with {@link GSPLAT_DEBUG_AABBS} instead.
      * @ignore
+     * @param {boolean} value - The new value.
      */
     set debugAabbs(value) {
         Debug.deprecated('GSplatParams#debugAabbs is deprecated. Use GSplatParams#debug = GSPLAT_DEBUG_AABBS instead.');
@@ -374,6 +381,7 @@ class GSplatParams {
      * @type {boolean}
      * @deprecated Use {@link debug} with {@link GSPLAT_DEBUG_NODE_AABBS} instead.
      * @ignore
+     * @param {boolean} value - The new value.
      */
     set debugNodeAabbs(value) {
         Debug.deprecated('GSplatParams#debugNodeAabbs is deprecated. Use GSplatParams#debug = GSPLAT_DEBUG_NODE_AABBS instead.');
@@ -389,7 +397,10 @@ class GSplatParams {
         return this._debug === GSPLAT_DEBUG_NODE_AABBS;
     }
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _enableIds = false;
 
     /**
@@ -399,6 +410,7 @@ class GSplatParams {
      * effects like highlighting, animation, or any per-component differentiation.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set enableIds(value) {
         if (value && !this._enableIds) {
@@ -447,6 +459,7 @@ class GSplatParams {
      * re-evaluates LOD as the camera rotates. Defaults to 1.5.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set lodBehindPenalty(value) {
         if (this._lodBehindPenalty !== value) {
@@ -468,6 +481,7 @@ class GSplatParams {
      * @type {number}
      * @deprecated Set {@link GSplatComponent#lodRangeMin} on the gsplat component instead.
      * @ignore
+     * @param {number} value - The new value.
      */
     set lodRangeMin(value) {
         Debug.warnOnce('GSplatParams#lodRangeMin is deprecated. Use lodRangeMin on the GSplatComponent instead.');
@@ -487,6 +501,7 @@ class GSplatParams {
      * @type {number}
      * @deprecated Set {@link GSplatComponent#lodRangeMax} on the gsplat component instead.
      * @ignore
+     * @param {number} value - The new value.
      */
     set lodRangeMax(value) {
         Debug.warnOnce('GSplatParams#lodRangeMax is deprecated. Use lodRangeMax on the GSplatComponent instead.');
@@ -512,6 +527,7 @@ class GSplatParams {
      * Higher values allow faster loading by using lower-quality data.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set lodUnderfillLimit(value) {
         if (this._lodUnderfillLimit !== value) {
@@ -540,6 +556,7 @@ class GSplatParams {
      * the LOD distances alone decide. Defaults to 1000000.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set splatBudget(value) {
         if (this._splatBudget !== value) {
@@ -573,6 +590,7 @@ class GSplatParams {
      * Defaults to {@link GSPLAT_BUDGET_TARGET}.
      *
      * @type {string}
+     * @param {string} value - The new value.
      */
     set splatBudgetMode(value) {
         if (value !== GSPLAT_BUDGET_TARGET && value !== GSPLAT_BUDGET_LIMIT) {
@@ -598,6 +616,7 @@ class GSplatParams {
      * @type {string}
      * @deprecated LOD levels are always chosen by distance.
      * @ignore
+     * @param {string} value - The new value.
      */
     set lodMode(value) {
         Debug.removed('GSplatParams#lodMode is removed. LOD levels are always chosen by distance, see GSplatComponent#lodBaseDistance and GSplatParams#splatBudgetMode.');
@@ -626,6 +645,7 @@ class GSplatParams {
      * Defaults to null.
      *
      * @type {Texture|null}
+     * @param {Texture|null} value - The new value.
      */
     set colorRamp(value) {
         if (this._colorRamp !== value) {
@@ -653,6 +673,8 @@ class GSplatParams {
     /**
      * Whether to apply scene fog to Gaussian splats. When false, splats ignore fog settings
      * even if the scene or camera has fog configured. Defaults to true.
+     *
+     * @type {boolean}
      */
     useFog = true;
 
@@ -661,6 +683,8 @@ class GSplatParams {
      * false, splats render with their stored colors, unaffected by {@link Scene#exposure} and the
      * camera's {@link CameraComponent#toneMapping}. Fog, when enabled, still applies. Defaults to
      * true.
+     *
+     * @type {boolean}
      */
     useTonemap = true;
 
@@ -728,6 +752,7 @@ class GSplatParams {
      * translucent splats. Defaults to 0.3.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set alphaClip(value) {
         this._material.setParameter('alphaClip', value);
@@ -750,6 +775,7 @@ class GSplatParams {
      * preserve more translucent splats. Defaults to 1 / 255.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set alphaClipForward(value) {
         this._material.setParameter('alphaClipForward', value);
@@ -769,6 +795,7 @@ class GSplatParams {
      * Sets the minimum screen-space pixel size below which splats are discarded. Defaults to 2.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set minPixelSize(value) {
         this._material.setParameter('minPixelSize', value);
@@ -791,6 +818,7 @@ class GSplatParams {
      * Set to 0 to disable contribution culling. Defaults to 2.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set minContribution(value) {
         this._material.setParameter('minContribution', value);
@@ -816,6 +844,7 @@ class GSplatParams {
      * to disable. Defaults to 0.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set foveationStrength(value) {
         this._material.setParameter('foveationStrength', value);
@@ -838,6 +867,7 @@ class GSplatParams {
      * and the falloff ramps smoothly from this radius to the screen edge. Defaults to 0.3.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set foveationCenter(value) {
         this._material.setParameter('foveationCenter', value);
@@ -866,6 +896,7 @@ class GSplatParams {
      * splats too bright, and rendering other splats with it makes them too faint.
      *
      * @type {boolean|undefined}
+     * @param {boolean|undefined} value - The new value.
      */
     set antiAlias(value) {
         this._antiAlias = value;
@@ -890,6 +921,7 @@ class GSplatParams {
      * gsplat. Defaults to 0.1.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set antiAliasFilterSize(value) {
         this._material.setParameter('antiAliasFilterSize', value);
@@ -916,6 +948,7 @@ class GSplatParams {
      * Enabling this with standard 3D splat data may produce incorrect results.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set twoDimensional(value) {
         this._material.setDefine('GSPLAT_2DGS', value);
@@ -956,6 +989,7 @@ class GSplatParams {
      * Defaults to 0.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set fisheye(value) {
         if (this._fisheye !== value) {
@@ -1011,6 +1045,7 @@ class GSplatParams {
      * or {@link GSPLATDATA_LARGE} (32 bytes/splat). Defaults to {@link GSPLATDATA_COMPACT}.
      *
      * @type {string}
+     * @param {string} value - The new value.
      */
     set dataFormat(value) {
         if (this._dataFormat !== value) {

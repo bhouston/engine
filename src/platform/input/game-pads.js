@@ -273,26 +273,36 @@ class GamePadButton {
 
     /**
      * Whether the button is currently down.
+     *
+     * @type {boolean}
      */
     pressed = false;
 
     /**
      * Whether the button is currently touched.
+     *
+     * @type {boolean}
      */
     touched = false;
 
     /**
      * Whether the button was pressed.
+     *
+     * @type {boolean}
      */
     wasPressed = false;
 
     /**
      * Whether the button was released since the last update.
+     *
+     * @type {boolean}
      */
     wasReleased = false;
 
     /**
      * Whether the button was touched since the last update.
+     *
+     * @type {boolean}
      */
     wasTouched = false;
 
@@ -862,6 +872,7 @@ class GamePads extends EventHandler {
      *
      * @type {number}
      * @ignore
+     * @param {number} value - The new value.
      */
     set deadZone(value) {
         deadZone = value;

@@ -10,19 +10,34 @@ import { LIGHTSHAPE_DISK, LIGHTSHAPE_RECT, LIGHTSHAPE_SPHERE, SHADOW_PCF3_32F } 
  * @category Graphics
  */
 class LightingParams {
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _areaLightsEnabled = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _areaLightRectEnabled = true;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _areaLightDiskEnabled = true;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _areaLightSphereEnabled = true;
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     _cells = new Vec3(10, 3, 10);
 
     /** @private */
@@ -31,7 +46,10 @@ class LightingParams {
     /** @private */
     _maxLights = 255;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _shadowsEnabled = true;
 
     /** @private */
@@ -40,7 +58,10 @@ class LightingParams {
     /** @private */
     _shadowAtlasResolution = 2048;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _cookiesEnabled = false;
 
     /** @private */
@@ -85,6 +106,7 @@ class LightingParams {
      * subdivided into. Defaults to `[10, 3, 10]`.
      *
      * @type {Vec3}
+     * @param {Vec3} value - The new value.
      */
     set cells(value) {
         this._cells.copy(value);
@@ -104,6 +126,7 @@ class LightingParams {
      * Sets the maximum number of lights a cell can store. Defaults to 255.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set maxLightsPerCell(value) {
         this._maxLightsPerCell = math.clamp(value, 1, 255);
@@ -126,6 +149,7 @@ class LightingParams {
      * bits and so double the size of the texture the grid is stored in. Defaults to 255.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set maxLights(value) {
         this._maxLights = math.clamp(value, 1, Math.min(65535, this._maxTextureSize - 1));
@@ -145,6 +169,7 @@ class LightingParams {
      * Defaults to 2048.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set cookieAtlasResolution(value) {
         this._cookieAtlasResolution = math.clamp(value, 32, this._maxTextureSize);
@@ -164,6 +189,7 @@ class LightingParams {
      * Defaults to 2048.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set shadowAtlasResolution(value) {
         this._shadowAtlasResolution = math.clamp(value, 32, this._maxTextureSize);
@@ -191,6 +217,7 @@ class LightingParams {
      * Defaults to {@link SHADOW_PCF3_32F}
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set shadowType(value) {
         if (this._shadowType !== value) {
@@ -214,6 +241,7 @@ class LightingParams {
      * Sets whether clustered lighting supports cookie textures. Defaults to false.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set cookiesEnabled(value) {
         if (this._cookiesEnabled !== value) {
@@ -237,6 +265,7 @@ class LightingParams {
      * Sets whether clustered lighting supports area lights. Defaults to false.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set areaLightsEnabled(value) {
 
@@ -268,6 +297,7 @@ class LightingParams {
      * used when {@link LightingParams#areaLightsEnabled} is true. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set areaLightRectEnabled(value) {
         if (this._areaLightRectEnabled !== value) {
@@ -293,6 +323,7 @@ class LightingParams {
      * {@link LightingParams#areaLightRectEnabled}. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set areaLightDiskEnabled(value) {
         if (this._areaLightDiskEnabled !== value) {
@@ -318,6 +349,7 @@ class LightingParams {
      * see {@link LightingParams#areaLightRectEnabled}. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set areaLightSphereEnabled(value) {
         if (this._areaLightSphereEnabled !== value) {
@@ -360,6 +392,7 @@ class LightingParams {
      * false when no omni or spot light casts shadows. Changing it rebuilds lit shaders.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set shadowsEnabled(value) {
         if (this._shadowsEnabled !== value) {

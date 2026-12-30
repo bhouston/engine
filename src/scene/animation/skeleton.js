@@ -9,6 +9,7 @@ import { Vec3 } from '../../core/math/vec3.js';
 
 class InterpolatedKey {
     constructor() {
+        /** @type {boolean} */
         this._written = false;
         this._name = '';
         this._keyFrames = [];
@@ -39,6 +40,8 @@ class InterpolatedKey {
 class Skeleton {
     /**
      * Determines whether skeleton is looping its animation.
+     *
+     * @type {boolean}
      */
     looping = true;
 
@@ -49,7 +52,7 @@ class Skeleton {
      */
     constructor(graph) {
         /**
-         * @type {Animation}
+         * @type {Animation|null}
          * @private
          */
         this._animation = null;
@@ -80,6 +83,7 @@ class Skeleton {
      * Sets the animation on the skeleton.
      *
      * @type {Animation}
+     * @param {Animation} value - The new value.
      */
     set animation(value) {
         this._animation = value;
@@ -100,6 +104,7 @@ class Skeleton {
      * zero and the duration of the animation.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set currentTime(value) {
         this._time = value;

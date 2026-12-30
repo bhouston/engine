@@ -139,10 +139,16 @@ class RigidBodyComponent extends Component {
     /** @private */
     _angularDamping = 0;
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     _angularFactor = new Vec3(1, 1, 1);
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     _angularVelocity = new Vec3();
 
     /**
@@ -165,10 +171,16 @@ class RigidBodyComponent extends Component {
     /** @private */
     _linearDamping = 0;
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     _linearFactor = new Vec3(1, 1, 1);
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     _linearVelocity = new Vec3();
 
     /** @private */
@@ -183,7 +195,10 @@ class RigidBodyComponent extends Component {
     /** @private */
     _rollingFriction = 0;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _simulationEnabled = false;
 
     /**
@@ -196,6 +211,7 @@ class RigidBodyComponent extends Component {
      * Sets the rate at which a body loses angular velocity over time.
      *
      * @type {number}
+     * @param {number} damping - The new value.
      */
     set angularDamping(damping) {
         if (this._angularDamping !== damping) {
@@ -221,6 +237,7 @@ class RigidBodyComponent extends Component {
      * bodies of type {@link BODYTYPE_DYNAMIC}. Defaults to 1 in all axes (body can freely rotate).
      *
      * @type {Vec3}
+     * @param {Vec3} factor - The new value.
      */
     set angularFactor(factor) {
         if (!this._angularFactor.equals(factor)) {
@@ -247,6 +264,7 @@ class RigidBodyComponent extends Component {
      * of type {@link BODYTYPE_DYNAMIC}.
      *
      * @type {Vec3}
+     * @param {Vec3} velocity - The new value.
      */
     set angularVelocity(velocity) {
         if (this._body && this._type === BODYTYPE_DYNAMIC) {
@@ -273,6 +291,7 @@ class RigidBodyComponent extends Component {
     /**
      * @type {*}
      * @ignore
+     * @param {*} body - The new value.
      */
     set body(body) {
         if (this._body !== body) {
@@ -302,6 +321,7 @@ class RigidBodyComponent extends Component {
      * more friction. Should be set in the range 0 to 1. Defaults to 0.5.
      *
      * @type {number}
+     * @param {number} friction - The new value.
      */
     set friction(friction) {
         if (this._friction !== friction) {
@@ -330,6 +350,7 @@ class RigidBodyComponent extends Component {
      * apply the force yourself each frame with {@link applyForce}.
      *
      * @type {number}
+     * @param {number} scale - The new value.
      * @example
      * // A balloon that drifts slowly upwards
      * entity.rigidbody.gravityScale = -0.2;
@@ -368,6 +389,7 @@ class RigidBodyComponent extends Component {
      * resets the group to the default for the new type, so set the group after the type.
      *
      * @type {number}
+     * @param {number} group - The new value.
      */
     set group(group) {
         if (this._group !== group) {
@@ -394,6 +416,7 @@ class RigidBodyComponent extends Component {
      * Sets the rate at which a body loses linear velocity over time. Defaults to 0.
      *
      * @type {number}
+     * @param {number} damping - The new value.
      */
     set linearDamping(damping) {
         if (this._linearDamping !== damping) {
@@ -419,6 +442,7 @@ class RigidBodyComponent extends Component {
      * bodies of type {@link BODYTYPE_DYNAMIC}. Defaults to 1 in all axes (body can freely move).
      *
      * @type {Vec3}
+     * @param {Vec3} factor - The new value.
      */
     set linearFactor(factor) {
         if (!this._linearFactor.equals(factor)) {
@@ -445,6 +469,7 @@ class RigidBodyComponent extends Component {
      * {@link BODYTYPE_DYNAMIC}.
      *
      * @type {Vec3}
+     * @param {Vec3} velocity - The new value.
      */
     set linearVelocity(velocity) {
         if (this._body && this._type === BODYTYPE_DYNAMIC) {
@@ -476,6 +501,7 @@ class RigidBodyComponent extends Component {
      * mask after the type.
      *
      * @type {number}
+     * @param {number} mask - The new value.
      */
     set mask(mask) {
         if (this._mask !== mask) {
@@ -503,6 +529,7 @@ class RigidBodyComponent extends Component {
      * types have infinite mass. Defaults to 1.
      *
      * @type {number}
+     * @param {number} mass - The new value.
      */
     set mass(mass) {
         if (this._mass !== mass) {
@@ -539,6 +566,7 @@ class RigidBodyComponent extends Component {
      * is lost. Should be set in the range 0 to 1. Defaults to 0.
      *
      * @type {number}
+     * @param {number} restitution - The new value.
      */
     set restitution(restitution) {
         if (this._restitution !== restitution) {
@@ -563,6 +591,7 @@ class RigidBodyComponent extends Component {
      * Sets the torsional friction orthogonal to the contact point. Defaults to 0.
      *
      * @type {number}
+     * @param {number} friction - The new value.
      */
     set rollingFriction(friction) {
         if (this._rollingFriction !== friction) {
@@ -596,6 +625,7 @@ class RigidBodyComponent extends Component {
      * the new type.
      *
      * @type {typeof BODYTYPE_DYNAMIC|typeof BODYTYPE_KINEMATIC|typeof BODYTYPE_STATIC}
+     * @param {typeof BODYTYPE_DYNAMIC|typeof BODYTYPE_KINEMATIC|typeof BODYTYPE_STATIC} type - The new value.
      */
     set type(type) {
         if (this._type !== type) {
@@ -1251,6 +1281,7 @@ class RigidBodyComponent extends Component {
      * @type {string}
      * @ignore
      * @deprecated Use {@link RigidBodyComponent#type} instead.
+     * @param {string} type - The new value.
      */
     set bodyType(type) {
         Debug.deprecated('RigidBodyComponent#bodyType is deprecated. Use RigidBodyComponent#type instead.');

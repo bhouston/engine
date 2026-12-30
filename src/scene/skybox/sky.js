@@ -24,13 +24,17 @@ class Sky {
      */
     _type = SKYTYPE_INFINITE;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _enabled = true;
 
     /**
      * The center of the sky.
      *
      * @private
+     * @type {Vec3}
      */
     _center = new Vec3(0, 1, 0);
 
@@ -42,7 +46,10 @@ class Sky {
      */
     skyMesh = null;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _depthWrite = false;
 
     /** @private */
@@ -104,6 +111,7 @@ class Sky {
      * {@link Scene#envAtlas}, still lights the scene. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      * @example
      * // light the scene with the environment atlas, without rendering it as the sky
      * app.scene.envAtlas = envAtlas;
@@ -142,6 +150,7 @@ class Sky {
      * Defaults to {@link SKYTYPE_INFINITE}.
      *
      * @type {string}
+     * @param {string} value - The new value.
      */
     set type(value) {
         if (this._type !== value) {
@@ -166,6 +175,7 @@ class Sky {
      * y-coordinate is used, representing the tripod height. Defaults to (0, 1, 0).
      *
      * @type {Vec3}
+     * @param {Vec3} value - The new value.
      */
     set center(value) {
         this._center.copy(value);
@@ -192,6 +202,7 @@ class Sky {
      * the Depth layer, which is the final layer used in the prepass.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set depthWrite(value) {
         if (this._depthWrite !== value) {
@@ -221,6 +232,7 @@ class Sky {
      * and has no effect with orthographic cameras. Defaults to 0.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set fisheye(value) {
         if (this._fisheye !== value) {

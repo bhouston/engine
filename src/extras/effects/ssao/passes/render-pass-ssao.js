@@ -52,6 +52,8 @@ class RenderPassSsao extends RenderPassShaderQuad {
     /**
      * Enable randomization of the sample pattern. Useful when TAA is used to remove the noise,
      * instead of blurring.
+     *
+     * @type {boolean}
      */
     randomize = false;
 
@@ -66,17 +68,23 @@ class RenderPassSsao extends RenderPassShaderQuad {
     /** @type {number} */
     _scale = 1;
 
+    /** @type {BlueNoise} */
     _blueNoise = new BlueNoise(19);
 
     // the values of the vector uniforms, reused every frame
+    /** @type {Float32Array} */
     _invResolution = new Float32Array(2);
 
+    /** @type {Float32Array} */
     _positionParams = new Float32Array(2);
 
+    /** @type {Float32Array} */
     _sampleCount = new Float32Array(2);
 
+    /** @type {Float32Array} */
     _angleIncCosSin = new Float32Array(2);
 
+    /** @type {Float32Array} */
     _ssaoTextureSizeInv = new Float32Array(2);
 
     constructor(device, sourceTexture, cameraComponent, blurEnabled) {
@@ -178,6 +186,7 @@ class RenderPassSsao extends RenderPassShaderQuad {
      * The scale multiplier for the render target size.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set scale(value) {
         this._scale = value;

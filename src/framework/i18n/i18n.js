@@ -27,6 +27,9 @@ class I18n extends EventHandler {
      */
     static EVENT_CHANGE = I18N_EVENT_CHANGE;
 
+    /** @private */
+    _locale = '';
+
     /**
      * Create a new I18n instance.
      *

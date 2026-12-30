@@ -107,6 +107,7 @@ class LightRenderData {
 
         // Face 0 stores the cull request: per camera for directional lights, or with a null camera
         // for local lights. Retained until the next frame so mesh and splat culling share requests.
+        /** @type {boolean} */
         this.shadowCullRequested = false;
 
         // On directional face 0, the cascades requested by this camera's scheduled shadow passes.
@@ -121,6 +122,7 @@ class LightRenderData {
         // Retain PCSS caster bounds so cached cascades remain part of the depth-fitting union.
         /** @type {BoundingBox|null} */
         this.shadowCasterAabb = null;
+        /** @type {boolean} */
         this.shadowCasterAabbValid = false;
 
         // visible shadow casters
@@ -146,6 +148,11 @@ class LightRenderData {
 class Light {
     /** @type {LightRenderData[]|null} */
     _renderData = null;
+
+    /** @type {Texture|null} */
+    _shadowMap = null;
+
+    _shape = LIGHTSHAPE_PUNCTUAL;
 
     /**
      * The Layers the light is on.
@@ -223,13 +230,18 @@ class Light {
         this._type = LIGHTTYPE_DIRECTIONAL;
         this._color = new Color(0.8, 0.8, 0.8);     // color in sRGB space
         this._intensity = 1;
+        /** @type {boolean} */
         this._affectSpecularity = true;
         this._luminance = 0;
+        /** @type {boolean} */
         this._castShadows = false;
+        /** @type {boolean} */
         this._enabled = false;
         this._mask = MASK_AFFECT_DYNAMIC;
+        /** @type {boolean} */
         this.isStatic = false;
         this.key = 0;
+        /** @type {boolean} */
         this.bakeDir = true;
         this.bakeNumSamples = 1;
         this.bakeArea = 0;
@@ -244,13 +256,16 @@ class Light {
         this.vsmBias = 0.01 * 0.25;
         this._cookie = null; // light cookie texture (2D for spot, cubemap for omni)
         this.cookieIntensity = 1;
+        /** @type {boolean} */
         this._cookieFalloff = true;
         this._cookieChannel = 'rgb';
         this._cookieTransform = null; // 2d rotation/scale matrix (spot only)
         this._cookieTransformUniform = new Float32Array(4);
         this._cookieOffset = null; // 2d position offset (spot only)
         this._cookieOffsetUniform = new Float32Array(2);
+        /** @type {boolean} */
         this._cookieTransformSet = false;
+        /** @type {boolean} */
         this._cookieOffsetSet = false;
 
         // Spot properties
@@ -292,6 +307,7 @@ class Light {
 
         // Keep a recreated directional map's refresh pending even when the application replaces
         // shadowUpdateOverrides each frame. Cleared only after all cascades have rendered.
+        /** @type {boolean} */
         this._shadowCascadesInvalidated = false;
         this._shadowRenderParams = [];
         this._shadowCameraParams = [];
@@ -308,8 +324,11 @@ class Light {
         this._normalOffsetBias = 0.0;
         this.shadowUpdateMode = SHADOWUPDATE_REALTIME;
         this.shadowUpdateOverrides = null;
+        /** @type {boolean} */
         this._isVsm = false;
+        /** @type {boolean} */
         this._isPcf = true;
+        /** @type {boolean} */
         this._isPcss = false;
 
         this._softShadowParams = new Float32Array(4);
@@ -323,9 +342,11 @@ class Light {
 
         // viewport of the cookie texture / shadow in the atlas
         this._atlasViewport = null;
+        /** @type {boolean} */
         this.atlasViewportAllocated = false;    // if true, atlas slot is allocated for the current frame
         this.atlasVersion = 0;      // version of the atlas for the allocated slot, allows invalidation when atlas recreates slots
         this.atlasSlotIndex = 0;    // allocated slot index, used for more persistent slot allocation
+        /** @type {boolean} */
         this.atlasSlotUpdated = false;  // true if the atlas slot was reassigned this frame (and content needs to be updated)
         this.cookieRenderVersion = -1;  // cookie texture's uploadVersion last rendered into the atlas, used to re-render dynamic (e.g. video) cookies
 
@@ -335,6 +356,7 @@ class Light {
         this._renderData = [];
 
         // true if the light is visible by any camera within a frame
+        /** @type {boolean} */
         this.visibleThisFrame = false;
 
         // maximum size of the light bounding sphere on the screen by any camera within a frame
@@ -434,6 +456,7 @@ class Light {
      * cascades fitted to each camera. The bounds are copied. Null to render the cascades.
      *
      * @type {BoundingBox|null}
+     * @param {BoundingBox|null} value - The new value.
      */
     set shadowBounds(value) {
         if (value) {

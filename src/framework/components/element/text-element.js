@@ -191,19 +191,25 @@ class TextElement {
         this._originalFontSize = 32;
         this._maxFontSize = 32;
         this._minFontSize = 8;
+        /** @type {boolean} */
         this._autoFitWidth = false;
+        /** @type {boolean} */
         this._autoFitHeight = false;
         this._maxLines = -1;
         this._lineHeight = 32;
         this._scaledLineHeight = 32;
+        /** @type {boolean} */
         this._wrapLines = false;
+        /** @type {boolean} */
         this._justify = false;
 
         this._drawOrder = 0;
 
         this._alignment = new Vec2(0.5, 0.5);
 
+        /** @type {boolean} */
         this._autoWidth = true;
+        /** @type {boolean} */
         this._autoHeight = true;
 
         this.width = 0;
@@ -215,15 +221,20 @@ class TextElement {
         this._meshInfo = [];
         this._material = null;
 
+        /** @type {boolean} */
         this._aabbDirty = true;
         this._aabb = new BoundingBox();
 
+        /** @type {boolean} */
         this._noResize = false; // flag used to disable resizing events
 
         this._currentMaterialType = null; // save the material type (screenspace or not) to prevent overwriting
 
+        /** @type {boolean} */
         this._rtlReorder = false;
+        /** @type {boolean} */
         this._unicodeConverter = false;
+        /** @type {boolean} */
         this._rtl = false;              // true when the current text is RTL
 
         this._outlineColor = new Color(0, 0, 0, 1);
@@ -237,6 +248,7 @@ class TextElement {
         this._shadowOffset = new Vec2(0, 0);
         this._shadowOffsetUniform = new Float32Array(2);
 
+        /** @type {boolean} */
         this._enableMarkup = false;
 
         // initialize based on screen

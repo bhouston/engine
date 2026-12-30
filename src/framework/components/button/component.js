@@ -277,22 +277,37 @@ class ButtonComponent extends Component {
      */
     static EVENT_PRESSEDEND = 'pressedend';
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _active = true;
 
-    /** @private */
+    /**
+     * @type {Vec4}
+     * @private
+     */
     _hitPadding = new Vec4();
 
     /** @private */
     _transitionMode = BUTTON_TRANSITION_MODE_TINT;
 
-    /** @private */
+    /**
+     * @type {Color}
+     * @private
+     */
     _hoverTint = new Color(0.75, 0.75, 0.75);
 
-    /** @private */
+    /**
+     * @type {Color}
+     * @private
+     */
     _pressedTint = new Color(0.5, 0.5, 0.5);
 
-    /** @private */
+    /**
+     * @type {Color}
+     * @private
+     */
     _inactiveTint = new Color(0.25, 0.25, 0.25);
 
     /** @private */
@@ -328,22 +343,37 @@ class ButtonComponent extends Component {
     /** @private */
     _visualState = VisualState.DEFAULT;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _isHovering = false;
 
     /** @private */
     _hoveringCounter = 0;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _isPressed = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _hasHitElementListeners = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _isApplyingTint = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _isApplyingSprite = false;
 
     /**
@@ -352,7 +382,10 @@ class ButtonComponent extends Component {
      */
     _tweenInfo = null;
 
-    /** @private */
+    /**
+     * @type {Color}
+     * @private
+     */
     _defaultTint = new Color(1, 1, 1, 1);
 
     /** @private */
@@ -426,6 +459,7 @@ class ButtonComponent extends Component {
      * respond to hover or touch interactions. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set active(arg) {
         if (this._active === arg) {
@@ -450,6 +484,7 @@ class ButtonComponent extends Component {
      * {@link ElementComponent} configured as an image element.
      *
      * @type {Entity|string|null}
+     * @param {Entity|string|null} arg - The new value.
      */
     set imageEntity(arg) {
         let newEntity;
@@ -526,6 +561,7 @@ class ButtonComponent extends Component {
      * Defaults to {@link BUTTON_TRANSITION_MODE_TINT}.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set transitionMode(arg) {
         if (this._transitionMode === arg) {
@@ -554,6 +590,7 @@ class ButtonComponent extends Component {
      * `[0.75, 0.75, 0.75]`.
      *
      * @type {Color}
+     * @param {Color} arg - The new value.
      */
     set hoverTint(arg) {
         this._setTint('_hoverTint', arg);
@@ -573,6 +610,7 @@ class ButtonComponent extends Component {
      * `[0.5, 0.5, 0.5]`.
      *
      * @type {Color}
+     * @param {Color} arg - The new value.
      */
     set pressedTint(arg) {
         this._setTint('_pressedTint', arg);
@@ -592,6 +630,7 @@ class ButtonComponent extends Component {
      * Defaults to `[0.25, 0.25, 0.25]`.
      *
      * @type {Color}
+     * @param {Color} arg - The new value.
      */
     set inactiveTint(arg) {
         this._setTint('_inactiveTint', arg);
@@ -610,6 +649,7 @@ class ButtonComponent extends Component {
      * Sets the duration to be used when fading between tints, in milliseconds. Defaults to 0.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set fadeDuration(arg) {
         this._fadeDuration = arg;
@@ -628,6 +668,7 @@ class ButtonComponent extends Component {
      * Sets the sprite to be used as the button image when the user hovers over it.
      *
      * @type {Asset|null}
+     * @param {Asset|null} arg - The new value.
      */
     set hoverSpriteAsset(arg) {
         this._setTransitionValue('_hoverSpriteAsset', arg);
@@ -646,6 +687,7 @@ class ButtonComponent extends Component {
      * Sets the frame to be used from the hover sprite.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set hoverSpriteFrame(arg) {
         this._setTransitionValue('_hoverSpriteFrame', arg);
@@ -664,6 +706,7 @@ class ButtonComponent extends Component {
      * Sets the sprite to be used as the button image when the user presses it.
      *
      * @type {Asset|null}
+     * @param {Asset|null} arg - The new value.
      */
     set pressedSpriteAsset(arg) {
         this._setTransitionValue('_pressedSpriteAsset', arg);
@@ -682,6 +725,7 @@ class ButtonComponent extends Component {
      * Sets the frame to be used from the pressed sprite.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set pressedSpriteFrame(arg) {
         this._setTransitionValue('_pressedSpriteFrame', arg);
@@ -700,6 +744,7 @@ class ButtonComponent extends Component {
      * Sets the sprite to be used as the button image when the button is not interactive.
      *
      * @type {Asset|null}
+     * @param {Asset|null} arg - The new value.
      */
     set inactiveSpriteAsset(arg) {
         this._setTransitionValue('_inactiveSpriteAsset', arg);
@@ -718,6 +763,7 @@ class ButtonComponent extends Component {
      * Sets the frame to be used from the inactive sprite.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set inactiveSpriteFrame(arg) {
         this._setTransitionValue('_inactiveSpriteFrame', arg);

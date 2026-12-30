@@ -43,6 +43,7 @@ class FramePass {
      * True if the frame pass is enabled.
      *
      * @private
+     * @type {boolean}
      */
     _enabled = true;
 
@@ -51,6 +52,7 @@ class FramePass {
      * previous one. Used by FrameGraph.compile() for pass merging.
      *
      * @private
+     * @type {boolean}
      */
     _skipStart = false;
 
@@ -59,6 +61,7 @@ class FramePass {
      * this one. Used by FrameGraph.compile() for pass merging.
      *
      * @private
+     * @type {boolean}
      */
     _skipEnd = false;
 
@@ -66,6 +69,8 @@ class FramePass {
      * True if the frame pass is enabled and execute function will be called. Note that before and
      * after functions are called regardless of this flag. Set it before the frame renders, at the
      * latest in frameUpdate, as the frame graph decides which passes to merge from it.
+     *
+     * @type {boolean}
      */
     executeEnabled = true;
 
@@ -77,6 +82,7 @@ class FramePass {
      * view can skip some of the views, such as a compute pass executing in a single view.
      *
      * @ignore
+     * @type {boolean}
      */
     perView = true;
 
@@ -149,6 +155,7 @@ class FramePass {
      * explicitly for a readable name.
      *
      * @type {string}
+     * @param {string} value - The new value.
      */
     set name(value) {
         this._name = value;
@@ -175,6 +182,7 @@ class FramePass {
      * the pass itself. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set enabled(value) {
         if (this._enabled !== value) {

@@ -62,7 +62,10 @@ class Camera {
         0, 0, 0.5, 1
     ]);
 
-    /** @private */
+    /**
+     * @type {Mat4}
+     * @private
+     */
     static _applyShaderProjectionScratch = new Mat4();
 
     /**
@@ -312,16 +315,23 @@ class Camera {
         this._calculateTransform = null;
         this._clearColor = new Color(0.75, 0.75, 0.75, 1);
         this._clearColors = null;
+        /** @type {boolean} */
         this._clearColorBuffer = true;
         this._clearDepth = 1;
+        /** @type {boolean} */
         this._clearDepthBuffer = true;
         this._clearStencil = 0;
+        /** @type {boolean} */
         this._clearStencilBuffer = true;
+        /** @type {boolean} */
         this._cullFaces = true;
         this._farClip = 1000;
+        /** @type {boolean} */
         this._flipFaces = false;
         this._fov = 45;
+        /** @type {boolean} */
         this._frustumCulling = true;
+        /** @type {boolean} */
         this._horizontalFov = false;
         this._layers = [LAYERID_WORLD, LAYERID_DEPTH, LAYERID_SKYBOX, LAYERID_UI, LAYERID_IMMEDIATE];
         this._layersSet = new Set(this._layers);
@@ -333,21 +343,26 @@ class Camera {
         this._rect = new Vec4(0, 0, 1, 1);
         this._renderTarget = null;
         this._scissorRect = new Vec4(0, 0, 1, 1);
+        /** @type {boolean} */
         this._scissorRectClear = false; // by default rect is used when clearing. this allows scissorRect to be used when clearing.
         this._aperture = 16.0;
         this._shutter = 1.0 / 1000.0;
         this._sensitivity = 1000;
 
         this._projMat = new Mat4();
+        /** @type {boolean} */
         this._projMatDirty = true;
         this._projMatSkybox = new Mat4(); // projection matrix used by skybox rendering shader is always perspective
         this._viewMat = new Mat4();
+        /** @type {boolean} */
         this._viewMatDirty = true;
         this._viewProjMat = new Mat4();
+        /** @type {boolean} */
         this._viewProjMatDirty = true;
 
         // storage of actual matrices used by the shaders, needed by TAA
         this._shaderMatricesVersion = 0;
+        /** @type {boolean} */
         this._shaderMatricesFlipY = false;      // flipY of the render target the matrices were stored for
         this._viewProjInverse = new Mat4();     // inverse view projection matrix from the current frame
         this._viewProjCurrent = null;           // view projection matrix from the current frame
@@ -653,6 +668,7 @@ class Camera {
      * See {@link CameraComponent#clippingPlanes}.
      *
      * @type {Plane[]}
+     * @param {Plane[]} value - The new value.
      */
     set clippingPlanes(value) {
         Debug.assert(!value || value.length <= MAX_CLIP_PLANES,
@@ -671,6 +687,7 @@ class Camera {
      * instead of the parts behind any of them.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set clipIntersection(value) {
         if (this._clipPlanes.intersection !== value) {
@@ -747,6 +764,7 @@ class Camera {
      * {@link GraphicsDevice#supportsReverseZ}), which renders without it.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set reverseZ(value) {
         Debug.call(() => {

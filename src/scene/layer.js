@@ -165,13 +165,22 @@ class Layer {
 
     // --- Clear flags ---
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _clearColorBuffer = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _clearDepthBuffer = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _clearStencilBuffer = false;
 
     // --- Enable / disable callbacks ---
@@ -210,6 +219,7 @@ class Layer {
      * Whether both membership caches need rebuilding from their sets.
      *
      * @private
+     * @type {boolean}
      */
     _meshInstancesDirty = false;
 
@@ -280,19 +290,26 @@ class Layer {
      */
     _lightList = new LightList();
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _lightListDirty = true;
 
     /** @private */
     _lightIdHash = 0;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _lightIdHashDirty = false;
 
     /**
      * True if the objects rendered on the layer require light cube (emitters with lighting do).
      *
      * @ignore
+     * @type {boolean}
      */
     requiresLightCube = false;
 
@@ -340,6 +357,7 @@ class Layer {
      * True if the gsplatPlacements array was modified.
      *
      * @ignore
+     * @type {boolean}
      */
     gsplatPlacementsDirty = true;
 
@@ -349,6 +367,7 @@ class Layer {
      * True if the composition is invalidated.
      *
      * @ignore
+     * @type {boolean}
      */
     _dirtyComposition = false;
 
@@ -454,6 +473,7 @@ class Layer {
      * Sets the enabled state of the layer. Disabled layers are skipped. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} val - The new value.
      */
     set enabled(val) {
         if (val !== this._enabled) {
@@ -483,6 +503,7 @@ class Layer {
      * Sets whether the camera will clear the color buffer when it renders this layer.
      *
      * @type {boolean}
+     * @param {boolean} val - The new value.
      */
     set clearColorBuffer(val) {
         this._clearColorBuffer = val;
@@ -502,6 +523,7 @@ class Layer {
      * Sets whether the camera will clear the depth buffer when it renders this layer.
      *
      * @type {boolean}
+     * @param {boolean} val - The new value.
      */
     set clearDepthBuffer(val) {
         this._clearDepthBuffer = val;
@@ -521,6 +543,7 @@ class Layer {
      * Sets whether the camera will clear the stencil buffer when it renders this layer.
      *
      * @type {boolean}
+     * @param {boolean} val - The new value.
      */
     set clearStencilBuffer(val) {
         this._clearStencilBuffer = val;

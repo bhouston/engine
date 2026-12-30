@@ -84,6 +84,9 @@ class FramePassCameraFrame extends FramePass {
 
     scenePassHalf;
 
+    /** @type {Texture|null} */
+    sceneTextureHalf = null;
+
     /**
      * The values of the frame being prepared, handed to the effects - one object, refilled every
      * frame.

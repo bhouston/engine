@@ -15,10 +15,16 @@ class CameraShaderParams {
     /** @private */
     _toneMapping = TONEMAP_LINEAR;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _srgbRenderTarget = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _ssaoEnabled = false;
 
     /** @private */
@@ -29,6 +35,7 @@ class CameraShaderParams {
      * a uniform, so only whether there are any takes part in the shader variant key.
      *
      * @private
+     * @type {boolean}
      */
     _clipPlanes = false;
 
@@ -38,10 +45,14 @@ class CameraShaderParams {
      * can handle its convention.
      *
      * @private
+     * @type {boolean}
      */
     _reverseZ = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _sceneDepthMapLinear = false;
 
     /**
@@ -50,6 +61,7 @@ class CameraShaderParams {
      * rendered to. Only meaningful when {@link CameraShaderParams#sceneDepthMapLinear} is set.
      *
      * @private
+     * @type {boolean}
      */
     _sceneDepthMapPacked = false;
 
@@ -61,6 +73,7 @@ class CameraShaderParams {
      * meaningful when {@link CameraShaderParams#sceneDepthMapLinear} is set.
      *
      * @private
+     * @type {boolean}
      */
     _sceneDepthMapReciprocal = false;
 
@@ -102,6 +115,7 @@ class CameraShaderParams {
      */
     _defines = new Map();
 
+    /** @type {boolean} */
     _definesDirty = true;
 
     /**
@@ -290,6 +304,7 @@ class CameraShaderParams {
      * letter.
      *
      * @type {string[]}
+     * @param {string[]} value - The new value.
      */
     set sceneTextures(value) {
 

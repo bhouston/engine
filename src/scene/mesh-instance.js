@@ -134,6 +134,8 @@ class InstancingData {
 
     /**
      * True if the vertex buffer is destroyed when the mesh instance is destroyed.
+     *
+     * @type {boolean}
      */
     _destroyVertexBuffer = false;
 
@@ -358,6 +360,8 @@ class MeshInstance {
     /**
      * Controls whether the mesh instance can be culled by frustum culling (see
      * {@link CameraComponent#frustumCulling}). Defaults to true.
+     *
+     * @type {boolean}
      */
     cull = true;
 
@@ -381,6 +385,8 @@ class MeshInstance {
      * Enable rendering for this mesh instance. Use visible property to enable/disable rendering
      * without overhead of removing from scene. But note that the mesh instance is still in the
      * hierarchy and still in the draw call list.
+     *
+     * @type {boolean}
      */
     visible = true;
 
@@ -417,6 +423,8 @@ class MeshInstance {
     /**
      * Read this value in the {@link Scene.EVENT_POSTCULL} event to determine if the object is
      * actually going to be rendered.
+     *
+     * @type {boolean}
      */
     visibleThisFrame = false;
 
@@ -562,6 +570,7 @@ class MeshInstance {
      * True if the mesh instance is pickable by the {@link Picker}. Defaults to true.
      *
      * @ignore
+     * @type {boolean}
      */
     pick = true;
 
@@ -586,10 +595,14 @@ class MeshInstance {
      * the material. Updated by the material instance itself.
      *
      * @ignore
+     * @type {boolean}
      */
     transparent = false;
 
-    /** @private */
+    /**
+     * @type {BoundingBox}
+     * @private
+     */
     _aabb = new BoundingBox();
 
     /** @private */
@@ -631,7 +644,10 @@ class MeshInstance {
      */
     _customAabb = null;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _updateAabb = true;
 
     /** @private */
@@ -674,13 +690,19 @@ class MeshInstance {
      */
     _morphInstance = null;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _receiveShadows = true;
 
     /** @private */
     _renderStyle = RENDERSTYLE_SOLID;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _screenSpace = false;
 
     /**
@@ -757,6 +779,7 @@ class MeshInstance {
      * Sets the graph node defining the transform for this instance.
      *
      * @type {GraphNode}
+     * @param {GraphNode} node - The new value.
      */
     set node(node) {
         if (node !== this._node) {
@@ -800,6 +823,7 @@ class MeshInstance {
      * {@link SORTMODE_FRONT2BACK}.
      *
      * @type {number}
+     * @param {number} bucket - The new value.
      */
     set drawBucket(bucket) {
         // 8bit integer
@@ -826,6 +850,7 @@ class MeshInstance {
      * Defaults to {@link RENDERSTYLE_SOLID}.
      *
      * @type {number}
+     * @param {number} renderStyle - The new value.
      */
     set renderStyle(renderStyle) {
         this._renderStyle = renderStyle;
@@ -852,6 +877,7 @@ class MeshInstance {
      * mesh alive beyond its mesh instances.
      *
      * @type {Mesh|null}
+     * @param {Mesh|null} mesh - The new value.
      */
     set mesh(mesh) {
 
@@ -903,6 +929,7 @@ class MeshInstance {
      * Sets the world space axis-aligned bounding box for this mesh instance.
      *
      * @type {BoundingBox}
+     * @param {BoundingBox} aabb - The new value.
      */
     set aabb(aabb) {
         this._aabb = aabb;
@@ -1109,6 +1136,7 @@ class MeshInstance {
      * Sets the material used by this mesh instance.
      *
      * @type {Material|null}
+     * @param {Material|null} material - The new value.
      */
     set material(material) {
 
@@ -1180,6 +1208,7 @@ class MeshInstance {
      * meshes in a better order than the default.
      *
      * @type {CalculateSortDistanceCallback|null}
+     * @param {CalculateSortDistanceCallback|null} calculateSortDistance - The new value.
      */
     set calculateSortDistance(calculateSortDistance) {
         this._calculateSortDistance = calculateSortDistance;
@@ -1198,6 +1227,7 @@ class MeshInstance {
      * Sets whether this mesh instance receives shadows. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} val - The new value.
      */
     set receiveShadows(val) {
         if (this._receiveShadows !== val) {
@@ -1228,6 +1258,7 @@ class MeshInstance {
      * not used.
      *
      * @type {SkinInstance|null}
+     * @param {SkinInstance|null} val - The new value.
      */
     set skinInstance(val) {
         this._skinInstance = val;
@@ -1251,6 +1282,7 @@ class MeshInstance {
      * not used.
      *
      * @type {MorphInstance|null}
+     * @param {MorphInstance|null} val - The new value.
      */
     set morphInstance(val) {
 
@@ -1301,6 +1333,7 @@ class MeshInstance {
      * bits are ignored. Defaults to `MASK_AFFECT_DYNAMIC`.
      *
      * @type {number}
+     * @param {number} val - The new value.
      */
     set mask(val) {
         Debug.assert((val & ~LIGHTMASK_ALL) === 0, `MeshInstance#mask ${val} has bits other than MASK_AFFECT_DYNAMIC, MASK_AFFECT_LIGHTMAPPED and MASK_BAKE`);
@@ -1351,6 +1384,7 @@ class MeshInstance {
      * {@link Material#cull}.
      *
      * @type {Plane[]}
+     * @param {Plane[]} value - The new value.
      * @example
      * // keep only the part of the mesh below a height of 1
      * meshInstance.clippingPlanes = [
@@ -1394,6 +1428,7 @@ class MeshInstance {
      * and with three a corner, as a cutaway does. Defaults to false.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set clipIntersection(value) {
         if (this.clipIntersection !== value) {
@@ -1455,6 +1490,7 @@ class MeshInstance {
      * Sets the number of instances when using hardware instancing to render the mesh.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set instancingCount(value) {
         if (this.instancingData) {
@@ -2225,6 +2261,7 @@ class MeshInstance {
      * @type {boolean}
      * @deprecated Use {@link MeshInstance#castShadows} instead.
      * @ignore
+     * @param {boolean} value - The new value.
      */
     set castShadow(value) {
         Debug.deprecated('MeshInstance#castShadow is deprecated. Use MeshInstance#castShadows instead.');
@@ -2245,6 +2282,7 @@ class MeshInstance {
      * @type {boolean}
      * @deprecated Use {@link MeshInstance#receiveShadows} instead.
      * @ignore
+     * @param {boolean} value - The new value.
      */
     set receiveShadow(value) {
         Debug.deprecated('MeshInstance#receiveShadow is deprecated. Use MeshInstance#receiveShadows instead.');

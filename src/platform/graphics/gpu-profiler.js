@@ -28,6 +28,7 @@ class GpuProfiler {
      * True if enabled in the current frame.
      *
      * @private
+     * @type {boolean}
      */
     _enabled = false;
 
@@ -35,6 +36,7 @@ class GpuProfiler {
      * The enable request for the next frame.
      *
      * @private
+     * @type {boolean}
      */
     _enableRequest = false;
 
@@ -49,6 +51,7 @@ class GpuProfiler {
      * Whether a valid frame timing has arrived since profiling was enabled or reset.
      *
      * @private
+     * @type {boolean}
      */
     _frameTimeValid = false;
 
@@ -114,6 +117,7 @@ class GpuProfiler {
      * True to enable the profiler.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set enabled(value) {
         if (this._enableRequest !== value) {

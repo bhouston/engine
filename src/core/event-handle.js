@@ -66,6 +66,7 @@ class EventHandle {
      * True if this once listener has already been called, including during a nested fire.
      *
      * @private
+     * @type {boolean}
      */
     _onceFired = false;
 
@@ -73,6 +74,7 @@ class EventHandle {
      * True if event has been removed.
      *
      * @private
+     * @type {boolean}
      */
     _removed = false;
 
@@ -132,6 +134,7 @@ class EventHandle {
      *
      * @type {boolean}
      * @ignore
+     * @param {boolean} value - The new value.
      */
     set removed(value) {
         if (!value) return;

@@ -57,7 +57,10 @@ const _tempScrollValue = new Vec2();
  * @category User Interface
  */
 class ScrollViewComponent extends Component {
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _hasElementListeners = false;
 
     /**
@@ -106,10 +109,16 @@ class ScrollViewComponent extends Component {
     /** @private */
     _dragThreshold = 10;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _useMouseWheel = true;
 
-    /** @private */
+    /**
+     * @type {Vec2}
+     * @private
+     */
     _mouseWheelSensitivity = new Vec2(1, 1);
 
     /** @private */
@@ -247,6 +256,7 @@ class ScrollViewComponent extends Component {
         this._velocity = new Vec3();
 
         this._dragStartPosition = new Vec3();
+        /** @type {boolean} */
         this._disabledContentInput = false;
         this._disabledContentInputEntities = [];
 
@@ -258,6 +268,7 @@ class ScrollViewComponent extends Component {
      * Sets whether horizontal scrolling is enabled.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set horizontal(arg) {
         if (this._horizontal === arg) {
@@ -281,6 +292,7 @@ class ScrollViewComponent extends Component {
      * Sets whether vertical scrolling is enabled.
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set vertical(arg) {
         if (this._vertical === arg) {
@@ -309,6 +321,7 @@ class ScrollViewComponent extends Component {
      * - {@link SCROLL_MODE_INFINITE}: Content can scroll forever.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set scrollMode(arg) {
         this._scrollMode = arg;
@@ -327,6 +340,7 @@ class ScrollViewComponent extends Component {
      * Sets how far the content should move before bouncing back.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set bounceAmount(arg) {
         this._bounceAmount = arg;
@@ -348,6 +362,7 @@ class ScrollViewComponent extends Component {
      * reached, depending on the scrollMode).
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set friction(arg) {
         this._friction = arg;
@@ -374,6 +389,7 @@ class ScrollViewComponent extends Component {
      * Sets whether to use mouse wheel for scrolling (horizontally and vertically).
      *
      * @type {boolean}
+     * @param {boolean} arg - The new value.
      */
     set useMouseWheel(arg) {
         this._useMouseWheel = arg;
@@ -395,6 +411,7 @@ class ScrollViewComponent extends Component {
      * than 1 to tune the sensitivity. Defaults to [1, 1].
      *
      * @type {Vec2}
+     * @param {Vec2} arg - The new value.
      */
     set mouseWheelSensitivity(arg) {
         // Mirror the old schema-driven `type: 'vec2'` conversion in
@@ -426,6 +443,7 @@ class ScrollViewComponent extends Component {
      * the content exceeds the size of the viewport.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set horizontalScrollbarVisibility(arg) {
         this._horizontalScrollbarVisibility = arg;
@@ -446,6 +464,7 @@ class ScrollViewComponent extends Component {
      * content exceeds the size of the viewport.
      *
      * @type {number}
+     * @param {number} arg - The new value.
      */
     set verticalScrollbarVisibility(arg) {
         this._verticalScrollbarVisibility = arg;
@@ -466,6 +485,7 @@ class ScrollViewComponent extends Component {
      * This entity must have an ElementGroup component.
      *
      * @type {Entity|string|null}
+     * @param {Entity|string|null} arg - The new value.
      */
     set viewportEntity(arg) {
         if (this._viewportEntity === arg) {
@@ -508,6 +528,7 @@ class ScrollViewComponent extends Component {
      * {@link ElementComponent}.
      *
      * @type {Entity|string|null}
+     * @param {Entity|string|null} arg - The new value.
      */
     set contentEntity(arg) {
         if (this._contentEntity === arg) {
@@ -550,6 +571,7 @@ class ScrollViewComponent extends Component {
      * {@link ScrollbarComponent}.
      *
      * @type {Entity|string|null}
+     * @param {Entity|string|null} arg - The new value.
      */
     set horizontalScrollbarEntity(arg) {
         if (this._horizontalScrollbarEntity === arg) {
@@ -594,6 +616,7 @@ class ScrollViewComponent extends Component {
      * {@link ScrollbarComponent}.
      *
      * @type {Entity|string|null}
+     * @param {Entity|string|null} arg - The new value.
      */
     set verticalScrollbarEntity(arg) {
         if (this._verticalScrollbarEntity === arg) {
@@ -638,6 +661,7 @@ class ScrollViewComponent extends Component {
      * the right edge. On the y axis, 0 scrolls to the top edge and 1 to the bottom edge.
      *
      * @type {Vec2}
+     * @param {Vec2} value - The new value.
      */
     set scroll(value) {
         this._onSetScroll(value.x, value.y);

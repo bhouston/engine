@@ -240,6 +240,9 @@ class ParticleEmitter {
     /** @type {Texture|null} */
     colorParam = null;
 
+    /** @type {Texture|null} */
+    colorMap = null;
+
     constructor(graphicsDevice, options) {
         Debug.assert(hasFeature(graphicsDevice, FEATURE_PARTICLES), 'A particle emitter needs the particles feature to be installed.');
         this.graphicsDevice = graphicsDevice;

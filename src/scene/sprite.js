@@ -61,8 +61,10 @@ class Sprite extends EventHandler {
 
         // set to true to update multiple
         // properties without re-creating meshes
+        /** @type {boolean} */
         this._updatingProperties = false;
         // if true, endUpdate() will re-create meshes when it's called
+        /** @type {boolean} */
         this._meshesDirty = false;
 
         if (this._atlas && this._frameKeys) {
@@ -74,6 +76,7 @@ class Sprite extends EventHandler {
      * Sets the keys of the frames in the sprite atlas that this sprite is using.
      *
      * @type {string[]}
+     * @param {string[]} value - The new value.
      */
     set frameKeys(value) {
         this._frameKeys = value;
@@ -102,6 +105,7 @@ class Sprite extends EventHandler {
      * Sets the texture atlas.
      *
      * @type {TextureAtlas}
+     * @param {TextureAtlas} value - The new value.
      */
     set atlas(value) {
         if (value === this._atlas) return;
@@ -141,6 +145,7 @@ class Sprite extends EventHandler {
      * Sets the number of pixels that map to one PlayCanvas unit.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set pixelsPerUnit(value) {
         if (this._pixelsPerUnit === value) return;
@@ -175,6 +180,7 @@ class Sprite extends EventHandler {
      * - {@link SPRITE_RENDERMODE_TILED}
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set renderMode(value) {
         if (this._renderMode === value) {

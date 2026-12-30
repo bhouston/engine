@@ -27,8 +27,8 @@ class GSplatInstance {
     /** @type {Texture|undefined} */
     orderTexture;
 
-    /** @type {StorageBuffer|undefined} */
-    orderBuffer;
+    /** @type {StorageBuffer|null} */
+    orderBuffer = null;
 
     /** @type {ShaderMaterial} */
     _material;

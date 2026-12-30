@@ -108,6 +108,7 @@ class Render2d {
         this.prim = { type: PRIMITIVE_TRIANGLES, indexed: true, base: 0, baseVertex: 0, count: 0 };
         this.mesh.primitive = [this.prim];
         this.quads = 0;
+        /** @type {boolean} */
         this.dirty = true;
         this.resize(maxQuads);
         this.material = new ShaderMaterial({
@@ -136,6 +137,7 @@ class Render2d {
         this.meshInstance.drawOrder = Infinity;
         this.meshInstances = [this.meshInstance];
         this.layer = null;
+        /** @type {boolean} */
         this.rendered = false;
         this.clr = new Float32Array(4);
         this.material.setParameter('clr', this.clr);

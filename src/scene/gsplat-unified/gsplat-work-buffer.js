@@ -142,9 +142,9 @@ class GSplatWorkBuffer {
     /**
      * Main MRT render target for all work buffer streams.
      *
-     * @type {RenderTarget}
+     * @type {RenderTarget|null}
      */
-    renderTarget;
+    renderTarget = null;
 
     /**
      * Color-only render target for updating just the dataColor stream.

@@ -59,18 +59,24 @@ class ColorAttachmentOps {
      * A color used to clear the color attachment when the clear is enabled, specified in sRGB
      * space. Set it with {@link RenderPass#setClearColor}, which also updates the linear value
      * used to clear sRGB attachments.
+     *
+     * @type {Color}
      */
     clearValue = new Color(0, 0, 0, 1);
 
     /**
      * A color used to clear the color attachment when the clear is enabled, specified in linear
      * space. Kept in sync with the clearValue by {@link RenderPass#setClearColor}.
+     *
+     * @type {Color}
      */
     clearValueLinear = new Color(0, 0, 0, 1);
 
     /**
      * True if the attachment should be cleared before rendering, false to preserve
      * the existing content.
+     *
+     * @type {boolean}
      */
     clear = false;
 
@@ -80,16 +86,22 @@ class ColorAttachmentOps {
      * single or multi-sampled. Further, if a multi-sampled surface is used, the resolve flag
      * further specifies if this gets resolved to a single-sampled surface. This behavior matches
      * the WebGPU specification.
+     *
+     * @type {boolean}
      */
     store = false;
 
     /**
      * True if the attachment needs to be resolved.
+     *
+     * @type {boolean}
      */
     resolve = true;
 
     /**
      * True if the attachment needs to have mipmaps generated.
+     *
+     * @type {boolean}
      */
     genMipmaps = false;
 
@@ -127,29 +139,39 @@ class DepthStencilAttachmentOps {
     /**
      * True if the depth attachment should be cleared before rendering, false to preserve
      * the existing content.
+     *
+     * @type {boolean}
      */
     clearDepth = false;
 
     /**
      * True if the stencil attachment should be cleared before rendering, false to preserve
      * the existing content.
+     *
+     * @type {boolean}
      */
     clearStencil = false;
 
     /**
      * True if the depth attachment needs to be stored after the render pass. False
      * if it can be discarded.
+     *
+     * @type {boolean}
      */
     storeDepth = false;
 
     /**
      * True if the depth attachment needs to be resolved.
+     *
+     * @type {boolean}
      */
     resolveDepth = false;
 
     /**
      * True if the stencil attachment needs to be stored after the render pass. False
      * if it can be discarded.
+     *
+     * @type {boolean}
      */
     storeStencil = false;
 
@@ -326,6 +348,7 @@ class RenderPass extends FramePass {
      * True if the render pass uses the full viewport / scissor for rendering into the render target.
      *
      * @ignore
+     * @type {boolean}
      */
     fullSizeClearRect = true;
 
@@ -356,6 +379,7 @@ class RenderPass extends FramePass {
      * is a before pass of, which is updated before its before passes.
      *
      * @type {Texture|RenderTarget|null|undefined}
+     * @param {Texture|RenderTarget|null|undefined} value - The new value.
      */
     set resizeSource(value) {
         if (value === undefined) {
@@ -382,6 +406,7 @@ class RenderPass extends FramePass {
      * Defaults to 1.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set scaleX(value) {
         Debug.assert(this._options, `The scaleX of the render pass '${this.name}' is set, but the pass does not resize its render target. Set its resizeSource first.`, this);
@@ -406,6 +431,7 @@ class RenderPass extends FramePass {
      * Defaults to 1.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set scaleY(value) {
         Debug.assert(this._options, `The scaleY of the render pass '${this.name}' is set, but the pass does not resize its render target. Set its resizeSource first.`, this);

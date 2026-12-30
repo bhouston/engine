@@ -91,6 +91,7 @@ class GSplatPlacement {
 
     /**
      * @type {number}
+     * @param {number} value - The new value.
      */
     set lodBaseDistance(value) {
         if (this._lodBaseDistance !== value) {
@@ -105,6 +106,7 @@ class GSplatPlacement {
 
     /**
      * @type {number}
+     * @param {number} value - The new value.
      */
     set lodMultiplier(value) {
         if (this._lodMultiplier !== value) {
@@ -119,6 +121,7 @@ class GSplatPlacement {
 
     /**
      * @type {number}
+     * @param {number} value - The new value.
      */
     set lodRangeMin(value) {
         if (this._lodRangeMin !== value) {
@@ -133,6 +136,7 @@ class GSplatPlacement {
 
     /**
      * @type {number}
+     * @param {number} value - The new value.
      */
     set lodRangeMax(value) {
         if (this._lodRangeMax !== value) {
@@ -170,6 +174,8 @@ class GSplatPlacement {
 
     /**
      * Flag indicating LOD parameters have changed and LOD needs re-evaluation.
+     *
+     * @type {boolean}
      */
     lodDirty = false;
 
@@ -245,6 +251,7 @@ class GSplatPlacement {
      * Must provide all three functions: modifySplatCenter, modifySplatRotationScale, modifySplatColor.
      *
      * @type {{ code: string, hash: number }|null}
+     * @param {{ code: string, hash: number }|null} value - The new value.
      */
     set workBufferModifier(value) {
         this._workBufferModifier = value;
@@ -267,6 +274,7 @@ class GSplatPlacement {
      * stored as a persistent mode.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set workBufferUpdate(value) {
         if (value === WORKBUFFER_UPDATE_ONCE) {

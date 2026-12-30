@@ -182,13 +182,22 @@ class XrInputSource extends EventHandler {
      */
     _xrInputSource;
 
-    /** @private */
+    /**
+     * @type {Ray}
+     * @private
+     */
     _ray = new Ray();
 
-    /** @private */
+    /**
+     * @type {Ray}
+     * @private
+     */
     _rayLocal = new Ray();
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _grip = false;
 
     /**
@@ -204,10 +213,14 @@ class XrInputSource extends EventHandler {
      * target ray and squeeze.
      *
      * @private
+     * @type {boolean}
      */
     _bareHand = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _velocitiesAvailable = false;
 
     /** @private */
@@ -225,10 +238,16 @@ class XrInputSource extends EventHandler {
      */
     _worldTransform = null;
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     _position = new Vec3();
 
-    /** @private */
+    /**
+     * @type {Quat}
+     * @private
+     */
     _rotation = new Quat();
 
     /**
@@ -263,19 +282,34 @@ class XrInputSource extends EventHandler {
      */
     _localLinearVelocity = null;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _dirtyLocal = true;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _dirtyRay = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _selecting = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _squeezing = false;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _elementInput = true;
 
     /**
@@ -428,6 +462,7 @@ class XrInputSource extends EventHandler {
      * Sets whether the input source can interact with {@link ElementComponent}s. Defaults to true.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
      */
     set elementInput(value) {
         if (this._elementInput === value) {

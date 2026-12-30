@@ -130,6 +130,12 @@ class ImageElement {
      */
     _evtSetMeshes = null;
 
+    /** @type {ImageRenderable|null} */
+    _renderable = null;
+
+    /** @type {Function|null} */
+    _updateAabbFunc = null;
+
     constructor(element) {
         this._element = element;
         this._entity = element.entity;

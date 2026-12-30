@@ -110,6 +110,7 @@ class ComputePass extends FramePass {
      * Defaults to 0.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set xrViewIndex(value) {
         this._xrViewIndex = value;

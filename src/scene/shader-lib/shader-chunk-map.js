@@ -25,6 +25,7 @@ class ShaderChunkMap extends Map {
      */
     _validations;
 
+    /** @type {boolean} */
     _keyDirty = false;
 
     _key = '';

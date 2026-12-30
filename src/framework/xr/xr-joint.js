@@ -65,25 +65,46 @@ class XrJoint {
      */
     _radius = null;
 
-    /** @private */
+    /**
+     * @type {Mat4}
+     * @private
+     */
     _localTransform = new Mat4();
 
-    /** @private */
+    /**
+     * @type {Mat4}
+     * @private
+     */
     _worldTransform = new Mat4();
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     _localPosition = new Vec3();
 
-    /** @private */
+    /**
+     * @type {Quat}
+     * @private
+     */
     _localRotation = new Quat();
 
-    /** @private */
+    /**
+     * @type {Vec3}
+     * @private
+     */
     _position = new Vec3();
 
-    /** @private */
+    /**
+     * @type {Quat}
+     * @private
+     */
     _rotation = new Quat();
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _dirtyLocal = true;
 
     /**
