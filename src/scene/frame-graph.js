@@ -159,6 +159,9 @@ class FrameGraph {
         }
     }
 
+    /**
+     * @ensures this.passes.length === 0
+     */
     reset() {
         this.passes.length = 0;
     }

@@ -111,6 +111,9 @@ const cellularNoise = (u, v, period, seed) => {
  *
  * @param {number} value - The noise value.
  * @returns {number} The stretched value, 0..1.
+ * @requires Number.isFinite(value)
+ * @ensures 0 <= result && result <= 1
+ * @ensures implies(value === 0.5, result === 0.5)
  */
 function stretchNoise(value) {
     return Math.min(Math.max((value - 0.5) * 2.2 + 0.5, 0), 1);

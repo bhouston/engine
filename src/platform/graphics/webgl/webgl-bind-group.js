@@ -31,6 +31,9 @@ class WebglBindGroup {
         }
     }
 
+    /**
+     * @ensures this.buffers.length === 0
+     */
     destroy() {
         this.buffers.length = 0;
     }

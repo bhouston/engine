@@ -1,3 +1,10 @@
+/**
+ * @param {string} pointerType - The pointer type.
+ * @returns {boolean} True for a touch or a pen.
+ * @ensures implies(pointerType === 'mouse', !result)
+ * @ensures implies(result, pointerType === 'touch' || pointerType === 'pen')
+ * @ensures implies(pointerType === 'touch' || pointerType === 'pen', result)
+ */
 export function isTouchPointer(pointerType) {
     return pointerType === 'touch' || pointerType === 'pen';
 } // 'pen' adds support for stylus

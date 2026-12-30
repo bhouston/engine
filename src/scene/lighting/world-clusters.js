@@ -87,6 +87,12 @@ class WorldClusters {
     /** @type {number} */
     _maxCellLightCount = 0;
 
+    /**
+     * @param {number} count - The new value.
+     * @ensures this._maxCellLightCount === count || Object.is(this._maxCellLightCount, count)
+     * @ensures implies(old(this._maxCellLightCount) !== count, this._cellsDirty === true)
+     * @ensures implies(old(this._maxCellLightCount) === count, this._cellsDirty === old(this._cellsDirty))
+     */
     set maxCellLightCount(count) {
 
         if (count !== this._maxCellLightCount) {

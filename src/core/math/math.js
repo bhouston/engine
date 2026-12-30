@@ -286,6 +286,10 @@ function random(min, max) {
  * @param {number} max - The value of x at which the result is 1.
  * @param {number} x - The value to interpolate.
  * @returns {number} The smoothly interpolated value clamped between zero and one.
+ * @requires Number.isFinite(min) && Number.isFinite(max) && Number.isFinite(x)
+ * @requires Number.isFinite(max - min) && Number.isFinite(x - min)
+ * @ensures implies(min === max && x <= min, result === 0)
+ * @ensures implies(min === max && x > min, result === 1)
  * @example
  * math.smoothstep(0, 10, 5); // returns 0.5
  */
@@ -308,6 +312,10 @@ function smoothstep(min, max, x) {
  * @param {number} max - The value of x at which the result is 1.
  * @param {number} x - The value to interpolate.
  * @returns {number} The smoothly interpolated value clamped between zero and one.
+ * @requires Number.isFinite(min) && Number.isFinite(max) && Number.isFinite(x)
+ * @requires Number.isFinite(max - min) && Number.isFinite(x - min)
+ * @ensures implies(min === max && x <= min, result === 0)
+ * @ensures implies(min === max && x > min, result === 1)
  * @example
  * math.smootherstep(0, 10, 5); // returns 0.5
  */

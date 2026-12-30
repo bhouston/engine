@@ -22,12 +22,27 @@ const LINEJOIN_BEVEL = 1;
 /** Round joins connect segments using a circular edge. */
 const LINEJOIN_ROUND = 2;
 
+/**
+ * @param {number} value - The value.
+ * @param {number} min - The minimum.
+ * @param {number} max - The maximum.
+ * @param {string} name - The name in the message.
+ * @requires !Number.isNaN(min) && !Number.isNaN(max)
+ * @ensures min <= value && value <= max && Number.isInteger(value)
+ */
 function validateStyle(value, min, max, name) {
     if (!Number.isInteger(value) || value < min || value > max) {
         throw new RangeError(`${name} must be an integer between ${min} and ${max}.`);
     }
 }
 
+/**
+ * @param {number} value - The value.
+ * @param {number} min - The minimum.
+ * @param {string} name - The name in the message.
+ * @requires !Number.isNaN(min)
+ * @ensures Number.isFinite(value) && value >= min
+ */
 function validateNumber(value, min, name) {
     if (!Number.isFinite(value) || value < min) {
         throw new RangeError(`${name} must be a finite number greater than or equal to ${min}.`);

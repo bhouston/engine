@@ -123,6 +123,15 @@ class Quat {
      *
      * @param {Quat} [src] - The quaternion to conjugate. If not set, the operation is done in place.
      * @returns {Quat} Self for chaining.
+     * @snapshot x0 = src ? src.x : this.x
+     * @snapshot y0 = src ? src.y : this.y
+     * @snapshot z0 = src ? src.z : this.z
+     * @snapshot w0 = src ? src.w : this.w
+     * @ensures result === this
+     * @ensures Object.is(this.x, -x0)
+     * @ensures Object.is(this.y, -y0)
+     * @ensures Object.is(this.z, -z0)
+     * @ensures Object.is(this.w, w0)
      * @example
      * const q = new Quat(1, 2, 3, 4);
      * q.conjugate();
@@ -144,6 +153,11 @@ class Quat {
      *
      * @param {Quat} rhs - The quaternion to be copied.
      * @returns {Quat} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(rhs.x))
+     * @ensures Object.is(this.y, old(rhs.y))
+     * @ensures Object.is(this.z, old(rhs.z))
+     * @ensures Object.is(this.w, old(rhs.w))
      * @example
      * const src = new Quat();
      * const dst = new Quat();
@@ -164,6 +178,7 @@ class Quat {
      *
      * @param {Quat} other - The quaternion to calculate the dot product with.
      * @returns {number} The dot product of the two quaternions.
+     * @ensures Object.is(result, this.x * other.x + this.y * other.y + this.z * other.z + this.w * other.w)
      * @example
      * const a = new Quat(1, 0, 0, 0);
      * const b = new Quat(0, 1, 0, 0);
@@ -178,6 +193,7 @@ class Quat {
      *
      * @param {Quat} rhs - The quaternion to be compared against.
      * @returns {boolean} True if the quaternions are equal and false otherwise.
+     * @ensures result === (this.x === rhs.x && this.y === rhs.y && this.z === rhs.z && this.w === rhs.w)
      * @example
      * const a = new Quat();
      * const b = new Quat();
@@ -302,6 +318,9 @@ class Quat {
      *
      * @param {Quat} [src] - The quaternion to invert. If not set, the operation is done in place.
      * @returns {Quat} Self for chaining.
+     * @requires Math.abs(this.x) <= 1e100 && Math.abs(this.y) <= 1e100 && Math.abs(this.z) <= 1e100 && Math.abs(this.w) <= 1e100
+     * @requires src === undefined || (Math.abs(src.x) <= 1e100 && Math.abs(src.y) <= 1e100 && Math.abs(src.z) <= 1e100 && Math.abs(src.w) <= 1e100)
+     * @ensures result === this
      * @example
      * // Create a quaternion rotated 180 degrees around the y-axis
      * const rot = new Quat().setFromEulerAngles(0, 180, 0);
@@ -318,6 +337,12 @@ class Quat {
      * Returns the magnitude of the specified quaternion.
      *
      * @returns {number} The magnitude of the specified quaternion.
+     * @requires !Number.isNaN(this.x)
+     * @requires !Number.isNaN(this.y)
+     * @requires !Number.isNaN(this.z)
+     * @requires !Number.isNaN(this.w)
+     * @ensures result >= 0
+     * @ensures implies(this.x === 0 && this.y === 0 && this.z === 0 && this.w === 0, result === 0)
      * @example
      * const q = new Quat(0, 0, 0, 5);
      * const len = q.length();
@@ -332,6 +357,12 @@ class Quat {
      * Returns the magnitude squared of the specified quaternion.
      *
      * @returns {number} The magnitude squared of the quaternion.
+     * @requires !Number.isNaN(this.x)
+     * @requires !Number.isNaN(this.y)
+     * @requires !Number.isNaN(this.z)
+     * @requires !Number.isNaN(this.w)
+     * @ensures result >= 0
+     * @ensures implies(this.x === 0 && this.y === 0 && this.z === 0 && this.w === 0, result === 0)
      * @example
      * const q = new Quat(3, 4, 0, 0);
      * const lenSq = q.lengthSq();
@@ -375,6 +406,11 @@ class Quat {
      *
      * @param {Quat} rhs - The quaternion used as the second multiplicand of the operation.
      * @returns {Quat} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.w) * old(rhs.x) + old(this.x) * old(rhs.w) + old(this.y) * old(rhs.z) - old(this.z) * old(rhs.y))
+     * @ensures Object.is(this.y, old(this.w) * old(rhs.y) + old(this.y) * old(rhs.w) + old(this.z) * old(rhs.x) - old(this.x) * old(rhs.z))
+     * @ensures Object.is(this.z, old(this.w) * old(rhs.z) + old(this.z) * old(rhs.w) + old(this.x) * old(rhs.y) - old(this.y) * old(rhs.x))
+     * @ensures Object.is(this.w, old(this.w) * old(rhs.w) - old(this.x) * old(rhs.x) - old(this.y) * old(rhs.y) - old(this.z) * old(rhs.z))
      * @example
      * const a = new Quat().setFromEulerAngles(0, 30, 0);
      * const b = new Quat().setFromEulerAngles(0, 60, 0);
@@ -410,6 +446,15 @@ class Quat {
      * @param {number} scalar - The number to multiply by.
      * @param {Quat} [src] - The quaternion to scale. If not set, the operation is done in place.
      * @returns {Quat} Self for chaining.
+     * @snapshot x0 = src ? src.x : this.x
+     * @snapshot y0 = src ? src.y : this.y
+     * @snapshot z0 = src ? src.z : this.z
+     * @snapshot w0 = src ? src.w : this.w
+     * @ensures result === this
+     * @ensures Object.is(this.x, x0 * scalar)
+     * @ensures Object.is(this.y, y0 * scalar)
+     * @ensures Object.is(this.z, z0 * scalar)
+     * @ensures Object.is(this.w, w0 * scalar)
      * @example
      * const q = new Quat(1, 2, 3, 4);
      * q.mulScalar(2);
@@ -430,6 +475,11 @@ class Quat {
      * @param {Quat} lhs - The quaternion used as the first multiplicand of the operation.
      * @param {Quat} rhs - The quaternion used as the second multiplicand of the operation.
      * @returns {Quat} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.w) * old(rhs.x) + old(lhs.x) * old(rhs.w) + old(lhs.y) * old(rhs.z) - old(lhs.z) * old(rhs.y))
+     * @ensures Object.is(this.y, old(lhs.w) * old(rhs.y) + old(lhs.y) * old(rhs.w) + old(lhs.z) * old(rhs.x) - old(lhs.x) * old(rhs.z))
+     * @ensures Object.is(this.z, old(lhs.w) * old(rhs.z) + old(lhs.z) * old(rhs.w) + old(lhs.x) * old(rhs.y) - old(lhs.y) * old(rhs.x))
+     * @ensures Object.is(this.w, old(lhs.w) * old(rhs.w) - old(lhs.x) * old(rhs.x) - old(lhs.y) * old(rhs.y) - old(lhs.z) * old(rhs.z))
      * @example
      * const a = new Quat().setFromEulerAngles(0, 30, 0);
      * const b = new Quat().setFromEulerAngles(0, 60, 0);
@@ -463,6 +513,9 @@ class Quat {
      *
      * @param {Quat} [src] - The quaternion to normalize. If not set, the operation is done in place.
      * @returns {Quat} Self for chaining.
+     * @requires Math.abs(this.x) <= 1e100 && Math.abs(this.y) <= 1e100 && Math.abs(this.z) <= 1e100 && Math.abs(this.w) <= 1e100
+     * @requires src === undefined || (Math.abs(src.x) <= 1e100 && Math.abs(src.y) <= 1e100 && Math.abs(src.z) <= 1e100 && Math.abs(src.w) <= 1e100)
+     * @ensures result === this
      * @example
      * const v = new Quat(0, 0, 0, 5);
      * v.normalize();
@@ -494,6 +547,11 @@ class Quat {
      * @param {number} z - The z component of the quaternion.
      * @param {number} w - The w component of the quaternion.
      * @returns {Quat} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, x)
+     * @ensures Object.is(this.y, y)
+     * @ensures Object.is(this.z, z)
+     * @ensures Object.is(this.w, w)
      * @example
      * const q = new Quat();
      * q.set(1, 0, 0, 0);
@@ -516,6 +574,11 @@ class Quat {
      * @param {Vec3} axis - World space axis around which to rotate. Should be normalized.
      * @param {number} angle - Angle to rotate around the given axis in degrees.
      * @returns {Quat} Self for chaining.
+     * @requires Number.isFinite(axis.x) && Number.isFinite(axis.y) && Number.isFinite(axis.z)
+     * @requires Number.isFinite(angle)
+     * @ensures result === this
+     * @ensures implies(angle === 0, this.x === 0 && this.y === 0 && this.z === 0 && this.w === 1)
+     * @ensures Math.abs(this.w) <= 1
      * @example
      * const q = new Quat();
      * q.setFromAxisAngle(Vec3.UP, 90);

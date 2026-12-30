@@ -100,6 +100,7 @@ class StencilParameters {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures Object.is(this._ref, value)
      */
     set ref(value) {
         this._ref = value;

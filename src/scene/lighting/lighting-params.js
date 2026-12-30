@@ -107,6 +107,7 @@ class LightingParams {
      *
      * @type {Vec3}
      * @param {Vec3} value - The new value.
+     * @ensures Object.is(this._cells.x, value.x) && Object.is(this._cells.y, value.y) && Object.is(this._cells.z, value.z)
      */
     set cells(value) {
         this._cells.copy(value);

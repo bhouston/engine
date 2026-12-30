@@ -336,6 +336,9 @@ class CameraShaderParams {
      * returns {@link GAMMA_NONE}.
      *
      * @type {number}
+     * @returns {number} The gamma that the shader applies.
+     * @ensures implies(this._srgbRenderTarget, result === GAMMA_NONE)
+     * @ensures implies(!this._srgbRenderTarget && this._gammaCorrection === GAMMA_SRGB, result === GAMMA_SRGB)
      * @ignore
      */
     get shaderOutputGamma() {

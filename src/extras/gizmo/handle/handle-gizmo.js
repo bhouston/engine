@@ -101,6 +101,10 @@ const DETAIL_FADE_END = 100;
  * @param {number} corner - The corner index.
  * @param {number} axis - The axis index.
  * @returns {number} The side of the corner along the axis, -1 or 1.
+ * @requires Number.isInteger(corner) && 0 <= corner && corner <= 7 && Number.isInteger(axis) && 0 <= axis && axis <= 2
+ * @ensures result === 1 || result === -1
+ * @ensures implies(corner === 0, result === -1)
+ * @ensures implies(corner === 7, result === 1)
  */
 function boxSide(corner, axis) {
     return corner & (1 << axis) ? 1 : -1;

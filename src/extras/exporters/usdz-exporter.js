@@ -144,6 +144,14 @@ def Xform "${nodeName}" (
 }
 `;
 
+/**
+ * @param {string} type - The type.
+ * @param {string} name - The name.
+ * @param {string} value - The value.
+ * @returns {string} The line.
+ * @ensures result.endsWith(' = ' + value)
+ * @ensures result.includes(' inputs:' + name)
+ */
 function materialValueTemplate(type, name, value) {
     return `                    ${type} inputs:${name} = ${value}`;
 }

@@ -679,6 +679,9 @@ class WebgpuRenderTarget {
         }
     }
 
+    /**
+     * @ensures this.initialized === false
+     */
     loseContext() {
         this.initialized = false;
     }

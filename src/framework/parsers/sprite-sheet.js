@@ -4,6 +4,11 @@
 // rectangle measured from the bottom-left and no untrimmed sprite, so the pivot of a trimmed frame
 // moves to keep the frame where it sat.
 
+/**
+ * @param {unknown} value - The value.
+ * @returns {boolean} True for a finite number.
+ * @ensures implies(result, typeof value === 'number')
+ */
 const isNumber = value => typeof value === 'number' && Number.isFinite(value);
 
 /**

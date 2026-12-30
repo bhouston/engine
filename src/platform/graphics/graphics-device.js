@@ -1662,6 +1662,7 @@ class GraphicsDevice extends EventHandler {
      * buffer becomes the current target for all rendering operations.
      *
      * @param {RenderTarget|null} renderTarget - The render target to activate.
+     * @ensures this.renderTarget === renderTarget
      * @example
      * // Set a render target to receive all rendering output
      * device.setRenderTarget(renderTarget);

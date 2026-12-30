@@ -152,6 +152,7 @@ class SsaoEffect extends CameraFrameEffect {
 
     /**
      * @returns {string} The key.
+     * @ensures implies(!this.blurEnabled, result === '')
      * @ignore
      */
     buildKey() {

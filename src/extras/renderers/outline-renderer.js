@@ -20,6 +20,9 @@ import { ShaderUtils } from '../../scene/shader-lib/shader-utils.js';
  * @import { Layer } from "../../scene/layer.js"
  * @import { MeshInstance } from '../../scene/mesh-instance.js'
  * @import { StandardMaterial } from '../../scene/materials/standard-material.js'
+ * @param {{enabled: boolean, entity: {enabled: boolean}}} component - The component.
+ * @returns {boolean} True if it is rendered.
+ * @ensures result === (component.enabled && component.entity.enabled)
  */
 
 // Whether a render or model component currently has its mesh instances in the scene's layers.

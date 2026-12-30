@@ -562,6 +562,7 @@ class GSplatFormat {
     /**
      * Invalidates all cached values when streams change.
      *
+     * @ensures this._hash === undefined && this._resourceStreams === null && this._instanceStreams === null
      * @private
      */
     _invalidateCaches() {

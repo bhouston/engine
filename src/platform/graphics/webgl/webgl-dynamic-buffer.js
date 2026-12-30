@@ -53,6 +53,7 @@ class WebglDynamicBuffer extends DynamicBuffer {
     /**
      * Called when the rendering context is lost. The GL buffer is gone with the context, so drop
      * the handle; the next upload recreates it. The CPU storage and pooling are preserved.
+     * @ensures this.bufferId === null
      */
     loseContext() {
         this.bufferId = null;

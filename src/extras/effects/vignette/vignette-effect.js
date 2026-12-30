@@ -95,6 +95,8 @@ class VignetteEffect extends CameraFrameEffect {
      * intensity being the effect's on/off control.
      *
      * @type {boolean}
+     * @ensures implies(!this.enabled || this.intensity === 0, !result)
+     * @ensures implies(this.enabled && this.intensity > 0, result)
      */
     get active() {
         return this.enabled && this.intensity > 0;

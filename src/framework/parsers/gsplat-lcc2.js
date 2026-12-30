@@ -30,6 +30,14 @@ const convertNode = (node, depth, totalLevels) => {
 };
 
 // whether a vector is absent or has every component equal to value
+/**
+ * @param {number[]|null|undefined} v - The vector, or nothing.
+ * @param {number} value - The value.
+ * @returns {boolean} True if the vector is absent or every component equals the value.
+ * @requires !v || v.length === 3
+ * @ensures implies(!v, result)
+ * @ensures implies(v && v[0] !== value, !result)
+ */
 const isUniform = (v, value) => !v || (v[0] === value && v[1] === value && v[2] === value);
 
 /**

@@ -502,6 +502,7 @@ class AppStats {
     /**
      * Called at the end of each frame to reset per-frame statistics.
      *
+     * @ensures this.frame.gsplatSort === 0
      * @ignore
      */
     frameEnd() {

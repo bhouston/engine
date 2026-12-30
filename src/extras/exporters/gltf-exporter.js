@@ -30,6 +30,12 @@ import { BLEND_NONE, BLEND_NORMAL, PROJECTION_ORTHOGRAPHIC } from '../../scene/c
 const ARRAY_BUFFER = 34962;
 const ELEMENT_ARRAY_BUFFER = 34963;
 
+/**
+ * @param {number} indexFormat - The index format.
+ * @returns {number} The glTF component type.
+ * @ensures result === 0 || result === 5121 || result === 5123 || result === 5125
+ * @ensures implies(indexFormat === INDEXFORMAT_UINT16, result === 5123)
+ */
 function getIndexComponentType(indexFormat) {
     switch (indexFormat) {
         case INDEXFORMAT_UINT8: return 5121;
@@ -39,6 +45,12 @@ function getIndexComponentType(indexFormat) {
     return 0;
 }
 
+/**
+ * @param {number} dataType - The data type.
+ * @returns {number} The glTF component type.
+ * @ensures result === 0 || (5120 <= result && result <= 5126)
+ * @ensures implies(dataType === TYPE_FLOAT32, result === 5126)
+ */
 function getComponentType(dataType) {
     switch (dataType) {
         case TYPE_INT8: return 5120;
@@ -52,6 +64,15 @@ function getComponentType(dataType) {
     return 0;
 }
 
+/**
+ * @param {number} componentCount - The number of components.
+ * @returns {string|number} The glTF accessor type.
+ * @ensures implies(componentCount === 1, result === 'SCALAR')
+ * @ensures implies(componentCount === 2, result === 'VEC2')
+ * @ensures implies(componentCount === 3, result === 'VEC3')
+ * @ensures implies(componentCount === 4, result === 'VEC4')
+ * @ensures implies(componentCount < 1 || componentCount > 4, result === 0)
+ */
 function getAccessorType(componentCount) {
     switch (componentCount) {
         case 1: return 'SCALAR';

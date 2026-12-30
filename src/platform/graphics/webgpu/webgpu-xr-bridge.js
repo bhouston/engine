@@ -507,6 +507,7 @@ class WebgpuXrBridge {
 
     /**
      * Clears the WebXR WebGPU binding reference (projection layer remains until session end).
+     * @ensures this._binding === null
      */
     releasePresentation() {
         this._binding = null;

@@ -70,6 +70,12 @@ const getKeyword = (source, position) => {
     return undefined;
 };
 
+/**
+ * @param {string} character - The character.
+ * @returns {boolean} True for a space or a tab.
+ * @ensures implies(character === ' ' || character === '\t', result)
+ * @ensures implies(character === '\n' || character === 'a', !result)
+ */
 function isBlank(character) {
     return character === ' ' || character === '\t';
 }

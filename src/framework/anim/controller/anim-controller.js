@@ -24,6 +24,9 @@ import { AnimTransition } from './anim-transition.js';
  * @param {number} exitTime - The exit time.
  * @param {boolean} loop - True if the state is looping.
  * @returns {boolean} True if the exit time falls within the frame.
+ * @requires 0 <= progressBefore && progressBefore <= progress && progress < 1 && 0 < exitTime
+ * @ensures implies(progressBefore < exitTime && exitTime <= progress, result)
+ * @ensures implies(progress < exitTime, !result)
  */
 function isExitTimeInFrame(progressBefore, progress, exitTime, loop) {
     // when the exit time is smaller than 1 and the state is looping, we should check for an exit each loop

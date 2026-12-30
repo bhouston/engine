@@ -31,6 +31,9 @@ const MIN_EXTENT = 1e-6;
 /**
  * @param {Vec3} dir - A unit direction.
  * @returns {'x' | 'y' | 'z'} The world axis nearest the direction.
+ * @ensures implies(result === 'x', Math.abs(dir.x) >= Math.abs(dir.y) && Math.abs(dir.x) >= Math.abs(dir.z))
+ * @ensures implies(result === 'y', Math.abs(dir.y) >= Math.abs(dir.z))
+ * @ensures implies(!Number.isNaN(dir.x) && !Number.isNaN(dir.y) && !Number.isNaN(dir.z) && result === 'z', Math.abs(dir.z) >= Math.abs(dir.x) && Math.abs(dir.z) >= Math.abs(dir.y))
  */
 function nearest(dir) {
     const x = Math.abs(dir.x);

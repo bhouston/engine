@@ -210,6 +210,7 @@ class WebglXrBridge {
 
     /**
      * Matches {@link XrManager#end} clearing {@link XrManager#graphicsBinding} only.
+     * @ensures this._graphicsBinding === null
      */
     releasePresentation() {
         this._graphicsBinding = null;

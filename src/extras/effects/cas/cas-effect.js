@@ -49,6 +49,8 @@ class CasEffect extends CameraFrameEffect {
      * sharpness being the effect's on/off control.
      *
      * @type {boolean}
+     * @ensures implies(!this.enabled || this.sharpness === 0, !result)
+     * @ensures implies(this.enabled && this.sharpness > 0, result)
      */
     get active() {
         return this.enabled && this.sharpness > 0;

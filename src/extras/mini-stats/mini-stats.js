@@ -35,12 +35,26 @@ const TEXT = 0xfffaf5f2;
 const MUTED = 0xffc8b8ad;
 const graphColors = [0xff6db1d9, 0xfff7b884, 0xffb6d16d, 0xffdda0b8, 0xff6db1d9, 0xffc8b8ad, 0xffa4cfb0];
 
+/**
+ * @param {{headerOnly: boolean, name: string}} graph - The graph.
+ * @returns {number} The position.
+ * @ensures 0 <= result && result <= 3
+ * @ensures (result === 0) === graph.headerOnly
+ */
 function graphOrder(graph) {
     if (graph.headerOnly) return 0;
     if (graph.name === 'DrawCalls') return 1;
     if (graph.name === 'Frame') return 2;
     return 3;
 }
+/**
+ * @param {{group: number}} graph - The graph.
+ * @returns {number} The position.
+ * @requires Number.isInteger(graph.group) && 0 <= graph.group && graph.group <= 100
+ * @ensures implies(graph.group === 5, result === 0)
+ * @ensures implies(graph.group === 4, result === 1)
+ * @ensures implies(graph.group < 4, 1 <= result && result <= 4)
+ */
 function groupOrder(graph) {
     return graph.group === 5 ? 0 : graph.group === 4 ? 1 : graph.group + 1;
 }

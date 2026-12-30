@@ -37,6 +37,9 @@ class WebgpuBuffer {
         return !!this.buffer;
     }
 
+    /**
+     * @ensures this.buffer === null
+     */
     loseContext() {
         this.buffer = null;
     }

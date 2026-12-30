@@ -23,10 +23,24 @@ const particleFinalPos = new Vec3();
 const moveDirVec = new Vec3();
 const tmpVec3 = new Vec3();
 
+/**
+ * @param {number} x - The value.
+ * @returns {number} The value limited to the range 0 to 1.
+ * @requires !Number.isNaN(x)
+ * @ensures 0 <= result && result <= 1
+ * @ensures implies(0 <= x && x <= 1, result === x)
+ */
 function saturate(x) {
     return Math.max(Math.min(x, 1), 0);
 }
 
+/**
+ * @param {number} x - The value.
+ * @param {number} y - The divisor.
+ * @returns {number} The remainder, with the sign of the divisor.
+ * @requires Number.isFinite(x) && y > 0 && Number.isFinite(y)
+ * @ensures implies(x === 0, result === 0)
+ */
 function glMod(x, y) {
     return x - y * Math.floor(x / y);
 }
