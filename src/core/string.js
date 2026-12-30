@@ -24,6 +24,14 @@ const DIACRITICAL_MARKS_END = 0x20FF;
 const VARIATION_MODIFIER_BEGIN = 0xFE00;
 const VARIATION_MODIFIER_END = 0xFE0F;
 
+/**
+ * @param {string} string - The string.
+ * @param {number} [i] - The index.
+ * @returns {number|null} The code point.
+ * @numeric int
+ * @ensures (result === null) === (i < 0 || i >= string.length)
+ * @ensures result === null || (0 <= result && result <= 0x10FFFF)
+ */
 function getCodePointData(string, i = 0) {
     const size = string.length;
 
@@ -43,6 +51,14 @@ function getCodePointData(string, i = 0) {
     return first;
 }
 
+/**
+ * @param {string|undefined} string - The string.
+ * @param {number} begin - The first code point.
+ * @param {number} end - The last code point.
+ * @returns {boolean} True if the first code point is in the range.
+ * @numeric int
+ * @ensures implies(!string, !result)
+ */
 function isCodeBetween(string, begin, end) {
     if (!string) {
         return false;
@@ -54,6 +70,15 @@ function isCodeBetween(string, begin, end) {
     return false;
 }
 
+/**
+ * @param {string} string - The string.
+ * @param {number} index - The index of the symbol.
+ * @returns {number} The number of characters.
+ * @numeric int
+ * @requires 0 <= index && index < string.length
+ * @ensures 1 <= result && result <= 4
+ * @ensures implies(index === string.length - 1, result === 1)
+ */
 function numCharsToTakeForNextSymbol(string, index) {
     if (index === string.length - 1) {
         // Last character in the string, so we can only take 1

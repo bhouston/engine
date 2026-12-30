@@ -7,10 +7,15 @@ import { Vec3 } from '../math/vec3.js';
  * @import { Ray } from './ray.js'
  */
 
+/** @scratch */
 const tmpVecA = new Vec3();
+/** @scratch */
 const tmpVecB = new Vec3();
+/** @scratch */
 const tmpVecC = new Vec3();
+/** @scratch */
 const tmpVecD = new Vec3();
+/** @scratch */
 const tmpVecE = new Vec3();
 
 /**
@@ -141,6 +146,14 @@ class BoundingBox {
      * Copies the contents of a source AABB.
      *
      * @param {BoundingBox} src - The AABB to copy from.
+     * @requires src.halfExtents !== this.center
+     * @requires this.center !== this.halfExtents
+     * @ensures Object.is(this.center.x, old(src.center.x))
+     * @ensures Object.is(this.center.y, old(src.center.y))
+     * @ensures Object.is(this.center.z, old(src.center.z))
+     * @ensures Object.is(this.halfExtents.x, old(src.halfExtents.x))
+     * @ensures Object.is(this.halfExtents.y, old(src.halfExtents.y))
+     * @ensures Object.is(this.halfExtents.z, old(src.halfExtents.z))
      */
     copy(src) {
         this.center.copy(src.center);
@@ -161,6 +174,7 @@ class BoundingBox {
      *
      * @param {BoundingBox} other - The AABB to compare to.
      * @returns {boolean} True if the AABBs have the same center and half extents, false otherwise.
+     * @ensures result === (this.center.x === other.center.x && this.center.y === other.center.y && this.center.z === other.center.z && this.halfExtents.x === other.halfExtents.x && this.halfExtents.y === other.halfExtents.y && this.halfExtents.z === other.halfExtents.z)
      */
     equals(other) {
         return this.center.equals(other.center) && this.halfExtents.equals(other.halfExtents);
@@ -295,6 +309,14 @@ class BoundingBox {
      *
      * @param {Vec3} min - The minimum corner of the AABB.
      * @param {Vec3} max - The maximum corner of the AABB.
+     * @requires min !== this.center && max !== this.center
+     * @requires this.center !== this.halfExtents
+     * @ensures Object.is(this.center.x, (old(max.x) + old(min.x)) * 0.5)
+     * @ensures Object.is(this.center.y, (old(max.y) + old(min.y)) * 0.5)
+     * @ensures Object.is(this.center.z, (old(max.z) + old(min.z)) * 0.5)
+     * @ensures Object.is(this.halfExtents.x, (old(max.x) - old(min.x)) * 0.5)
+     * @ensures Object.is(this.halfExtents.y, (old(max.y) - old(min.y)) * 0.5)
+     * @ensures Object.is(this.halfExtents.z, (old(max.z) - old(min.z)) * 0.5)
      */
     setMinMax(min, max) {
         this.center.add2(max, min).mulScalar(0.5);

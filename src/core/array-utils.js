@@ -1,4 +1,11 @@
 // helper function to compare two arrays for equality
+/**
+ * @param {number[]} arr1 - The first array.
+ * @param {number[]} arr2 - The second array.
+ * @returns {boolean} True if the arrays have the same elements.
+ * @ensures implies(result, arr1.length === arr2.length)
+ * @ensures implies(result, arr1.every((x, i) => x === arr2[i]))
+ */
 function equals(arr1, arr2) {
 
     if (arr1.length !== arr2.length) {

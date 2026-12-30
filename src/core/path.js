@@ -81,6 +81,12 @@ function normalize(pathname) {
  * @param {string} pathname - The path to split.
  * @returns {string[]} The split path which is an array of two strings, the path and the
  * filename.
+ * @numeric int
+ * @ensures result.length === 2
+ * @ensures !result[1].includes('/')
+ * @ensures implies(!pathname.includes('/'), result[0] === '' && result[1] === pathname)
+ * @ensures implies(pathname.includes('/'), result[0] === pathname.slice(0, pathname.lastIndexOf('/')))
+ * @ensures implies(pathname.includes('/'), result[1] === pathname.slice(pathname.lastIndexOf('/') + 1))
  */
 function split(pathname) {
     const lastDelimiterIndex = pathname.lastIndexOf('/');
@@ -96,6 +102,8 @@ function split(pathname) {
  *
  * @param {string} pathname - The path to process.
  * @returns {string} The basename.
+ * @ensures !result.includes('/')
+ * @ensures pathname.endsWith(result)
  * @example
  * path.getBasename("/path/to/file.txt"); // returns "file.txt"
  * path.getBasename("/path/to/dir"); // returns "dir"
@@ -110,6 +118,7 @@ function getBasename(pathname) {
  *
  * @param {string} pathname - The path to get the directory from.
  * @returns {string} The directory part of the path.
+ * @ensures pathname.startsWith(result)
  */
 function getDirectory(pathname) {
     return split(pathname)[0];
@@ -142,6 +151,9 @@ function getExtension(pathname) {
  * @returns {boolean} True if s doesn't start with slash and doesn't include colon and double
  * slash.
  *
+ * @ensures implies(pathname.startsWith('/'), !result)
+ * @ensures implies(pathname.includes('://'), !result)
+ * @ensures implies(!pathname.startsWith('/') && !pathname.includes('://'), result)
  * @example
  * path.isRelativePath("file.txt"); // returns true
  * path.isRelativePath("path/to/file.txt"); // returns true

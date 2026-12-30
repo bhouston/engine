@@ -2,6 +2,10 @@
  * @param {{priority: number}} a - First object with priority property.
  * @param {{priority: number}} b - Second object with priority property.
  * @returns {number} A number indicating the relative position.
+ * @requires Number.isFinite(a.priority) && Number.isFinite(b.priority)
+ * @ensures implies(a.priority < b.priority, result < 0)
+ * @ensures implies(a.priority === b.priority, result === 0)
+ * @ensures implies(a.priority > b.priority, result > 0)
  */
 const cmpPriority = (a, b) => a.priority - b.priority;
 

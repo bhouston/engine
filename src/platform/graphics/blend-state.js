@@ -100,6 +100,7 @@ class BlendState {
      * when per-attachment overrides are present.
      *
      * @private
+     * @type {boolean}
      */
     _keyDirty = false;
 
@@ -169,6 +170,10 @@ class BlendState {
      * Sets whether blending is enabled.
      *
      * @type {boolean}
+     * @param {boolean} value - The new value.
+     * @requires (this.attachment0 | 0) === this.attachment0
+     * @ensures ((this.attachment0 & 1073741824) !== 0) === value
+     * @ensures (this.attachment0 | 1073741824) === (old(this.attachment0) | 1073741824)
      */
     set blend(value) {
         this.attachment0 = set(this.attachment0, value ? 1 : 0, blendShift);
@@ -179,11 +184,23 @@ class BlendState {
      * Gets whether blending is enabled.
      *
      * @type {boolean}
+     * @ensures result === ((this.attachment0 & 1073741824) !== 0)
      */
     get blend() {
         return all(this.attachment0, blendShift);
     }
 
+    /**
+     * @param {number} op - The blend operation.
+     * @param {number} srcFactor - The source factor.
+     * @param {number} dstFactor - The destination factor.
+     * @requires (this.attachment0 | 0) === this.attachment0
+     * @requires Number.isInteger(op) && 0 <= op && op <= 7 && Number.isInteger(srcFactor) && 0 <= srcFactor && srcFactor <= 31 && Number.isInteger(dstFactor) && 0 <= dstFactor && dstFactor <= 31
+     * @ensures (this.attachment0 & 7) === op
+     * @ensures ((this.attachment0 >> 3) & 31) === srcFactor
+     * @ensures ((this.attachment0 >> 8) & 31) === dstFactor
+     * @ensures (this.attachment0 >> 13) === (old(this.attachment0) >> 13)
+     */
     setColorBlend(op, srcFactor, dstFactor) {
         this.attachment0 = set(this.attachment0, op, colorOpShift, opMask);
         this.attachment0 = set(this.attachment0, srcFactor, colorSrcFactorShift, factorMask);
@@ -191,6 +208,17 @@ class BlendState {
         this._keyDirty = true;
     }
 
+    /**
+     * @param {number} op - The blend operation.
+     * @param {number} srcFactor - The source factor.
+     * @param {number} dstFactor - The destination factor.
+     * @requires (this.attachment0 | 0) === this.attachment0
+     * @requires Number.isInteger(op) && 0 <= op && op <= 7 && Number.isInteger(srcFactor) && 0 <= srcFactor && srcFactor <= 31 && Number.isInteger(dstFactor) && 0 <= dstFactor && dstFactor <= 31
+     * @ensures ((this.attachment0 >> 13) & 7) === op
+     * @ensures ((this.attachment0 >> 16) & 31) === srcFactor
+     * @ensures ((this.attachment0 >> 21) & 31) === dstFactor
+     * @ensures (this.attachment0 & 8191) === (old(this.attachment0) & 8191)
+     */
     setAlphaBlend(op, srcFactor, dstFactor) {
         this.attachment0 = set(this.attachment0, op, alphaOpShift, opMask);
         this.attachment0 = set(this.attachment0, srcFactor, alphaSrcFactorShift, factorMask);
@@ -198,6 +226,17 @@ class BlendState {
         this._keyDirty = true;
     }
 
+    /**
+     * @param {boolean} redWrite - True to write the red channel.
+     * @param {boolean} greenWrite - True to write the green channel.
+     * @param {boolean} blueWrite - True to write the blue channel.
+     * @param {boolean} alphaWrite - True to write the alpha channel.
+     * @requires (this.attachment0 | 0) === this.attachment0
+     * @ensures ((this.attachment0 & 67108864) !== 0) === redWrite
+     * @ensures ((this.attachment0 & 134217728) !== 0) === greenWrite
+     * @ensures ((this.attachment0 & 268435456) !== 0) === blueWrite
+     * @ensures ((this.attachment0 & 536870912) !== 0) === alphaWrite
+     */
     setColorWrite(redWrite, greenWrite, blueWrite, alphaWrite) {
         this.redWrite = redWrite;
         this.greenWrite = greenWrite;
@@ -205,66 +244,134 @@ class BlendState {
         this.alphaWrite = alphaWrite;
     }
 
+    /**
+     * @type {number}
+     * @ensures result === ((this.attachment0 >> 0) & 7)
+     */
     get colorOp() {
         return get(this.attachment0, colorOpShift, opMask);
     }
 
+    /**
+     * @type {number}
+     * @ensures result === ((this.attachment0 >> 3) & 31)
+     */
     get colorSrcFactor() {
         return get(this.attachment0, colorSrcFactorShift, factorMask);
     }
 
+    /**
+     * @type {number}
+     * @ensures result === ((this.attachment0 >> 8) & 31)
+     */
     get colorDstFactor() {
         return get(this.attachment0, colorDstFactorShift, factorMask);
     }
 
+    /**
+     * @type {number}
+     * @ensures result === ((this.attachment0 >> 13) & 7)
+     */
     get alphaOp() {
         return get(this.attachment0, alphaOpShift, opMask);
     }
 
+    /**
+     * @type {number}
+     * @ensures result === ((this.attachment0 >> 16) & 31)
+     */
     get alphaSrcFactor() {
         return get(this.attachment0, alphaSrcFactorShift, factorMask);
     }
 
+    /**
+     * @type {number}
+     * @ensures result === ((this.attachment0 >> 21) & 31)
+     */
     get alphaDstFactor() {
         return get(this.attachment0, alphaDstFactorShift, factorMask);
     }
 
+    /**
+     * @param {boolean} value - The new value.
+     * @requires (this.attachment0 | 0) === this.attachment0
+     * @ensures ((this.attachment0 & 67108864) !== 0) === value
+     * @ensures (this.attachment0 | 67108864) === (old(this.attachment0) | 67108864)
+     */
     set redWrite(value) {
         this.attachment0 = set(this.attachment0, value ? 1 : 0, redWriteShift);
         this._keyDirty = true;
     }
 
+    /**
+     * @type {boolean}
+     * @ensures result === ((this.attachment0 & 67108864) !== 0)
+     */
     get redWrite() {
         return all(this.attachment0, redWriteShift);
     }
 
+    /**
+     * @param {boolean} value - The new value.
+     * @requires (this.attachment0 | 0) === this.attachment0
+     * @ensures ((this.attachment0 & 134217728) !== 0) === value
+     * @ensures (this.attachment0 | 134217728) === (old(this.attachment0) | 134217728)
+     */
     set greenWrite(value) {
         this.attachment0 = set(this.attachment0, value ? 1 : 0, greenWriteShift);
         this._keyDirty = true;
     }
 
+    /**
+     * @type {boolean}
+     * @ensures result === ((this.attachment0 & 134217728) !== 0)
+     */
     get greenWrite() {
         return all(this.attachment0, greenWriteShift);
     }
 
+    /**
+     * @param {boolean} value - The new value.
+     * @requires (this.attachment0 | 0) === this.attachment0
+     * @ensures ((this.attachment0 & 268435456) !== 0) === value
+     * @ensures (this.attachment0 | 268435456) === (old(this.attachment0) | 268435456)
+     */
     set blueWrite(value) {
         this.attachment0 = set(this.attachment0, value ? 1 : 0, blueWriteShift);
         this._keyDirty = true;
     }
 
+    /**
+     * @type {boolean}
+     * @ensures result === ((this.attachment0 & 268435456) !== 0)
+     */
     get blueWrite() {
         return all(this.attachment0, blueWriteShift);
     }
 
+    /**
+     * @param {boolean} value - The new value.
+     * @requires (this.attachment0 | 0) === this.attachment0
+     * @ensures ((this.attachment0 & 536870912) !== 0) === value
+     * @ensures (this.attachment0 | 536870912) === (old(this.attachment0) | 536870912)
+     */
     set alphaWrite(value) {
         this.attachment0 = set(this.attachment0, value ? 1 : 0, alphaWriteShift);
         this._keyDirty = true;
     }
 
+    /**
+     * @type {boolean}
+     * @ensures result === ((this.attachment0 & 536870912) !== 0)
+     */
     get alphaWrite() {
         return all(this.attachment0, alphaWriteShift);
     }
 
+    /**
+     * @type {number}
+     * @ensures result === ((this.attachment0 >> 26) & 15)
+     */
     get allWrite() {
         // return a number with all 4 bits, for fast compare
         return get(this.attachment0, allWriteShift, allWriteMasks);
@@ -275,6 +382,7 @@ class BlendState {
      * {@link BlendState#setAttachment}.
      *
      * @type {boolean}
+     * @ensures result === (this.attachment0 < 0)
      */
     get hasAttachmentOverrides() {
         return this.attachment0 < 0;

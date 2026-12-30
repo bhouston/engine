@@ -96,6 +96,11 @@ class Vec4 {
      *
      * @param {Vec4} rhs - The vector to add to the specified vector.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) + old(rhs.x))
+     * @ensures Object.is(this.y, old(this.y) + old(rhs.y))
+     * @ensures Object.is(this.z, old(this.z) + old(rhs.z))
+     * @ensures Object.is(this.w, old(this.w) + old(rhs.w))
      * @example
      * const a = new Vec4(10, 10, 10, 10);
      * const b = new Vec4(20, 20, 20, 20);
@@ -120,6 +125,11 @@ class Vec4 {
      * @param {Vec4} lhs - The first vector operand for the addition.
      * @param {Vec4} rhs - The second vector operand for the addition.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) + old(rhs.x))
+     * @ensures Object.is(this.y, old(lhs.y) + old(rhs.y))
+     * @ensures Object.is(this.z, old(lhs.z) + old(rhs.z))
+     * @ensures Object.is(this.w, old(lhs.w) + old(rhs.w))
      * @example
      * const a = new Vec4(10, 10, 10, 10);
      * const b = new Vec4(20, 20, 20, 20);
@@ -144,6 +154,11 @@ class Vec4 {
      *
      * @param {number} scalar - The number to add.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) + scalar)
+     * @ensures Object.is(this.y, old(this.y) + scalar)
+     * @ensures Object.is(this.z, old(this.z) + scalar)
+     * @ensures Object.is(this.w, old(this.w) + scalar)
      * @example
      * const vec = new Vec4(3, 4, 5, 6);
      *
@@ -167,6 +182,11 @@ class Vec4 {
      * @param {Vec4} rhs - The vector to add to the specified vector.
      * @param {number} scalar - The number to multiply the added vector with.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) + old(rhs.x) * scalar)
+     * @ensures Object.is(this.y, old(this.y) + old(rhs.y) * scalar)
+     * @ensures Object.is(this.z, old(this.z) + old(rhs.z) * scalar)
+     * @ensures Object.is(this.w, old(this.w) + old(rhs.w) * scalar)
      * @example
      * const vec = new Vec4(1, 2, 3, 4);
      *
@@ -204,6 +224,11 @@ class Vec4 {
      *
      * @param {Vec4} rhs - A vector to copy to the specified vector.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(rhs.x))
+     * @ensures Object.is(this.y, old(rhs.y))
+     * @ensures Object.is(this.z, old(rhs.z))
+     * @ensures Object.is(this.w, old(rhs.w))
      * @example
      * const src = new Vec4(10, 20, 30, 40);
      * const dst = new Vec4();
@@ -226,6 +251,11 @@ class Vec4 {
      *
      * @param {Vec4} rhs - The vector to divide the specified vector by.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) / old(rhs.x))
+     * @ensures Object.is(this.y, old(this.y) / old(rhs.y))
+     * @ensures Object.is(this.z, old(this.z) / old(rhs.z))
+     * @ensures Object.is(this.w, old(this.w) / old(rhs.w))
      * @example
      * const a = new Vec4(4, 9, 16, 25);
      * const b = new Vec4(2, 3, 4, 5);
@@ -250,6 +280,11 @@ class Vec4 {
      * @param {Vec4} lhs - The dividend vector (the vector being divided).
      * @param {Vec4} rhs - The divisor vector (the vector dividing the dividend).
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) / old(rhs.x))
+     * @ensures Object.is(this.y, old(lhs.y) / old(rhs.y))
+     * @ensures Object.is(this.z, old(lhs.z) / old(rhs.z))
+     * @ensures Object.is(this.w, old(lhs.w) / old(rhs.w))
      * @example
      * const a = new Vec4(4, 9, 16, 25);
      * const b = new Vec4(2, 3, 4, 5);
@@ -274,6 +309,11 @@ class Vec4 {
      *
      * @param {number} scalar - The number to divide by.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) / scalar)
+     * @ensures Object.is(this.y, old(this.y) / scalar)
+     * @ensures Object.is(this.z, old(this.z) / scalar)
+     * @ensures Object.is(this.w, old(this.w) / scalar)
      * @example
      * const vec = new Vec4(3, 6, 9, 12);
      *
@@ -297,6 +337,7 @@ class Vec4 {
      *
      * @param {Vec4} rhs - The second 4-dimensional vector operand of the dot product.
      * @returns {number} The result of the dot product operation.
+     * @ensures Object.is(result, this.x * rhs.x + this.y * rhs.y + this.z * rhs.z + this.w * rhs.w)
      * @example
      * const v1 = new Vec4(5, 10, 20, 40);
      * const v2 = new Vec4(10, 20, 40, 80);
@@ -312,6 +353,7 @@ class Vec4 {
      *
      * @param {Vec4} rhs - The vector to compare to the specified vector.
      * @returns {boolean} True if the vectors are equal and false otherwise.
+     * @ensures result === (this.x === rhs.x && this.y === rhs.y && this.z === rhs.z && this.w === rhs.w)
      * @example
      * const a = new Vec4(1, 2, 3, 4);
      * const b = new Vec4(5, 6, 7, 8);
@@ -328,6 +370,10 @@ class Vec4 {
      * @param {number} [epsilon] - The maximum difference between each component of the two
      * vectors. Defaults to 1e-6.
      * @returns {boolean} True if the vectors are equal and false otherwise.
+     * @ensures implies(result, Math.abs(this.x - rhs.x) < epsilon)
+     * @ensures implies(result, Math.abs(this.y - rhs.y) < epsilon)
+     * @ensures implies(result, Math.abs(this.z - rhs.z) < epsilon)
+     * @ensures implies(result, Math.abs(this.w - rhs.w) < epsilon)
      * @example
      * const a = new Vec4();
      * const b = new Vec4();
@@ -344,6 +390,12 @@ class Vec4 {
      * Returns the magnitude of the specified 4-dimensional vector.
      *
      * @returns {number} The magnitude of the specified 4-dimensional vector.
+     * @requires !Number.isNaN(this.x)
+     * @requires !Number.isNaN(this.y)
+     * @requires !Number.isNaN(this.z)
+     * @requires !Number.isNaN(this.w)
+     * @ensures result >= 0
+     * @ensures implies(this.x === 0 && this.y === 0 && this.z === 0 && this.w === 0, result === 0)
      * @example
      * const vec = new Vec4(3, 4, 0, 0);
      * const len = vec.length();
@@ -358,6 +410,12 @@ class Vec4 {
      * Returns the magnitude squared of the specified 4-dimensional vector.
      *
      * @returns {number} The magnitude squared of the specified 4-dimensional vector.
+     * @requires !Number.isNaN(this.x)
+     * @requires !Number.isNaN(this.y)
+     * @requires !Number.isNaN(this.z)
+     * @requires !Number.isNaN(this.w)
+     * @ensures result >= 0
+     * @ensures implies(this.x === 0 && this.y === 0 && this.z === 0 && this.w === 0, result === 0)
      * @example
      * const vec = new Vec4(3, 4, 0, 0);
      * const len = vec.lengthSq();
@@ -377,6 +435,11 @@ class Vec4 {
      * the linear interpolant will occur on a straight line between lhs and rhs. Outside of this
      * range, the linear interpolant will occur on a ray extrapolated from this line.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) + alpha * (old(rhs.x) - old(lhs.x)))
+     * @ensures Object.is(this.y, old(lhs.y) + alpha * (old(rhs.y) - old(lhs.y)))
+     * @ensures Object.is(this.z, old(lhs.z) + alpha * (old(rhs.z) - old(lhs.z)))
+     * @ensures Object.is(this.w, old(lhs.w) + alpha * (old(rhs.w) - old(lhs.w)))
      * @example
      * const a = new Vec4(0, 0, 0, 0);
      * const b = new Vec4(10, 10, 10, 10);
@@ -400,6 +463,11 @@ class Vec4 {
      *
      * @param {Vec4} rhs - The 4-dimensional vector used as the second multiplicand of the operation.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) * old(rhs.x))
+     * @ensures Object.is(this.y, old(this.y) * old(rhs.y))
+     * @ensures Object.is(this.z, old(this.z) * old(rhs.z))
+     * @ensures Object.is(this.w, old(this.w) * old(rhs.w))
      * @example
      * const a = new Vec4(2, 3, 4, 5);
      * const b = new Vec4(4, 5, 6, 7);
@@ -424,6 +492,11 @@ class Vec4 {
      * @param {Vec4} lhs - The 4-dimensional vector used as the first multiplicand of the operation.
      * @param {Vec4} rhs - The 4-dimensional vector used as the second multiplicand of the operation.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) * old(rhs.x))
+     * @ensures Object.is(this.y, old(lhs.y) * old(rhs.y))
+     * @ensures Object.is(this.z, old(lhs.z) * old(rhs.z))
+     * @ensures Object.is(this.w, old(lhs.w) * old(rhs.w))
      * @example
      * const a = new Vec4(2, 3, 4, 5);
      * const b = new Vec4(4, 5, 6, 7);
@@ -448,6 +521,11 @@ class Vec4 {
      *
      * @param {number} scalar - The number to multiply by.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) * scalar)
+     * @ensures Object.is(this.y, old(this.y) * scalar)
+     * @ensures Object.is(this.z, old(this.z) * scalar)
+     * @ensures Object.is(this.w, old(this.w) * scalar)
      * @example
      * const vec = new Vec4(3, 6, 9, 12);
      *
@@ -509,6 +587,15 @@ class Vec4 {
      *
      * @param {Vec4} [src] - The vector to floor. If not set, the operation is done in place.
      * @returns {Vec4} Self for chaining.
+     * @snapshot x0 = src ? src.x : this.x
+     * @snapshot y0 = src ? src.y : this.y
+     * @snapshot z0 = src ? src.z : this.z
+     * @snapshot w0 = src ? src.w : this.w
+     * @ensures result === this
+     * @ensures Object.is(this.x, Math.floor(x0))
+     * @ensures Object.is(this.y, Math.floor(y0))
+     * @ensures Object.is(this.z, Math.floor(z0))
+     * @ensures Object.is(this.w, Math.floor(w0))
      * @example
      * const v = new Vec4(1.2, 3.9, 5.5, 7.8);
      * v.floor();
@@ -528,6 +615,15 @@ class Vec4 {
      *
      * @param {Vec4} [src] - The vector to ceil. If not set, the operation is done in place.
      * @returns {Vec4} Self for chaining.
+     * @snapshot x0 = src ? src.x : this.x
+     * @snapshot y0 = src ? src.y : this.y
+     * @snapshot z0 = src ? src.z : this.z
+     * @snapshot w0 = src ? src.w : this.w
+     * @ensures result === this
+     * @ensures Object.is(this.x, Math.ceil(x0))
+     * @ensures Object.is(this.y, Math.ceil(y0))
+     * @ensures Object.is(this.z, Math.ceil(z0))
+     * @ensures Object.is(this.w, Math.ceil(w0))
      * @example
      * const v = new Vec4(1.2, 3.1, 5.9, 7.4);
      * v.ceil();
@@ -547,6 +643,15 @@ class Vec4 {
      *
      * @param {Vec4} [src] - The vector to round. If not set, the operation is done in place.
      * @returns {Vec4} Self for chaining.
+     * @snapshot x0 = src ? src.x : this.x
+     * @snapshot y0 = src ? src.y : this.y
+     * @snapshot z0 = src ? src.z : this.z
+     * @snapshot w0 = src ? src.w : this.w
+     * @ensures result === this
+     * @ensures Object.is(this.x, Math.round(x0))
+     * @ensures implies(y0 === 0, this.y === 0)
+     * @ensures implies(z0 === 0, this.z === 0)
+     * @ensures implies(w0 === 0, this.w === 0)
      * @example
      * const v = new Vec4(1.4, 3.6, 5.5, 7.2);
      * v.round();
@@ -566,6 +671,11 @@ class Vec4 {
      *
      * @param {Vec4} rhs - The 4-dimensional vector used as the source of elements to compare to.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures implies(!Number.isNaN(old(this.x)) && !Number.isNaN(old(rhs.x)), this.x === Math.min(old(this.x), old(rhs.x)))
+     * @ensures implies(!Number.isNaN(old(this.y)) && !Number.isNaN(old(rhs.y)), this.y === Math.min(old(this.y), old(rhs.y)))
+     * @ensures implies(!Number.isNaN(old(this.z)) && !Number.isNaN(old(rhs.z)), this.z === Math.min(old(this.z), old(rhs.z)))
+     * @ensures implies(!Number.isNaN(old(this.w)) && !Number.isNaN(old(rhs.w)), this.w === Math.min(old(this.w), old(rhs.w)))
      * @example
      * const a = new Vec4(5, 1, 7, 3);
      * const b = new Vec4(2, 8, 3, 9);
@@ -585,6 +695,11 @@ class Vec4 {
      *
      * @param {Vec4} rhs - The 4-dimensional vector used as the source of elements to compare to.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures implies(!Number.isNaN(old(this.x)) && !Number.isNaN(old(rhs.x)), this.x === Math.max(old(this.x), old(rhs.x)))
+     * @ensures implies(!Number.isNaN(old(this.y)) && !Number.isNaN(old(rhs.y)), this.y === Math.max(old(this.y), old(rhs.y)))
+     * @ensures implies(!Number.isNaN(old(this.z)) && !Number.isNaN(old(rhs.z)), this.z === Math.max(old(this.z), old(rhs.z)))
+     * @ensures implies(!Number.isNaN(old(this.w)) && !Number.isNaN(old(rhs.w)), this.w === Math.max(old(this.w), old(rhs.w)))
      * @example
      * const a = new Vec4(5, 1, 7, 3);
      * const b = new Vec4(2, 8, 3, 9);
@@ -607,6 +722,11 @@ class Vec4 {
      * @param {number} z - The value to set on the third component of the vector.
      * @param {number} w - The value to set on the fourth component of the vector.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, x)
+     * @ensures Object.is(this.y, y)
+     * @ensures Object.is(this.z, z)
+     * @ensures Object.is(this.w, w)
      * @example
      * const v = new Vec4();
      * v.set(5, 10, 20, 40);
@@ -628,6 +748,11 @@ class Vec4 {
      *
      * @param {Vec4} rhs - The vector to subtract from the specified vector.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) - old(rhs.x))
+     * @ensures Object.is(this.y, old(this.y) - old(rhs.y))
+     * @ensures Object.is(this.z, old(this.z) - old(rhs.z))
+     * @ensures Object.is(this.w, old(this.w) - old(rhs.w))
      * @example
      * const a = new Vec4(10, 10, 10, 10);
      * const b = new Vec4(20, 20, 20, 20);
@@ -652,6 +777,11 @@ class Vec4 {
      * @param {Vec4} lhs - The first vector operand for the subtraction.
      * @param {Vec4} rhs - The second vector operand for the subtraction.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) - old(rhs.x))
+     * @ensures Object.is(this.y, old(lhs.y) - old(rhs.y))
+     * @ensures Object.is(this.z, old(lhs.z) - old(rhs.z))
+     * @ensures Object.is(this.w, old(lhs.w) - old(rhs.w))
      * @example
      * const a = new Vec4(10, 10, 10, 10);
      * const b = new Vec4(20, 20, 20, 20);
@@ -676,6 +806,11 @@ class Vec4 {
      *
      * @param {number} scalar - The number to subtract.
      * @returns {Vec4} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) - scalar)
+     * @ensures Object.is(this.y, old(this.y) - scalar)
+     * @ensures Object.is(this.z, old(this.z) - scalar)
+     * @ensures Object.is(this.w, old(this.w) - scalar)
      * @example
      * const vec = new Vec4(3, 4, 5, 6);
      *

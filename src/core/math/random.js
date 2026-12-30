@@ -92,6 +92,8 @@ function spherePointDeterministic(point, index, numPoints, start = 0, end = 1) {
  *
  * @param {number} i - The index in the sequence to return.
  * @returns {number} The pseudo-random value.
+ * @requires 0 <= i && i <= 4294967295 && Number.isInteger(i)
+ * @ensures 0 <= result && result < 1
  * @example
  * // Generate first 4 values of the sequence
  * random.radicalInverse(0); // returns 0

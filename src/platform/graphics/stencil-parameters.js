@@ -51,7 +51,10 @@ class StencilParameters {
      */
     _writeMask;
 
-    /** @private */
+    /**
+     * @type {boolean}
+     * @private
+     */
     _dirty = true;
 
     /**
@@ -74,6 +77,7 @@ class StencilParameters {
      * - {@link FUNC_ALWAYS}: always pass
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set func(value) {
         this._func = value;
@@ -93,6 +97,7 @@ class StencilParameters {
      * Sets the stencil test reference value used in comparisons.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set ref(value) {
         this._ref = value;
@@ -122,6 +127,7 @@ class StencilParameters {
      * - {@link STENCILOP_INVERT}: invert the value bitwise
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set fail(value) {
         this._fail = value;
@@ -141,6 +147,7 @@ class StencilParameters {
      * Sets the operation to perform if depth test is failed. Accepts the same values as `fail`.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set zfail(value) {
         this._zfail = value;
@@ -161,6 +168,7 @@ class StencilParameters {
      * values as `fail`.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set zpass(value) {
         this._zpass = value;
@@ -180,6 +188,7 @@ class StencilParameters {
      * Sets the mask applied to stencil buffer value and reference value before comparison.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set readMask(value) {
         this._readMask = value;
@@ -199,6 +208,7 @@ class StencilParameters {
      * Sets the bit mask applied to the stencil value when written.
      *
      * @type {number}
+     * @param {number} value - The new value.
      */
     set writeMask(value) {
         this._writeMask = value;
@@ -255,6 +265,16 @@ class StencilParameters {
      *
      * @param {StencilParameters} rhs - A stencil parameters to copy from.
      * @returns {StencilParameters} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this._func, old(rhs._func))
+     * @ensures Object.is(this._ref, old(rhs._ref))
+     * @ensures Object.is(this._readMask, old(rhs._readMask))
+     * @ensures Object.is(this._writeMask, old(rhs._writeMask))
+     * @ensures Object.is(this._fail, old(rhs._fail))
+     * @ensures Object.is(this._zfail, old(rhs._zfail))
+     * @ensures Object.is(this._zpass, old(rhs._zpass))
+     * @ensures Object.is(this._key, old(rhs._key))
+     * @ensures this._dirty === old(rhs._dirty)
      */
     copy(rhs) {
         this._func = rhs._func;

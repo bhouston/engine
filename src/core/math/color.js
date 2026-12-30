@@ -5,6 +5,10 @@ import { math, clamp } from './math.js';
  *
  * @param {number} v - The color component.
  * @returns {number} The byte value.
+ * @requires !Number.isNaN(v)
+ * @ensures 0 <= result && result <= 255 && Number.isInteger(result)
+ * @ensures implies(v <= 0, result === 0)
+ * @ensures implies(v >= 1, result === 255)
  */
 function toByte(v) {
     return clamp(Math.round(v * 255), 0, 255);
@@ -136,6 +140,11 @@ class Color {
      *
      * @param {Color} rhs - A color to copy to the specified color.
      * @returns {Color} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.r, old(rhs.r))
+     * @ensures Object.is(this.g, old(rhs.g))
+     * @ensures Object.is(this.b, old(rhs.b))
+     * @ensures Object.is(this.a, old(rhs.a))
      * @example
      * const src = new Color(1, 0, 0, 1);
      * const dst = new Color();
@@ -158,6 +167,7 @@ class Color {
      *
      * @param {Color} rhs - The color to compare to the specified color.
      * @returns {boolean} True if the colors are equal and false otherwise.
+     * @ensures result === (this.r === rhs.r && this.g === rhs.g && this.b === rhs.b && this.a === rhs.a)
      * @example
      * const a = new Color(1, 0, 0, 1);
      * const b = new Color(1, 1, 0, 1);
@@ -175,6 +185,11 @@ class Color {
      * @param {number} b - The value for blue (0-1).
      * @param {number} [a] - The value for the alpha (0-1), defaults to 1.
      * @returns {Color} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.r, r)
+     * @ensures Object.is(this.g, g)
+     * @ensures Object.is(this.b, b)
+     * @ensures Object.is(this.a, a)
      * @example
      * const c = new Color();
      * c.set(1, 0, 0, 1);
@@ -198,6 +213,11 @@ class Color {
      * the linear interpolant will occur on a straight line between lhs and rhs. Outside of this
      * range, the linear interpolant will occur on a ray extrapolated from this line.
      * @returns {Color} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.r, old(lhs.r) + alpha * (old(rhs.r) - old(lhs.r)))
+     * @ensures Object.is(this.g, old(lhs.g) + alpha * (old(rhs.g) - old(lhs.g)))
+     * @ensures Object.is(this.b, old(lhs.b) + alpha * (old(rhs.b) - old(lhs.b)))
+     * @ensures Object.is(this.a, old(lhs.a) + alpha * (old(rhs.a) - old(lhs.a)))
      * @example
      * const a = new Color(0, 0, 0);
      * const b = new Color(1, 1, 0.5);
@@ -263,6 +283,11 @@ class Color {
      *
      * @param {number} scalar - The number to multiply by.
      * @returns {Color} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.r, old(this.r) * scalar)
+     * @ensures Object.is(this.g, old(this.g) * scalar)
+     * @ensures Object.is(this.b, old(this.b) * scalar)
+     * @ensures Object.is(this.a, old(this.a))
      * @example
      * const c = new Color(0.2, 0.4, 0.6, 1);
      * c.mulScalar(2);

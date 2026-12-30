@@ -4,10 +4,15 @@ import { Vec3 } from '../math/vec3.js';
  * @import { Ray } from './ray.js'
  */
 
+/** @scratch */
 const e1 = new Vec3();
+/** @scratch */
 const e2 = new Vec3();
+/** @scratch */
 const h = new Vec3();
+/** @scratch */
 const s = new Vec3();
+/** @scratch */
 const q = new Vec3();
 
 // constants
@@ -77,6 +82,18 @@ class Tri {
      * @param {Vec3} v1 - The value set on the second 3-dimensional vector of the triangle.
      * @param {Vec3} v2 - The value set on the third 3-dimensional vector of the triangle.
      * @returns {Tri} Self for chaining.
+     * @requires v1 !== this.v0 && v2 !== this.v0 && v2 !== this.v1
+     * @requires this.v0 !== this.v1 && this.v0 !== this.v2 && this.v1 !== this.v2
+     * @ensures result === this
+     * @ensures Object.is(this.v0.x, old(v0.x))
+     * @ensures Object.is(this.v0.y, old(v0.y))
+     * @ensures Object.is(this.v0.z, old(v0.z))
+     * @ensures Object.is(this.v1.x, old(v1.x))
+     * @ensures Object.is(this.v1.y, old(v1.y))
+     * @ensures Object.is(this.v1.z, old(v1.z))
+     * @ensures Object.is(this.v2.x, old(v2.x))
+     * @ensures Object.is(this.v2.y, old(v2.y))
+     * @ensures Object.is(this.v2.z, old(v2.z))
      * @example
      * const t = new Tri(Vec3.UP, Vec3.RIGHT, Vec3.BACK);
      * const v0 = new Vec3(1, 0, 0);

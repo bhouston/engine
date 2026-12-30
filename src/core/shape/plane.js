@@ -28,6 +28,8 @@ import { Vec3 } from '../math/vec3.js';
 class Plane {
     /**
      * The normal of the plane.
+     *
+     * @type {Vec3}
      */
     normal = new Vec3();
 
@@ -69,6 +71,11 @@ class Plane {
      *
      * @param {Plane} src - A source plane to copy to the destination plane.
      * @returns {Plane} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.normal.x, old(src.normal.x))
+     * @ensures Object.is(this.normal.y, old(src.normal.y))
+     * @ensures Object.is(this.normal.z, old(src.normal.z))
+     * @ensures Object.is(this.distance, old(src.distance))
      */
     copy(src) {
         this.normal.copy(src.normal);
@@ -84,6 +91,13 @@ class Plane {
      * @param {Vec3} [point] - If there is an intersection, the intersection point will be copied
      * into here.
      * @returns {boolean} True if there is an intersection.
+     * @requires Number.isFinite(this.distance)
+     * @requires Number.isFinite(start.x) && Number.isFinite(end.x) && Number.isFinite(this.normal.x)
+     * @requires Number.isFinite(start.y) && Number.isFinite(end.y) && Number.isFinite(this.normal.y)
+     * @requires Number.isFinite(start.z) && Number.isFinite(end.z) && Number.isFinite(this.normal.z)
+     * @ensures implies(point && !result, Object.is(point.x, old(point.x)))
+     * @ensures implies(point && !result, Object.is(point.y, old(point.y)))
+     * @ensures implies(point && !result, Object.is(point.z, old(point.z)))
      */
     intersectsLine(start, end, point) {
         const d = this.distance;
@@ -141,6 +155,8 @@ class Plane {
      * @param {number} nz - The z-component of the normal.
      * @param {number} d - The distance from the origin.
      * @returns {Plane} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.normal.x, nx) && Object.is(this.normal.y, ny) && Object.is(this.normal.z, nz) && Object.is(this.distance, d)
      */
     set(nx, ny, nz, d) {
         this.normal.set(nx, ny, nz);
@@ -154,6 +170,12 @@ class Plane {
      * @param {Vec3} point - The point on the plane.
      * @param {Vec3} normal - The normal of the plane.
      * @returns {Plane} Self for chaining.
+     * @requires point !== this.normal
+     * @ensures result === this
+     * @ensures Object.is(this.normal.x, old(normal.x))
+     * @ensures Object.is(this.normal.y, old(normal.y))
+     * @ensures Object.is(this.normal.z, old(normal.z))
+     * @ensures Object.is(this.distance, -(old(normal.x) * old(point.x) + old(normal.y) * old(point.y) + old(normal.z) * old(point.z)))
      */
     setFromPointNormal(point, normal) {
         this.normal.copy(normal);

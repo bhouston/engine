@@ -95,6 +95,10 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The vector to add to the specified vector.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) + old(rhs.x))
+     * @ensures Object.is(this.y, old(this.y) + old(rhs.y))
+     * @ensures Object.is(this.z, old(this.z) + old(rhs.z))
      * @example
      * const a = new Vec3(10, 10, 10);
      * const b = new Vec3(20, 20, 20);
@@ -118,6 +122,10 @@ class Vec3 {
      * @param {Vec3} lhs - The first vector operand for the addition.
      * @param {Vec3} rhs - The second vector operand for the addition.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) + old(rhs.x))
+     * @ensures Object.is(this.y, old(lhs.y) + old(rhs.y))
+     * @ensures Object.is(this.z, old(lhs.z) + old(rhs.z))
      * @example
      * const a = new Vec3(10, 10, 10);
      * const b = new Vec3(20, 20, 20);
@@ -141,6 +149,10 @@ class Vec3 {
      *
      * @param {number} scalar - The number to add.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) + scalar)
+     * @ensures Object.is(this.y, old(this.y) + scalar)
+     * @ensures Object.is(this.z, old(this.z) + scalar)
      * @example
      * const vec = new Vec3(3, 4, 5);
      *
@@ -163,6 +175,10 @@ class Vec3 {
      * @param {Vec3} rhs - The vector to add to the specified vector.
      * @param {number} scalar - The number to multiply the added vector with.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) + old(rhs.x) * scalar)
+     * @ensures Object.is(this.y, old(this.y) + old(rhs.y) * scalar)
+     * @ensures Object.is(this.z, old(this.z) + old(rhs.z) * scalar)
      * @example
      * const vec = new Vec3(1, 2, 3);
      *
@@ -199,6 +215,10 @@ class Vec3 {
      *
      * @param {Vec3} rhs - A vector to copy to the specified vector.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(rhs.x))
+     * @ensures Object.is(this.y, old(rhs.y))
+     * @ensures Object.is(this.z, old(rhs.z))
      * @example
      * const src = new Vec3(10, 20, 30);
      * const dst = new Vec3();
@@ -222,6 +242,10 @@ class Vec3 {
      * @param {Vec3} lhs - The first 3-dimensional vector operand of the cross product.
      * @param {Vec3} rhs - The second 3-dimensional vector operand of the cross product.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.y) * old(rhs.z) - old(rhs.y) * old(lhs.z))
+     * @ensures Object.is(this.y, old(lhs.z) * old(rhs.x) - old(rhs.z) * old(lhs.x))
+     * @ensures Object.is(this.z, old(lhs.x) * old(rhs.y) - old(rhs.x) * old(lhs.y))
      * @example
      * const back = new Vec3().cross(Vec3.RIGHT, Vec3.UP);
      *
@@ -249,6 +273,11 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The second 3-dimensional vector to test.
      * @returns {number} The distance between the two vectors.
+     * @requires Number.isFinite(this.x) && Number.isFinite(rhs.x)
+     * @requires Number.isFinite(this.y) && Number.isFinite(rhs.y)
+     * @requires Number.isFinite(this.z) && Number.isFinite(rhs.z)
+     * @ensures result >= 0
+     * @ensures implies(this.x === rhs.x && this.y === rhs.y && this.z === rhs.z, result === 0)
      * @example
      * const v1 = new Vec3(5, 10, 20);
      * const v2 = new Vec3(10, 20, 40);
@@ -259,6 +288,7 @@ class Vec3 {
         const x = this.x - rhs.x;
         const y = this.y - rhs.y;
         const z = this.z - rhs.z;
+        /** @assert implies(this.x === rhs.x, x === 0) && implies(this.y === rhs.y, y === 0) && implies(this.z === rhs.z, z === 0) */
         return Math.sqrt(x * x + y * y + z * z);
     }
 
@@ -267,6 +297,11 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The second 3-dimensional vector to test.
      * @returns {number} The squared distance between the two vectors.
+     * @requires Number.isFinite(this.x) && Number.isFinite(rhs.x)
+     * @requires Number.isFinite(this.y) && Number.isFinite(rhs.y)
+     * @requires Number.isFinite(this.z) && Number.isFinite(rhs.z)
+     * @ensures result >= 0
+     * @ensures implies(this.x === rhs.x && this.y === rhs.y && this.z === rhs.z, result === 0)
      * @example
      * const v1 = new Vec3(5, 10, 20);
      * const v2 = new Vec3(10, 20, 40);
@@ -277,6 +312,7 @@ class Vec3 {
         const x = this.x - rhs.x;
         const y = this.y - rhs.y;
         const z = this.z - rhs.z;
+        /** @assert implies(this.x === rhs.x, x === 0) && implies(this.y === rhs.y, y === 0) && implies(this.z === rhs.z, z === 0) */
         return x * x + y * y + z * z;
     }
 
@@ -285,6 +321,10 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The vector to divide the specified vector by.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) / old(rhs.x))
+     * @ensures Object.is(this.y, old(this.y) / old(rhs.y))
+     * @ensures Object.is(this.z, old(this.z) / old(rhs.z))
      * @example
      * const a = new Vec3(4, 9, 16);
      * const b = new Vec3(2, 3, 4);
@@ -308,6 +348,10 @@ class Vec3 {
      * @param {Vec3} lhs - The dividend vector (the vector being divided).
      * @param {Vec3} rhs - The divisor vector (the vector dividing the dividend).
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) / old(rhs.x))
+     * @ensures Object.is(this.y, old(lhs.y) / old(rhs.y))
+     * @ensures Object.is(this.z, old(lhs.z) / old(rhs.z))
      * @example
      * const a = new Vec3(4, 9, 16);
      * const b = new Vec3(2, 3, 4);
@@ -331,6 +375,10 @@ class Vec3 {
      *
      * @param {number} scalar - The number to divide by.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) / scalar)
+     * @ensures Object.is(this.y, old(this.y) / scalar)
+     * @ensures Object.is(this.z, old(this.z) / scalar)
      * @example
      * const vec = new Vec3(3, 6, 9);
      *
@@ -353,6 +401,7 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The second 3-dimensional vector operand of the dot product.
      * @returns {number} The result of the dot product operation.
+     * @ensures Object.is(result, this.x * rhs.x + this.y * rhs.y + this.z * rhs.z)
      * @example
      * const v1 = new Vec3(5, 10, 20);
      * const v2 = new Vec3(10, 20, 40);
@@ -368,6 +417,7 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The vector to compare to the specified vector.
      * @returns {boolean} True if the vectors are equal and false otherwise.
+     * @ensures result === (this.x === rhs.x && this.y === rhs.y && this.z === rhs.z)
      * @example
      * const a = new Vec3(1, 2, 3);
      * const b = new Vec3(4, 5, 6);
@@ -384,6 +434,10 @@ class Vec3 {
      * @param {number} [epsilon] - The maximum difference between each component of the two
      * vectors. Defaults to 1e-6.
      * @returns {boolean} True if the vectors are equal and false otherwise.
+     * @ensures implies(result, Math.abs(this.x - rhs.x) < epsilon)
+     * @ensures implies(result, Math.abs(this.y - rhs.y) < epsilon)
+     * @ensures implies(result, Math.abs(this.z - rhs.z) < epsilon)
+     * @ensures implies(epsilon > 0 && Number.isFinite(this.x) && Number.isFinite(this.y) && Number.isFinite(this.z) && this.x === rhs.x && this.y === rhs.y && this.z === rhs.z, result)
      * @example
      * const a = new Vec3();
      * const b = new Vec3();
@@ -399,6 +453,11 @@ class Vec3 {
      * Returns the magnitude of the specified 3-dimensional vector.
      *
      * @returns {number} The magnitude of the specified 3-dimensional vector.
+     * @requires !Number.isNaN(this.x)
+     * @requires !Number.isNaN(this.y)
+     * @requires !Number.isNaN(this.z)
+     * @ensures result >= 0
+     * @ensures implies(this.x === 0 && this.y === 0 && this.z === 0, result === 0)
      * @example
      * const vec = new Vec3(3, 4, 0);
      * const len = vec.length();
@@ -413,6 +472,11 @@ class Vec3 {
      * Returns the magnitude squared of the specified 3-dimensional vector.
      *
      * @returns {number} The magnitude squared of the specified 3-dimensional vector.
+     * @requires !Number.isNaN(this.x)
+     * @requires !Number.isNaN(this.y)
+     * @requires !Number.isNaN(this.z)
+     * @ensures result >= 0
+     * @ensures implies(this.x === 0 && this.y === 0 && this.z === 0, result === 0)
      * @example
      * const vec = new Vec3(3, 4, 0);
      * const len = vec.lengthSq();
@@ -432,6 +496,10 @@ class Vec3 {
      * the linear interpolant will occur on a straight line between lhs and rhs. Outside of this
      * range, the linear interpolant will occur on a ray extrapolated from this line.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) + alpha * (old(rhs.x) - old(lhs.x)))
+     * @ensures Object.is(this.y, old(lhs.y) + alpha * (old(rhs.y) - old(lhs.y)))
+     * @ensures Object.is(this.z, old(lhs.z) + alpha * (old(rhs.z) - old(lhs.z)))
      * @example
      * const a = new Vec3(0, 0, 0);
      * const b = new Vec3(10, 10, 10);
@@ -454,6 +522,10 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The 3-dimensional vector used as the second multiplicand of the operation.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) * old(rhs.x))
+     * @ensures Object.is(this.y, old(this.y) * old(rhs.y))
+     * @ensures Object.is(this.z, old(this.z) * old(rhs.z))
      * @example
      * const a = new Vec3(2, 3, 4);
      * const b = new Vec3(4, 5, 6);
@@ -477,6 +549,10 @@ class Vec3 {
      * @param {Vec3} lhs - The 3-dimensional vector used as the first multiplicand of the operation.
      * @param {Vec3} rhs - The 3-dimensional vector used as the second multiplicand of the operation.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) * old(rhs.x))
+     * @ensures Object.is(this.y, old(lhs.y) * old(rhs.y))
+     * @ensures Object.is(this.z, old(lhs.z) * old(rhs.z))
      * @example
      * const a = new Vec3(2, 3, 4);
      * const b = new Vec3(4, 5, 6);
@@ -500,6 +576,10 @@ class Vec3 {
      *
      * @param {number} scalar - The number to multiply by.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) * scalar)
+     * @ensures Object.is(this.y, old(this.y) * scalar)
+     * @ensures Object.is(this.z, old(this.z) * scalar)
      * @example
      * const vec = new Vec3(3, 6, 9);
      *
@@ -559,6 +639,13 @@ class Vec3 {
      *
      * @param {Vec3} [src] - The vector to floor. If not set, the operation is done in place.
      * @returns {Vec3} Self for chaining.
+     * @snapshot x0 = src ? src.x : this.x
+     * @snapshot y0 = src ? src.y : this.y
+     * @snapshot z0 = src ? src.z : this.z
+     * @ensures result === this
+     * @ensures Object.is(this.x, Math.floor(x0))
+     * @ensures Object.is(this.y, Math.floor(y0))
+     * @ensures Object.is(this.z, Math.floor(z0))
      * @example
      * const v = new Vec3(1.2, 3.9, 5.5);
      * v.floor();
@@ -577,6 +664,13 @@ class Vec3 {
      *
      * @param {Vec3} [src] - The vector to ceil. If not set, the operation is done in place.
      * @returns {Vec3} Self for chaining.
+     * @snapshot x0 = src ? src.x : this.x
+     * @snapshot y0 = src ? src.y : this.y
+     * @snapshot z0 = src ? src.z : this.z
+     * @ensures result === this
+     * @ensures Object.is(this.x, Math.ceil(x0))
+     * @ensures Object.is(this.y, Math.ceil(y0))
+     * @ensures Object.is(this.z, Math.ceil(z0))
      * @example
      * const v = new Vec3(1.2, 3.1, 5.9);
      * v.ceil();
@@ -595,6 +689,13 @@ class Vec3 {
      *
      * @param {Vec3} [src] - The vector to round. If not set, the operation is done in place.
      * @returns {Vec3} Self for chaining.
+     * @snapshot x0 = src ? src.x : this.x
+     * @snapshot y0 = src ? src.y : this.y
+     * @snapshot z0 = src ? src.z : this.z
+     * @ensures result === this
+     * @ensures Object.is(this.x, Math.round(x0))
+     * @ensures implies(y0 === 0, this.y === 0)
+     * @ensures implies(z0 === 0, this.z === 0)
      * @example
      * const v = new Vec3(1.4, 3.6, 5.5);
      * v.round();
@@ -613,6 +714,10 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The 3-dimensional vector used as the source of elements to compare to.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures implies(!Number.isNaN(old(this.x)) && !Number.isNaN(old(rhs.x)), this.x === Math.min(old(this.x), old(rhs.x)))
+     * @ensures implies(!Number.isNaN(old(this.y)) && !Number.isNaN(old(rhs.y)), this.y === Math.min(old(this.y), old(rhs.y)))
+     * @ensures implies(!Number.isNaN(old(this.z)) && !Number.isNaN(old(rhs.z)), this.z === Math.min(old(this.z), old(rhs.z)))
      * @example
      * const a = new Vec3(5, 1, 7);
      * const b = new Vec3(2, 8, 3);
@@ -631,6 +736,10 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The 3-dimensional vector used as the source of elements to compare to.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures implies(!Number.isNaN(old(this.x)) && !Number.isNaN(old(rhs.x)), this.x === Math.max(old(this.x), old(rhs.x)))
+     * @ensures implies(!Number.isNaN(old(this.y)) && !Number.isNaN(old(rhs.y)), this.y === Math.max(old(this.y), old(rhs.y)))
+     * @ensures implies(!Number.isNaN(old(this.z)) && !Number.isNaN(old(rhs.z)), this.z === Math.max(old(this.z), old(rhs.z)))
      * @example
      * const a = new Vec3(5, 1, 7);
      * const b = new Vec3(2, 8, 3);
@@ -675,6 +784,10 @@ class Vec3 {
      * @param {number} y - The value to set on the second component of the vector.
      * @param {number} z - The value to set on the third component of the vector.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, x)
+     * @ensures Object.is(this.y, y)
+     * @ensures Object.is(this.z, z)
      * @example
      * const v = new Vec3();
      * v.set(5, 10, 20);
@@ -695,6 +808,10 @@ class Vec3 {
      *
      * @param {Vec3} rhs - The vector to subtract from the specified vector.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) - old(rhs.x))
+     * @ensures Object.is(this.y, old(this.y) - old(rhs.y))
+     * @ensures Object.is(this.z, old(this.z) - old(rhs.z))
      * @example
      * const a = new Vec3(10, 10, 10);
      * const b = new Vec3(20, 20, 20);
@@ -718,6 +835,10 @@ class Vec3 {
      * @param {Vec3} lhs - The first vector operand for the subtraction.
      * @param {Vec3} rhs - The second vector operand for the subtraction.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(lhs.x) - old(rhs.x))
+     * @ensures Object.is(this.y, old(lhs.y) - old(rhs.y))
+     * @ensures Object.is(this.z, old(lhs.z) - old(rhs.z))
      * @example
      * const a = new Vec3(10, 10, 10);
      * const b = new Vec3(20, 20, 20);
@@ -741,6 +862,10 @@ class Vec3 {
      *
      * @param {number} scalar - The number to subtract.
      * @returns {Vec3} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.x, old(this.x) - scalar)
+     * @ensures Object.is(this.y, old(this.y) - scalar)
+     * @ensures Object.is(this.z, old(this.z) - scalar)
      * @example
      * const vec = new Vec3(3, 4, 5);
      *

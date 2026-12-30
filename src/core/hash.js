@@ -3,12 +3,19 @@
  *
  * @param {string} str - String.
  * @returns {number} Hash value.
+ * @numeric int
+ * @ensures implies(str === null || str === undefined || str === '', result === 0)
+ * @ensures (result | 0) === result
  */
 function hashCode(str) {
     if (str === null || str === undefined) {
         return 0;
     }
     let hash = 0;
+    /**
+     * @invariant 0 <= i && i <= len && (hash | 0) === hash && implies(i === 0, hash === 0)
+     * @decreases len - i
+     */
     for (let i = 0, len = str.length; i < len; i++) {
         hash = ((hash << 5) - hash) + str.charCodeAt(i);
         // Convert to 32bit integer

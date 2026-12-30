@@ -28,7 +28,9 @@ export default [
                 {
                     // esmScriptTags (range/step/precision included) plus the shared config's own
                     // extra tags, which this override would otherwise drop by replacing the rule
-                    definedTags: [...new Set([...esmScriptTags, 'alpha', 'beta', 'category', 'import'])]
+                    definedTags: [...new Set([...esmScriptTags, 'alpha', 'beta', 'category', 'import',
+                        // contracts, checked by VerifyScript (see VERIFYSCRIPT.md)
+                        'assert', 'decreases', 'ensures', 'invariant', 'lemma', 'numeric', 'requires', 'scratch', 'snapshot'])]
                 }
             ]
         }

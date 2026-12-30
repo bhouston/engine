@@ -117,6 +117,7 @@ class URI {
      * Convert URI back to string.
      *
      * @returns {string} The URI as a string.
+     * @ensures result.includes(this.path)
      */
     toString() {
         let s = '';

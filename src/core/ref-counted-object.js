@@ -9,6 +9,8 @@ class RefCountedObject {
 
     /**
      * Increments the reference counter.
+     * @requires 0 <= this._refCount && this._refCount < 1e9 && Number.isInteger(this._refCount)
+     * @ensures this._refCount === old(this._refCount) + 1
      */
     incRefCount() {
         this._refCount++;
@@ -16,6 +18,8 @@ class RefCountedObject {
 
     /**
      * Decrements the reference counter.
+     * @requires 0 <= this._refCount && this._refCount < 1e9 && Number.isInteger(this._refCount)
+     * @ensures this._refCount === old(this._refCount) - 1
      */
     decRefCount() {
         this._refCount--;

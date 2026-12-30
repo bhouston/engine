@@ -11,6 +11,11 @@ const RAD_TO_DEG = 180 / Math.PI;
  * @param {number} min - Min value.
  * @param {number} max - Max value.
  * @returns {number} The clamped value.
+ * @requires !Number.isNaN(value) && min <= max
+ * @ensures min <= result && result <= max
+ * @ensures implies(min <= value && value <= max, result === value)
+ * @ensures implies(value <= min, result === min)
+ * @ensures implies(value >= max, result === max)
  * @example
  * math.clamp(5, 0, 10);  // returns 5
  * math.clamp(-5, 0, 10); // returns 0
@@ -27,6 +32,10 @@ function clamp(value, min, max) {
  *
  * @param {number} i - Number holding an integer value.
  * @returns {number[]} An array of 3 bytes.
+ * @numeric int
+ * @requires 0 <= i && i <= 0xffffff
+ * @ensures result.length === 3
+ * @ensures result[0] * 65536 + result[1] * 256 + result[2] === i
  * @example
  * // Set bytes to [0x11, 0x22, 0x33]
  * const bytes = math.intToBytes24(0x112233);
@@ -44,6 +53,10 @@ function intToBytes24(i) {
  *
  * @param {number} i - Number holding an integer value.
  * @returns {number[]} An array of 4 bytes.
+ * @numeric int
+ * @requires 0 <= i && i <= 0xffffffff
+ * @ensures result.length === 4
+ * @ensures result[0] * 16777216 + result[1] * 65536 + result[2] * 256 + result[3] === i
  * @example
  * // Set bytes to [0x11, 0x22, 0x33, 0x44]
  * const bytes = math.intToBytes32(0x11223344);
@@ -134,6 +147,8 @@ function lerp(a, b, alpha) {
  * @param {number} alpha - The interpolation factor. Values outside the range 0 to 1 extrapolate
  * beyond a or b.
  * @returns {number} The linear interpolation of two numbers.
+ * @requires Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(b - a)
+ * @ensures implies(alpha === 0, result === a)
  * @example
  * math.lerpUnclamped(0, 10, -0.5); // returns -5
  * math.lerpUnclamped(0, 10, 0.5);  // returns 5
@@ -177,6 +192,10 @@ function lerpAngle(a, b, alpha) {
  *
  * @param {number} x - Number to check for power-of-two property.
  * @returns {boolean} true if power-of-two and false otherwise.
+ * @requires Number.isInteger(x) && 0 <= x && x <= 4294967296
+ * @ensures implies(result, x > 0)
+ * @ensures implies(x === 3 || x === 6 || x === 100, !result)
+ * @ensures implies(x === 1 || x === 2 || x === 1024 || x === 2147483648, result)
  * @example
  * math.isPowerOfTwo(32); // returns true
  * math.isPowerOfTwo(17); // returns false
@@ -201,6 +220,9 @@ function powerOfTwo(x) {
  *
  * @param {number} val - The value for which to calculate the next power of 2.
  * @returns {number} The next power of 2.
+ * @requires Number.isInteger(val) && 1 <= val && val <= 1073741824
+ * @ensures result >= val
+ * @ensures implies(val === 5, result === 8)
  * @example
  * math.nextPowerOfTwo(17); // returns 32
  * math.nextPowerOfTwo(32); // returns 32
@@ -298,6 +320,11 @@ function smootherstep(min, max, x) {
  * @param {number} numToRound - The number to round up.
  * @param {number} multiple - The multiple to round up to.
  * @returns {number} A number rounded up to nearest multiple.
+ * @numeric int
+ * @requires 1 <= multiple && multiple <= 1000000 && 0 <= numToRound && numToRound <= 1000000000
+ * @ensures result >= numToRound
+ * @ensures result - numToRound < multiple
+ * @ensures result % multiple === 0
  * @example
  * math.roundUp(17, 4); // returns 20
  * math.roundUp(16, 4); // returns 16
@@ -317,6 +344,10 @@ function roundUp(numToRound, multiple) {
  * @param {number} b - The second upper or lower threshold to check between.
  * @param {boolean} inclusive - If true, a num param which is equal to a or b will return true.
  * @returns {boolean} true if between or false otherwise.
+ * @requires !Number.isNaN(num) && !Number.isNaN(a) && !Number.isNaN(b)
+ * @ensures implies(!inclusive && (num === a || num === b), !result)
+ * @ensures implies(inclusive && (num === a || num === b), result)
+ * @ensures implies(result, (a <= num && num <= b) || (b <= num && num <= a))
  * @ignore
  */
 function between(num, a, b, inclusive) {

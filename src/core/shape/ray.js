@@ -62,6 +62,15 @@ class Ray {
      * @param {Vec3} origin - The starting point of the ray.
      * @param {Vec3} direction - The direction of the ray.
      * @returns {Ray} Self for chaining.
+     * @requires direction !== this.origin
+     * @requires this.origin !== this.direction
+     * @ensures result === this
+     * @ensures Object.is(this.origin.x, old(origin.x))
+     * @ensures Object.is(this.origin.y, old(origin.y))
+     * @ensures Object.is(this.origin.z, old(origin.z))
+     * @ensures Object.is(this.direction.x, old(direction.x))
+     * @ensures Object.is(this.direction.y, old(direction.y))
+     * @ensures Object.is(this.direction.z, old(direction.z))
      */
     set(origin, direction) {
         this.origin.copy(origin);
@@ -74,6 +83,15 @@ class Ray {
      *
      * @param {Ray} src - The Ray to copy from.
      * @returns {Ray} Self for chaining.
+     * @requires src.direction !== this.origin
+     * @requires this.origin !== this.direction
+     * @ensures result === this
+     * @ensures Object.is(this.origin.x, old(src.origin.x))
+     * @ensures Object.is(this.origin.y, old(src.origin.y))
+     * @ensures Object.is(this.origin.z, old(src.origin.z))
+     * @ensures Object.is(this.direction.x, old(src.direction.x))
+     * @ensures Object.is(this.direction.y, old(src.direction.y))
+     * @ensures Object.is(this.direction.z, old(src.direction.z))
      */
     copy(src) {
         return this.set(src.origin, src.direction);

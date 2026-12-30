@@ -110,6 +110,7 @@ class DepthState {
      * Gets whether depth writing is performed.
      *
      * @type {boolean}
+     * @ensures result === ((this.data & 8) !== 0)
      */
     get write() {
         return all(this.data, writeShift);
@@ -139,6 +140,7 @@ class DepthState {
      * Gets the depth testing function.
      *
      * @type {number}
+     * @ensures result === (this.data & 7)
      */
     get func() {
         return get(this.data, funcShift, funcMask);
@@ -192,6 +194,9 @@ class DepthState {
      *
      * @param {DepthState} rhs - A depth state to copy from.
      * @returns {DepthState} Self for chaining.
+     * @ensures result === this
+     * @ensures Object.is(this.data, old(rhs.data)) && Object.is(this.key, old(rhs.key))
+     * @ensures Object.is(this._depthBias, old(rhs._depthBias)) && Object.is(this._depthBiasSlope, old(rhs._depthBiasSlope))
      */
     copy(rhs) {
         this.data = rhs.data;
@@ -244,6 +249,7 @@ class DepthState {
      *
      * @param {DepthState} rhs - The depth state to compare to.
      * @returns {boolean} True if the depth states are equal and false otherwise.
+     * @ensures result === (this.key === rhs.key)
      */
     equals(rhs) {
         return this.key === rhs.key;
