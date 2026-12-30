@@ -10,6 +10,10 @@ import {
  * `MASK_AFFECT_LIGHTMAPPED` and `MASK_BAKE`.
  * @returns {number} The matching `SHADERDEF_AFFECT_DYNAMIC`, `SHADERDEF_AFFECT_LIGHTMAPPED` and
  * `SHADERDEF_BAKE` flags.
+ * @ensures (result & ~(SHADERDEF_AFFECT_DYNAMIC | SHADERDEF_AFFECT_LIGHTMAPPED | SHADERDEF_BAKE)) === 0
+ * @ensures ((result & SHADERDEF_AFFECT_DYNAMIC) !== 0) === ((mask & MASK_AFFECT_DYNAMIC) !== 0)
+ * @ensures ((result & SHADERDEF_AFFECT_LIGHTMAPPED) !== 0) === ((mask & MASK_AFFECT_LIGHTMAPPED) !== 0)
+ * @ensures ((result & SHADERDEF_BAKE) !== 0) === ((mask & MASK_BAKE) !== 0)
  * @ignore
  */
 function lightMaskToShaderDefs(mask) {
@@ -24,6 +28,10 @@ function lightMaskToShaderDefs(mask) {
  * @param {number} shaderDefs - The shader defines.
  * @returns {number} The light mask, a combination of `MASK_AFFECT_DYNAMIC`,
  * `MASK_AFFECT_LIGHTMAPPED` and `MASK_BAKE`.
+ * @ensures (result & ~(MASK_AFFECT_DYNAMIC | MASK_AFFECT_LIGHTMAPPED | MASK_BAKE)) === 0
+ * @ensures ((result & MASK_AFFECT_DYNAMIC) !== 0) === ((shaderDefs & SHADERDEF_AFFECT_DYNAMIC) !== 0)
+ * @ensures ((result & MASK_AFFECT_LIGHTMAPPED) !== 0) === ((shaderDefs & SHADERDEF_AFFECT_LIGHTMAPPED) !== 0)
+ * @ensures ((result & MASK_BAKE) !== 0) === ((shaderDefs & SHADERDEF_BAKE) !== 0)
  * @ignore
  */
 function shaderDefsToLightMask(shaderDefs) {

@@ -92,6 +92,9 @@ class GSplatPlacement {
     /**
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._lodBaseDistance === value || Object.is(this._lodBaseDistance, value)
+     * @ensures implies(old(this._lodBaseDistance) !== value, this.lodDirty === true)
+     * @ensures implies(old(this._lodBaseDistance) === value, this.lodDirty === old(this.lodDirty))
      */
     set lodBaseDistance(value) {
         if (this._lodBaseDistance !== value) {
@@ -107,6 +110,9 @@ class GSplatPlacement {
     /**
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._lodMultiplier === value || Object.is(this._lodMultiplier, value)
+     * @ensures implies(old(this._lodMultiplier) !== value, this.lodDirty === true)
+     * @ensures implies(old(this._lodMultiplier) === value, this.lodDirty === old(this.lodDirty))
      */
     set lodMultiplier(value) {
         if (this._lodMultiplier !== value) {
@@ -122,6 +128,9 @@ class GSplatPlacement {
     /**
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._lodRangeMin === value || Object.is(this._lodRangeMin, value)
+     * @ensures implies(old(this._lodRangeMin) !== value, this.lodDirty === true)
+     * @ensures implies(old(this._lodRangeMin) === value, this.lodDirty === old(this.lodDirty))
      */
     set lodRangeMin(value) {
         if (this._lodRangeMin !== value) {
@@ -137,6 +146,9 @@ class GSplatPlacement {
     /**
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._lodRangeMax === value || Object.is(this._lodRangeMax, value)
+     * @ensures implies(old(this._lodRangeMax) !== value, this.lodDirty === true)
+     * @ensures implies(old(this._lodRangeMax) === value, this.lodDirty === old(this.lodDirty))
      */
     set lodRangeMax(value) {
         if (this._lodRangeMax !== value) {

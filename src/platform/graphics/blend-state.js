@@ -41,6 +41,11 @@ const stateMask = 0x7fffffff;
 // by the graphics APIs
 const maxAttachments = 8;
 
+/**
+ * @param {number} factor - The blend mode.
+ * @returns {boolean} True if the mode reads the second source.
+ * @ensures implies(result, factor >= BLENDMODE_SRC1_COLOR)
+ */
 function usesSecondarySource(factor) {
     return factor >= BLENDMODE_SRC1_COLOR && factor <= BLENDMODE_ONE_MINUS_SRC1_ALPHA;
 }

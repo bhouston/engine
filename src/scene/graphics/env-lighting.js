@@ -10,6 +10,13 @@ import {
 import { DebugGraphics } from '../../platform/graphics/debug-graphics.js';
 
 // calculate the number of mipmap levels given texture dimensions
+/**
+ * @param {number} width - The width.
+ * @param {number} [height] - The height.
+ * @returns {number} The number of mipmap levels.
+ * @requires Number.isInteger(width) && Number.isInteger(height) && 1 <= width && width <= 65536 && 0 <= height && height <= 65536
+ * @ensures result >= 1
+ */
 function calcLevels(width, height = 0) {
     return 1 + Math.floor(Math.log2(Math.max(width, height)));
 }

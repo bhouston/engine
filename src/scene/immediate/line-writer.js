@@ -96,6 +96,7 @@ class LineWriter {
      * everything it asked for, since the space is accounted for up front.
      *
      * @type {boolean}
+     * @ensures implies(result, this._cursor === this._end)
      * @ignore
      */
     get filled() {

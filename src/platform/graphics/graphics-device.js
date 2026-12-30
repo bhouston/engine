@@ -1231,6 +1231,8 @@ class GraphicsDevice extends EventHandler {
      * arrived yet.
      *
      * @returns {boolean} Whether the device is lost or destroyed.
+     * @ensures implies(this.contextLost || this._destroyed, result)
+     * @ensures implies(!this.contextLost && !this._destroyed, !result)
      * @ignore
      */
     isContextLost() {
@@ -1727,6 +1729,8 @@ class GraphicsDevice extends EventHandler {
      * but the work recorded during it, such as compute dispatches, is completed as at the end of
      * a frame.
      *
+     * @requires Number.isInteger(this.drawCommandsVersion) && Math.abs(this.drawCommandsVersion) <= 1000000000
+     * @ensures this.drawCommandsVersion === old(this.drawCommandsVersion) + 1
      * @ignore
      */
     precompileFrameEnd() {
@@ -2150,6 +2154,8 @@ class GraphicsDevice extends EventHandler {
      * Function which executes at the end of the frame. This should not be called manually, as it is
      * handled by the AppBase instance.
      *
+     * @requires Number.isInteger(this.drawCommandsVersion) && Math.abs(this.drawCommandsVersion) <= 1000000000
+     * @ensures this.drawCommandsVersion === old(this.drawCommandsVersion) + 1
      * @ignore
      */
     frameEnd() {

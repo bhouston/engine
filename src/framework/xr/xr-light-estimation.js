@@ -120,7 +120,10 @@ class XrLightEstimation extends EventHandler {
         this._supported = true;
     }
 
-    /** @private */
+    /**
+     * @ensures !this._supported && !this._available && !this._lightProbeRequested && this._lightProbe === null
+     * @private
+     */
     _onSessionEnd() {
         this._supported = false;
         this._available = false;
@@ -187,6 +190,7 @@ class XrLightEstimation extends EventHandler {
 
     /**
      * End estimation of illumination data.
+     * @ensures !this._available && !this._lightProbeRequested && this._lightProbe === null
      */
     end() {
         this._lightProbeRequested = false;

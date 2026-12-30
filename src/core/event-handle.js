@@ -133,6 +133,8 @@ class EventHandle {
      * Mark if event has been removed.
      *
      * @type {boolean}
+     * @ensures implies(value, this._removed)
+     * @ensures implies(!value, this._removed === old(this._removed))
      * @ignore
      * @param {boolean} value - The new value.
      */

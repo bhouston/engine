@@ -420,6 +420,7 @@ class SoundInstance extends EventHandler {
      * Gets whether the instance is currently paused.
      *
      * @type {boolean}
+     * @ensures implies(result, this._state === 1)
      */
     get isPaused() {
         return this._state === STATE_PAUSED;
@@ -429,6 +430,7 @@ class SoundInstance extends EventHandler {
      * Gets whether the instance is currently playing.
      *
      * @type {boolean}
+     * @ensures implies(result, this._state === 0)
      */
     get isPlaying() {
         return this._state === STATE_PLAYING;
@@ -438,6 +440,7 @@ class SoundInstance extends EventHandler {
      * Gets whether the instance is currently stopped.
      *
      * @type {boolean}
+     * @ensures implies(result, this._state === 2)
      */
     get isStopped() {
         return this._state === STATE_STOPPED;

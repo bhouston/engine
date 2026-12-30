@@ -1216,6 +1216,8 @@ export const isIntegerPixelFormat = (format) => {
  *
  * @param {number} format - The pixel format.
  * @returns {boolean} True if the format stores 32-bit floats.
+ * @ensures implies(result, format === PIXELFORMAT_R32F || format === PIXELFORMAT_RG32F || format === PIXELFORMAT_RGB32F || format === PIXELFORMAT_RGBA32F)
+ * @ensures implies(format === PIXELFORMAT_RGBA32F, result)
  * @ignore
  */
 export function isFloat32PixelFormat(format) {

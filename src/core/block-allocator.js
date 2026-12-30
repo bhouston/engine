@@ -222,6 +222,9 @@ class BlockAllocator {
      * from the internally maintained free region count.
      *
      * @type {number}
+     * @ensures implies(this._freeSize === 0, result === 0)
+     * @ensures implies(this._freeSize > 0 && this._freeRegionCount >= 1, 0 <= result && result <= 1)
+     * @ensures implies(this._freeSize > 0 && this._freeRegionCount === 1, result === 0)
      */
     get fragmentation() {
         return this._freeSize > 0 ? 1 - 1 / this._freeRegionCount : 0;

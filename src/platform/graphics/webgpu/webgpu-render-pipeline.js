@@ -57,6 +57,11 @@ const _primitiveTopology = [
 ];
 
 // WebGPU applies a depth bias only to triangles, and requires it to be zero for other topologies
+/**
+ * @param {string} topology - The topology.
+ * @returns {boolean} True for triangles.
+ * @ensures implies(result, topology.startsWith('triangle'))
+ */
 function _usesDepthBias(topology) {
     return topology === 'triangle-list' || topology === 'triangle-strip';
 }

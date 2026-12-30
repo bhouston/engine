@@ -463,6 +463,8 @@ class XrInputSource extends EventHandler {
      *
      * @type {boolean}
      * @param {boolean} value - The new value.
+     * @ensures this._elementInput === value
+     * @ensures implies(!value && old(this._elementInput), this._elementEntity === null)
      */
     set elementInput(value) {
         if (this._elementInput === value) {

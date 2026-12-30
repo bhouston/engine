@@ -24,14 +24,41 @@ let layerCounter = 0;
 const lightKeys = [];
 const _tempMaterials = new Set();
 
+/**
+ * @param {{drawOrder: number}} drawCallA - The first mesh instance.
+ * @param {{drawOrder: number}} drawCallB - The second mesh instance.
+ * @returns {number} The comparison result.
+ * @requires Number.isFinite(drawCallA.drawOrder) && Number.isFinite(drawCallB.drawOrder)
+ * @ensures implies(drawCallA.drawOrder < drawCallB.drawOrder, result < 0)
+ * @ensures implies(drawCallA.drawOrder === drawCallB.drawOrder, result === 0)
+ * @ensures implies(drawCallA.drawOrder > drawCallB.drawOrder, result > 0)
+ */
 function sortManual(drawCallA, drawCallB) {
     return drawCallA.drawOrder - drawCallB.drawOrder;
 }
 
+/**
+ * @param {{_sortKeyDynamic: number}} drawCallA - The first mesh instance.
+ * @param {{_sortKeyDynamic: number}} drawCallB - The second mesh instance.
+ * @returns {number} The comparison result.
+ * @requires Number.isFinite(drawCallA._sortKeyDynamic) && Number.isFinite(drawCallB._sortKeyDynamic)
+ * @ensures implies(drawCallA._sortKeyDynamic > drawCallB._sortKeyDynamic, result < 0)
+ * @ensures implies(drawCallA._sortKeyDynamic === drawCallB._sortKeyDynamic, result === 0)
+ * @ensures implies(drawCallA._sortKeyDynamic < drawCallB._sortKeyDynamic, result > 0)
+ */
 function sortBackToFront(drawCallA, drawCallB) {
     return drawCallB._sortKeyDynamic - drawCallA._sortKeyDynamic;
 }
 
+/**
+ * @param {{_sortKeyDynamic: number}} drawCallA - The first mesh instance.
+ * @param {{_sortKeyDynamic: number}} drawCallB - The second mesh instance.
+ * @returns {number} The comparison result.
+ * @requires Number.isFinite(drawCallA._sortKeyDynamic) && Number.isFinite(drawCallB._sortKeyDynamic)
+ * @ensures implies(drawCallA._sortKeyDynamic < drawCallB._sortKeyDynamic, result < 0)
+ * @ensures implies(drawCallA._sortKeyDynamic === drawCallB._sortKeyDynamic, result === 0)
+ * @ensures implies(drawCallA._sortKeyDynamic > drawCallB._sortKeyDynamic, result > 0)
+ */
 function sortFrontToBack(drawCallA, drawCallB) {
     return drawCallA._sortKeyDynamic - drawCallB._sortKeyDynamic;
 }
@@ -504,6 +531,8 @@ class Layer {
      *
      * @type {boolean}
      * @param {boolean} val - The new value.
+     * @ensures this._clearColorBuffer === val
+     * @ensures this._dirtyComposition === true
      */
     set clearColorBuffer(val) {
         this._clearColorBuffer = val;
@@ -524,6 +553,8 @@ class Layer {
      *
      * @type {boolean}
      * @param {boolean} val - The new value.
+     * @ensures this._clearDepthBuffer === val
+     * @ensures this._dirtyComposition === true
      */
     set clearDepthBuffer(val) {
         this._clearDepthBuffer = val;
@@ -544,6 +575,8 @@ class Layer {
      *
      * @type {boolean}
      * @param {boolean} val - The new value.
+     * @ensures this._clearStencilBuffer === val
+     * @ensures this._dirtyComposition === true
      */
     set clearStencilBuffer(val) {
         this._clearStencilBuffer = val;
@@ -818,6 +851,9 @@ class Layer {
         }
     }
 
+    /**
+     * @ensures this._lightIdHashDirty && this._lightListDirty
+     */
     markLightsDirty() {
         this._lightIdHashDirty = true;
         this._lightListDirty = true;

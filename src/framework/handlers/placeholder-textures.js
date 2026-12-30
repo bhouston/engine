@@ -81,11 +81,25 @@ const encodeRGBE = (linear) => {
 };
 
 // a linear value in the range 0..1 as an sRGB texture stores it, which sampling decodes
+/**
+ * @param {number} c - The linear value.
+ * @returns {number} The sRGB value.
+ * @requires 0 <= c && c <= 1
+ * @ensures implies(c === 0, result === 0)
+ * @ensures implies(c <= 0.0031308, 0 <= result && result <= 0.0405)
+ */
 function linearToSrgb(c) {
     return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
 }
 
 // the linear value of an sRGB-encoded one in the range 0..1, as sampling an sRGB texture decodes it
+/**
+ * @param {number} c - The sRGB value.
+ * @returns {number} The linear value.
+ * @requires 0 <= c && c <= 1
+ * @ensures implies(c === 0, result === 0)
+ * @ensures result >= 0
+ */
 function srgbToLinear(c) {
     return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 }

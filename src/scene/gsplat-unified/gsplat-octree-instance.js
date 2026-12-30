@@ -1292,6 +1292,7 @@ class GSplatOctreeInstance {
      * Consumes and returns whether the active placement set membership changed (add/remove).
      *
      * @returns {boolean} True if placements were added or removed since last call.
+     * @ensures result === old(this.dirtyPlacementSetChanged) && !this.dirtyPlacementSetChanged
      */
     consumePlacementSetChanged() {
         const changed = this.dirtyPlacementSetChanged;
@@ -1333,6 +1334,7 @@ class GSplatOctreeInstance {
      * Returns true if this instance requests LOD re-evaluation and resets the flag.
      *
      * @returns {boolean} True if LOD should be re-evaluated.
+     * @ensures result === old(this.needsLodUpdate) && !this.needsLodUpdate
      */
     consumeNeedsLodUpdate() {
         const v = this.needsLodUpdate;

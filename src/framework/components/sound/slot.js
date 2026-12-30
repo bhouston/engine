@@ -575,6 +575,7 @@ class SoundSlot extends EventHandler {
      *
      * @type {boolean}
      * @param {boolean} value - The new value.
+     * @ensures this._autoPlay === value
      */
     set autoPlay(value) {
         this._autoPlay = !!value;
@@ -728,6 +729,7 @@ class SoundSlot extends EventHandler {
      *
      * @type {boolean}
      * @param {boolean} value - The new value.
+     * @ensures this._overlap === value
      */
     set overlap(value) {
         this._overlap = !!value;

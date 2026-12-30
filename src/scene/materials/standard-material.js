@@ -144,6 +144,11 @@ const _envBoxProperties = [_properties.envBoxMin, _properties.envBoxMax];
 const _propertyList = Object.values(_properties);
 const _propertiesByUniform = new Map(_propertyList.map(property => [property.uniformName, property]));
 
+/**
+ * @param {{r: number, g: number, b: number}} color - The color.
+ * @returns {boolean} True if the color is black.
+ * @ensures result === !(color.r !== 0 || color.g !== 0 || color.b !== 0)
+ */
 function isBlack(color) {
     return color.r === 0 && color.g === 0 && color.b === 0;
 }

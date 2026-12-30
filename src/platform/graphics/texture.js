@@ -1043,6 +1043,8 @@ class Texture {
      * Returns true if this texture is a 2D texture array and false otherwise.
      *
      * @type {boolean}
+     * @ensures implies(this._arrayLength > 0, result)
+     * @ensures implies(this._arrayLength === 0, !result)
      */
     get array() {
         return this._arrayLength > 0;

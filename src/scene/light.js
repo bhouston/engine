@@ -524,6 +524,8 @@ class Light {
      * distance.
      *
      * @type {boolean}
+     * @returns {boolean} The value.
+     * @ensures implies(this._shadowBounds !== null || this._cascadeBlend === 0, !result)
      */
     get usesCascadeBlend() {
         return this._cascadeBlend > 0 && !this._shadowBounds;
@@ -705,6 +707,10 @@ class Light {
         }
     }
 
+    /**
+     * @returns {boolean} The value.
+     * @ensures implies(result, this._castShadows && this._mask !== 0)
+     */
     get castShadows() {
         return this._castShadows && this._mask !== MASK_BAKE && this._mask !== 0;
     }

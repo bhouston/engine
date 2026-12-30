@@ -402,6 +402,8 @@ class ElementComponent extends Component {
 
     /**
      * @type {number}
+     * @returns {number} The value.
+     * @ensures implies(this._margin.x === 0, result === this._localAnchor.x || Number.isNaN(this._localAnchor.x))
      * @private
      */
     get _absLeft() {
@@ -426,6 +428,8 @@ class ElementComponent extends Component {
 
     /**
      * @type {number}
+     * @returns {number} The value.
+     * @ensures implies(this._margin.y === 0, result === this._localAnchor.y || Number.isNaN(this._localAnchor.y))
      * @private
      */
     get _absBottom() {
@@ -434,6 +438,9 @@ class ElementComponent extends Component {
 
     /**
      * @type {boolean}
+     * @returns {boolean} The value.
+     * @ensures implies(this._anchor.x === this._anchor.z && Number.isFinite(this._anchor.x), !result)
+     * @ensures implies(this._anchor.x === 0 && this._anchor.z === 1, result)
      * @private
      */
     get _hasSplitAnchorsX() {
@@ -442,6 +449,9 @@ class ElementComponent extends Component {
 
     /**
      * @type {boolean}
+     * @returns {boolean} The value.
+     * @ensures implies(this._anchor.y === this._anchor.w && Number.isFinite(this._anchor.y), !result)
+     * @ensures implies(this._anchor.y === 0 && this._anchor.w === 1, result)
      * @private
      */
     get _hasSplitAnchorsY() {
@@ -931,6 +941,7 @@ class ElementComponent extends Component {
      * {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @ensures implies(!this._text, result === 0)
      */
     get textWidth() {
         return this._text ? this._text.width : 0;
@@ -941,6 +952,7 @@ class ElementComponent extends Component {
      * {@link ELEMENTTYPE_TEXT} elements.
      *
      * @type {number}
+     * @ensures implies(!this._text, result === 0)
      */
     get textHeight() {
         return this._text ? this._text.height : 0;

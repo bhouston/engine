@@ -1576,14 +1576,29 @@ class TextElement {
         this._renderable?.removeFromLayers();
     }
 
+    /**
+     * @returns {boolean} True if the width decides the font size.
+     * @ensures implies(result, this._autoFitWidth && !this._autoWidth)
+     * @ensures implies(this._autoWidth, !result)
+     */
     _shouldAutoFitWidth() {
         return this._autoFitWidth && !this._autoWidth;
     }
 
+    /**
+     * @returns {boolean} True if the height decides the font size.
+     * @ensures implies(result, this._autoFitHeight && !this._autoHeight)
+     * @ensures implies(this._autoHeight, !result)
+     */
     _shouldAutoFitHeight() {
         return this._autoFitHeight && !this._autoHeight;
     }
 
+    /**
+     * @returns {boolean} True if the size of the element decides the font size.
+     * @ensures implies(this._autoWidth && this._autoHeight, !result)
+     * @ensures implies(this._autoFitWidth && !this._autoWidth, result)
+     */
     _shouldAutoFit() {
         return this._autoFitWidth && !this._autoWidth ||
                this._autoFitHeight && !this._autoHeight;

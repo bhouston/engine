@@ -315,6 +315,15 @@ class UsdzExporter extends CoreExporter {
         return finalData;
     }
 
+    /**
+     * @param {string} category - The folder, or ''.
+     * @param {string} name - The name.
+     * @param {string} ref - The reference.
+     * @param {string} [extension] - The extension.
+     * @returns {{ name: string, fileName: string, refName: string }} The names.
+     * @ensures result.name === name
+     * @ensures result.fileName.endsWith(extension)
+     */
     getFileIds(category, name, ref, extension = 'usda') {
 
         // filename inside the zip archive

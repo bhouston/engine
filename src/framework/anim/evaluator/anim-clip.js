@@ -132,6 +132,11 @@ class AnimClip {
         return this._track.events[this._eventCursor];
     }
 
+    /**
+     * @returns {boolean} The value.
+     * @ensures implies(this._speed >= 0, !result)
+     * @ensures implies(this._speed < 0, result)
+     */
     get isReverse() {
         return this._speed < 0;
     }
@@ -275,11 +280,17 @@ class AnimClip {
         }
     }
 
+    /**
+     * @ensures this._playing && this._time === 0
+     */
     play() {
         this._playing = true;
         this._time = 0;
     }
 
+    /**
+     * @ensures !this._playing && this._time === 0
+     */
     stop() {
         this._playing = false;
         this._time = 0;

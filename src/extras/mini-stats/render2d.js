@@ -186,6 +186,14 @@ class Render2d {
         this.material.destroy();
     }
 
+    /**
+     * @param {number} x - The left edge.
+     * @param {number} y - The bottom edge.
+     * @param {number} w - The width.
+     * @param {number} h - The height.
+     * @ensures Object.is(this.clipLeft, x) && Object.is(this.clipBottom, y)
+     * @ensures implies(w >= 0 && Number.isFinite(x + w), this.clipRight >= this.clipLeft)
+     */
     setClip(x, y, w, h) {
         this.clipLeft = x;
         this.clipBottom = y;

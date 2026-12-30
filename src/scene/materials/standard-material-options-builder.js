@@ -23,6 +23,11 @@ import { _matTex2D } from '../shader-lib/programs/standard.js';
 import { LitMaterialOptionsBuilder } from './lit-material-options-builder.js';
 import { shaderDefsToLightMask } from '../light-mask.js';
 
+/**
+ * @param {{r: number, g: number, b: number}} color - The color.
+ * @returns {boolean} True if the color is not black.
+ * @ensures result === !(color.r === 0 && color.g === 0 && color.b === 0)
+ */
 function notBlack(color) {
     return color.r !== 0 || color.g !== 0 || color.b !== 0;
 }

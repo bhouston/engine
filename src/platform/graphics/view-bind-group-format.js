@@ -23,6 +23,14 @@ class ViewBindGroupFormatCache extends Map {
 
 const _formatCache = new DeviceCache();
 
+/**
+ * @param {{name: string}} a - The first format.
+ * @param {{name: string}} b - The second format.
+ * @returns {number} The comparison result.
+ * @ensures implies(a.name === b.name, result === 0)
+ * @ensures implies(a.name < b.name, result < 0)
+ * @ensures implies(a.name > b.name, result > 0)
+ */
 function byName(a, b) {
     return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
 }

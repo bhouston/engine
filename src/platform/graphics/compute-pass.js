@@ -111,6 +111,9 @@ class ComputePass extends FramePass {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._xrViewIndex === value || Object.is(this._xrViewIndex, value)
+     * @ensures implies(value >= 0, this.perView)
+     * @ensures implies(value < 0, !this.perView)
      */
     set xrViewIndex(value) {
         this._xrViewIndex = value;

@@ -99,6 +99,8 @@ class UniformFormat {
      * True if this is an array of elements (i.e. count > 0)
      *
      * @type {boolean}
+     * @ensures implies(this.count === 0, !result)
+     * @ensures implies(this.count > 0, result)
      */
     get isArrayType() {
         return this.count > 0;

@@ -376,6 +376,9 @@ class Sprite extends EventHandler {
         this.fire('set:meshes');
     }
 
+    /**
+     * @ensures this._updatingProperties && !this._meshesDirty
+     */
     startUpdate() {
         this._updatingProperties = true;
         this._meshesDirty = false;

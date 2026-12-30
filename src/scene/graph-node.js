@@ -398,6 +398,8 @@ class GraphNode extends EventHandler {
      * Gets the enabled state of the GraphNode.
      *
      * @type {boolean}
+     * @ensures implies(!this._enabled, !result)
+     * @ensures implies(!this._enabledInHierarchy, !result)
      */
     get enabled() {
         // make sure to check this._enabled too because if that

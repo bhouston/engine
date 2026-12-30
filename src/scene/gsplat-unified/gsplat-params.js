@@ -460,6 +460,9 @@ class GSplatParams {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._lodBehindPenalty === value || Object.is(this._lodBehindPenalty, value)
+     * @ensures implies(old(this._lodBehindPenalty) !== value, this.dirty === true)
+     * @ensures implies(old(this._lodBehindPenalty) === value, this.dirty === old(this.dirty))
      */
     set lodBehindPenalty(value) {
         if (this._lodBehindPenalty !== value) {
@@ -528,6 +531,9 @@ class GSplatParams {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._lodUnderfillLimit === value || Object.is(this._lodUnderfillLimit, value)
+     * @ensures implies(old(this._lodUnderfillLimit) !== value, this.dirty === true)
+     * @ensures implies(old(this._lodUnderfillLimit) === value, this.dirty === old(this.dirty))
      */
     set lodUnderfillLimit(value) {
         if (this._lodUnderfillLimit !== value) {
@@ -557,6 +563,9 @@ class GSplatParams {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._splatBudget === value || Object.is(this._splatBudget, value)
+     * @ensures implies(old(this._splatBudget) !== value, this.dirty === true)
+     * @ensures implies(old(this._splatBudget) === value, this.dirty === old(this.dirty))
      */
     set splatBudget(value) {
         if (this._splatBudget !== value) {

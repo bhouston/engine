@@ -65,6 +65,8 @@ class AnimTarget {
 
     /**
      * Returns true if this target should use layer blending (transforms and weights).
+     * @ensures implies(this._isTransform || this._isWeight, result)
+     * @ensures implies(!this._isTransform && !this._isWeight, !result)
      */
     get usesLayerBlending() {
         return this._isTransform || this._isWeight;

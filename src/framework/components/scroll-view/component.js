@@ -1141,14 +1141,32 @@ class ScrollViewComponent extends Component {
         return undefined;
     }
 
+    /**
+     * @param {number} orientation - The orientation.
+     * @returns {number} The sign.
+     * @ensures result === 1 || result === -1
+     * @ensures implies(orientation === 0, result === 1)
+     */
     _getSign(orientation) {
         return orientation === ORIENTATION_HORIZONTAL ? 1 : -1;
     }
 
+    /**
+     * @param {number} orientation - The orientation.
+     * @returns {string} The axis.
+     * @ensures result === 'x' || result === 'y'
+     * @ensures implies(orientation === 0, result === 'x')
+     */
     _getAxis(orientation) {
         return orientation === ORIENTATION_HORIZONTAL ? 'x' : 'y';
     }
 
+    /**
+     * @param {number} orientation - The orientation.
+     * @returns {string} The name of the property.
+     * @ensures implies(orientation === 0, result === 'calculatedWidth')
+     * @ensures implies(orientation === 1, result === 'calculatedHeight')
+     */
     _getCalculatedDimension(orientation) {
         return orientation === ORIENTATION_HORIZONTAL ? 'calculatedWidth' : 'calculatedHeight';
     }

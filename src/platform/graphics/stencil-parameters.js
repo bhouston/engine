@@ -78,6 +78,8 @@ class StencilParameters {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._func === value || Object.is(this._func, value)
+     * @ensures this._dirty === true
      */
     set func(value) {
         this._func = value;
@@ -128,6 +130,8 @@ class StencilParameters {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._fail === value || Object.is(this._fail, value)
+     * @ensures this._dirty === true
      */
     set fail(value) {
         this._fail = value;
@@ -148,6 +152,8 @@ class StencilParameters {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._zfail === value || Object.is(this._zfail, value)
+     * @ensures this._dirty === true
      */
     set zfail(value) {
         this._zfail = value;
@@ -169,6 +175,8 @@ class StencilParameters {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._zpass === value || Object.is(this._zpass, value)
+     * @ensures this._dirty === true
      */
     set zpass(value) {
         this._zpass = value;
@@ -189,6 +197,8 @@ class StencilParameters {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._readMask === value || Object.is(this._readMask, value)
+     * @ensures this._dirty === true
      */
     set readMask(value) {
         this._readMask = value;
@@ -209,6 +219,8 @@ class StencilParameters {
      *
      * @type {number}
      * @param {number} value - The new value.
+     * @ensures this._writeMask === value || Object.is(this._writeMask, value)
+     * @ensures this._dirty === true
      */
     set writeMask(value) {
         this._writeMask = value;

@@ -104,10 +104,20 @@ class GlbResources {
     }
 }
 
+/**
+ * @param {string} uri - The URI.
+ * @returns {boolean} True for a data URI.
+ * @ensures implies(result, uri.includes(','))
+ */
 function isDataURI(uri) {
     return /^data:[^\n\r,\u2028\u2029]*,.*$/i.test(uri);
 }
 
+/**
+ * @param {string} uri - The URI.
+ * @returns {string} The MIME type.
+ * @ensures implies(uri === 'data:image/png;base64,AA', result === 'image/png')
+ */
 function getDataURIMimeType(uri) {
     return uri.substring(uri.indexOf(':') + 1, uri.indexOf(';'));
 }

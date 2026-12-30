@@ -59,9 +59,23 @@ const CHANNEL_SWIZZLE = 'xyzw';
 
 const DEFAULT_RANGE = [0, 1];
 
+/**
+ * @param {string} type - The type.
+ * @returns {boolean} True for unsigned integer types.
+ * @ensures implies(result, type.startsWith('u'))
+ * @ensures implies(type === 'uint' || type === 'u8' || type === 'u16', result)
+ * @ensures implies(type.startsWith('unorm'), !result)
+ */
 function isIntegerType(type) {
     return type === 'uint' || (type.startsWith('u') && !type.startsWith('unorm'));
 }
+/**
+ * @param {string} type - The type.
+ * @returns {boolean} True for unorm types.
+ * @ensures implies(result, type.length >= 5)
+ * @ensures implies(type === 'unorm8', result)
+ * @ensures implies(type === 'uint', !result)
+ */
 function isUnormType(type) {
     return type.startsWith('unorm');
 }
@@ -202,6 +216,12 @@ const hasRange = field => isUnormType(field.type);
 const blindRangeParameters = fields => fields.filter(hasRange).map(f => [blindRangeUniform(f), [f.min, f.max]]);
 
 // a float literal both GLSL and WGSL accept
+/**
+ * @param {number} v - The value.
+ * @returns {string} The literal.
+ * @requires Number.isSafeInteger(v)
+ * @ensures result.endsWith('.0')
+ */
 function floatLiteral(v) {
     const s = String(v);
     return /[.e]/i.test(s) ? s : `${s}.0`;

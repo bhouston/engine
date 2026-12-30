@@ -68,11 +68,25 @@ function pascal(name) {
 }
 
 // per-component encode to a u32 cache word
+/**
+ * @param {number} type - The type.
+ * @param {string} expr - The expression.
+ * @returns {string} The expression as an unsigned integer.
+ * @ensures implies(type === TYPE_UINT32, result === expr)
+ * @ensures implies(type !== TYPE_UINT32, result === 'bitcast<u32>(' + expr + ')')
+ */
 function encodeWord(type, expr) {
     return type === TYPE_UINT32 ? expr : `bitcast<u32>(${expr})`;
 }
 
 // per-component decode from a u32 cache word
+/**
+ * @param {number} type - The type.
+ * @param {string} expr - The expression.
+ * @returns {string} The expression in the type.
+ * @ensures implies(type === TYPE_UINT32, result === expr)
+ * @ensures implies(type !== TYPE_UINT32, result !== expr)
+ */
 function decodeWord(type, expr) {
     if (type === TYPE_UINT32) return expr;
     return type === TYPE_INT32 ? `bitcast<i32>(${expr})` : `bitcast<f32>(${expr})`;

@@ -1502,6 +1502,7 @@ class MeshInstance {
      * Gets the number of instances when using hardware instancing to render the mesh.
      *
      * @type {number}
+     * @ensures implies(!this.instancingData, result === 0)
      */
     get instancingCount() {
         return this.instancingData ? this.instancingData.count : 0;

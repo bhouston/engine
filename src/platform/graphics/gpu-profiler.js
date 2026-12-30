@@ -176,6 +176,11 @@ class GpuProfiler {
         return this._renderVersion;
     }
 
+    /**
+     * @ensures this._enabled === this._enableRequest
+     * @ensures implies(old(this._enabled) && !this._enabled, this._frameTime === 0)
+     * @ensures implies(old(this._enabled) === this._enableRequest, Object.is(this._frameTime, old(this._frameTime)))
+     */
     processEnableRequest() {
         if (this._enableRequest !== this._enabled) {
             this._enabled = this._enableRequest;

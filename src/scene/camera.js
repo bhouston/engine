@@ -531,6 +531,12 @@ class Camera {
         return rect.x === 0 && rect.y === 0 && rect.z === 1 && rect.w === 1;
     }
 
+    /**
+     * @param {number} newValue - The new value.
+     * @ensures this._aspectRatio === newValue || Object.is(this._aspectRatio, newValue)
+     * @ensures implies(old(this._aspectRatio) !== newValue, this._projMatDirty === true)
+     * @ensures implies(old(this._aspectRatio) === newValue, this._projMatDirty === old(this._projMatDirty))
+     */
     set aspectRatio(newValue) {
         if (this._aspectRatio !== newValue) {
             this._aspectRatio = newValue;
@@ -553,6 +559,12 @@ class Camera {
         return this._aspectRatio;
     }
 
+    /**
+     * @param {number} newValue - The new value.
+     * @ensures this._aspectRatioMode === newValue || Object.is(this._aspectRatioMode, newValue)
+     * @ensures implies(old(this._aspectRatioMode) !== newValue, this._projMatDirty === true)
+     * @ensures implies(old(this._aspectRatioMode) === newValue, this._projMatDirty === old(this._projMatDirty))
+     */
     set aspectRatioMode(newValue) {
         if (this._aspectRatioMode !== newValue) {
             this._aspectRatioMode = newValue;
@@ -720,6 +732,12 @@ class Camera {
         return this._cullFaces;
     }
 
+    /**
+     * @param {number} newValue - The new value.
+     * @ensures this._farClip === newValue || Object.is(this._farClip, newValue)
+     * @ensures implies(old(this._farClip) !== newValue, this._projMatDirty === true)
+     * @ensures implies(old(this._farClip) === newValue, this._projMatDirty === old(this._projMatDirty))
+     */
     set farClip(newValue) {
         if (this._farClip !== newValue) {
             this._farClip = newValue;
@@ -739,6 +757,12 @@ class Camera {
         return this._flipFaces;
     }
 
+    /**
+     * @param {number} newValue - The new value.
+     * @ensures this._fov === newValue || Object.is(this._fov, newValue)
+     * @ensures implies(old(this._fov) !== newValue, this._projMatDirty === true)
+     * @ensures implies(old(this._fov) === newValue, this._projMatDirty === old(this._projMatDirty))
+     */
     set fov(newValue) {
         if (this._fov !== newValue) {
             this._fov = newValue;
@@ -798,6 +822,12 @@ class Camera {
         return this._reverseZ && this.device.supportsReverseZ && !this.xrActive;
     }
 
+    /**
+     * @param {boolean} newValue - The new value.
+     * @ensures this._horizontalFov === newValue
+     * @ensures implies(old(this._horizontalFov) !== newValue, this._projMatDirty === true)
+     * @ensures implies(old(this._horizontalFov) === newValue, this._projMatDirty === old(this._projMatDirty))
+     */
     set horizontalFov(newValue) {
         if (this._horizontalFov !== newValue) {
             this._horizontalFov = newValue;
@@ -828,6 +858,12 @@ class Camera {
         return this._layersSet;
     }
 
+    /**
+     * @param {number} newValue - The new value.
+     * @ensures this._nearClip === newValue || Object.is(this._nearClip, newValue)
+     * @ensures implies(old(this._nearClip) !== newValue, this._projMatDirty === true)
+     * @ensures implies(old(this._nearClip) === newValue, this._projMatDirty === old(this._projMatDirty))
+     */
     set nearClip(newValue) {
         if (this._nearClip !== newValue) {
             this._nearClip = newValue;
@@ -847,6 +883,12 @@ class Camera {
         return this._node;
     }
 
+    /**
+     * @param {number} newValue - The new value.
+     * @ensures this._orthoHeight === newValue || Object.is(this._orthoHeight, newValue)
+     * @ensures implies(old(this._orthoHeight) !== newValue, this._projMatDirty === true)
+     * @ensures implies(old(this._orthoHeight) === newValue, this._projMatDirty === old(this._projMatDirty))
+     */
     set orthoHeight(newValue) {
         if (this._orthoHeight !== newValue) {
             this._orthoHeight = newValue;
@@ -858,6 +900,12 @@ class Camera {
         return this._orthoHeight;
     }
 
+    /**
+     * @param {number} newValue - The new value.
+     * @ensures this._projection === newValue || Object.is(this._projection, newValue)
+     * @ensures implies(old(this._projection) !== newValue, this._projMatDirty === true)
+     * @ensures implies(old(this._projection) === newValue, this._projMatDirty === old(this._projMatDirty))
+     */
     set projection(newValue) {
         if (this._projection !== newValue) {
             this._projection = newValue;
@@ -968,6 +1016,9 @@ class Camera {
      * True while an XR session owns this camera (equivalent to {@link Camera#xrViews} being set).
      *
      * @type {boolean}
+     * @returns {boolean} The value.
+     * @ensures implies(this._xrViews === null, !result)
+     * @ensures implies(this._xrViews !== null, result)
      */
     get xrActive() {
         return this._xrViews !== null;

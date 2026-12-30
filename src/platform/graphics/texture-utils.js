@@ -21,6 +21,10 @@ class TextureUtils {
      * @param {number} dimension - Texture dimension at level 0.
      * @param {number} mipLevel - Mip level.
      * @returns {number} The dimension of the texture at the specified mip level.
+     * @requires Number.isInteger(dimension) && 1 <= dimension && dimension <= 65536 && Number.isInteger(mipLevel) && 0 <= mipLevel && mipLevel <= 16
+     * @ensures 1 <= result && result <= dimension
+     * @ensures implies(mipLevel === 0, result === dimension)
+     * @ensures implies(dimension === 1024 && mipLevel === 3, result === 128)
      */
     static calcLevelDimension(dimension, mipLevel) {
         return Math.max(dimension >> mipLevel, 1);
@@ -33,6 +37,8 @@ class TextureUtils {
      * @param {number} height - Texture's height.
      * @param {number} [depth] - Texture's depth. Defaults to 1.
      * @returns {number} The number of mip levels required for the texture.
+     * @requires Number.isInteger(width) && 1 <= width && width <= 65536 && Number.isInteger(height) && 1 <= height && height <= 65536 && Number.isInteger(depth) && 1 <= depth && depth <= 65536
+     * @ensures result >= 1
      */
     static calcMipLevelsCount(width, height, depth = 1) {
         return 1 + Math.floor(Math.log2(Math.max(width, height, depth)));

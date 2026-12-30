@@ -1157,6 +1157,10 @@ class ButtonComponent extends Component {
         }
     }
 
+    /**
+     * @returns {string} The state.
+     * @ensures implies(!this.active, result === 'INACTIVE')
+     */
     _determineVisualState() {
         if (!this.active) {
             return VisualState.INACTIVE;

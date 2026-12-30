@@ -374,6 +374,8 @@ class LightingParams {
      * lights are disabled.
      *
      * @type {number}
+     * @ensures implies(!this._areaLightsEnabled, result === 0)
+     * @ensures 0 <= result && result <= 14
      * @ignore
      */
     get areaLightShapes() {

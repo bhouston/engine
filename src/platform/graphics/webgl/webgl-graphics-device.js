@@ -94,6 +94,7 @@ const _clearOptions = {
  *
  * @param {number} format - The pixel format constant.
  * @returns {number} Number of channels (1, 2, or 3), or 0 if format doesn't require RGBA readback.
+ * @ensures 0 <= result && result <= 2
  * @ignore
  */
 function getPixelFormatChannelsForRgbaReadback(format) {

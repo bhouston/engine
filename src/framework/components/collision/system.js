@@ -72,6 +72,10 @@ function getSignedScale(matrix, scale) {
  *
  * @param {Vec3} scale - The local scale.
  * @returns {number} The sign bits.
+ * @ensures 0 <= result && result <= 7
+ * @ensures ((result & 1) !== 0) === (scale.x < 0)
+ * @ensures ((result & 2) !== 0) === (scale.y < 0)
+ * @ensures ((result & 4) !== 0) === (scale.z < 0)
  */
 function scaleSignBits(scale) {
     return (scale.x < 0 ? 1 : 0) | (scale.y < 0 ? 2 : 0) | (scale.z < 0 ? 4 : 0);

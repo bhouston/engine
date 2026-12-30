@@ -130,6 +130,9 @@ function bytesToInt32(r, g, b, a) {
  * @param {number} b - Number to linearly interpolate to.
  * @param {number} alpha - The interpolation factor, clamped to the range 0 to 1.
  * @returns {number} The linear interpolation of two numbers.
+ * @requires Number.isFinite(a) && Number.isFinite(b) && !Number.isNaN(alpha)
+ * @requires Number.isFinite(b - a)
+ * @ensures implies(alpha <= 0, result === a)
  * @example
  * math.lerp(0, 10, 0);   // returns 0
  * math.lerp(0, 10, 0.5); // returns 5
@@ -243,6 +246,8 @@ function nextPowerOfTwo(val) {
  *
  * @param {number} val - The value for which to calculate the nearest power of 2.
  * @returns {number} The nearest power of 2.
+ * @requires val >= 1 && Number.isFinite(val)
+ * @ensures result >= 0
  * @example
  * math.nearestPowerOfTwo(17); // returns 16
  * math.nearestPowerOfTwo(24); // returns 32

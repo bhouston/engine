@@ -14,6 +14,10 @@ class VersionedObject {
         this.version.globalId = idCounter;
     }
 
+    /**
+     * @requires Number.isInteger(this.version.revision) && Math.abs(this.version.revision) <= 1000000000
+     * @ensures this.version.revision === old(this.version.revision) + 1
+     */
     increment() {
         // Increment the revision number
         this.version.revision++;

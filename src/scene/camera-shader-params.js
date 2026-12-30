@@ -174,6 +174,9 @@ class CameraShaderParams {
         return defines;
     }
 
+    /**
+     * @ensures this._definesDirty === true && this._hash === undefined
+     */
     markDirty() {
         this._hash = undefined;
         this._definesDirty = true;

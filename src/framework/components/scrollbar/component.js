@@ -379,18 +379,37 @@ class ScrollbarComponent extends Component {
         return this._scrollValueToHandlePosition(this._value);
     }
 
+    /**
+     * @returns {number} The sign.
+     * @ensures result === 1 || result === -1
+     */
     _getSign() {
         return this._orientation === ORIENTATION_HORIZONTAL ? 1 : -1;
     }
 
+    /**
+     * @returns {string} The name of the property.
+     * @ensures implies(this._orientation === 0, result === 'x')
+     * @ensures implies(this._orientation === 1, result === 'y')
+     */
     _getAxis() {
         return this._orientation === ORIENTATION_HORIZONTAL ? 'x' : 'y';
     }
 
+    /**
+     * @returns {string} The name of the property.
+     * @ensures implies(this._orientation === 0, result === 'width')
+     * @ensures implies(this._orientation === 1, result === 'height')
+     */
     _getDimension() {
         return this._orientation === ORIENTATION_HORIZONTAL ? 'width' : 'height';
     }
 
+    /**
+     * @returns {string} The name of the property.
+     * @ensures implies(this._orientation === 0, result === 'height')
+     * @ensures implies(this._orientation === 1, result === 'width')
+     */
     _getOppositeDimension() {
         return this._orientation === ORIENTATION_HORIZONTAL ? 'height' : 'width';
     }

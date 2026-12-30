@@ -515,6 +515,8 @@ class Compute {
      * @param {number} x - X dimension of the grid of work-groups to dispatch.
      * @param {number} [y] - Y dimension of the grid of work-groups to dispatch.
      * @param {number} [z] - Z dimension of the grid of work-groups to dispatch.
+     * @ensures Object.is(this.countX, x) && Object.is(this.countY, y) && Object.is(this.countZ, z)
+     * @ensures this.indirectSlotIndex === -1 && this.indirectBuffer === null
      */
     setupDispatch(x, y, z) {
         this.countX = x;
