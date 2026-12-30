@@ -20,7 +20,9 @@ import { ShaderChunks } from '../shader-lib/shader-chunks.js';
  * @param {Camera} camera - The camera.
  * @returns {boolean} True if the camera renders the sky.
  */
-const isSkyVisible = camera => camera.skyVisible;
+function isSkyVisible(camera) {
+    return camera.skyVisible;
+}
 
 /**
  * A visual representation of the sky.

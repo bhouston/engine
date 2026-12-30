@@ -15,7 +15,9 @@
  * @returns {boolean} True if the feature is installed.
  * @ignore
  */
-export const hasFeature = (device, name) => device.featureNames.has(name);
+export function hasFeature(device, name) {
+    return device.featureNames.has(name);
+}
 
 /**
  * The name of the shadows feature.

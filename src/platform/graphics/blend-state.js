@@ -51,12 +51,12 @@ function usesSecondarySource(factor) {
 }
 
 // True if any blend factor of the supplied packed state uses the secondary fragment output.
-const stateUsesSecondarySource = state => (
-    usesSecondarySource(get(state, colorSrcFactorShift, factorMask)) ||
-    usesSecondarySource(get(state, colorDstFactorShift, factorMask)) ||
-    usesSecondarySource(get(state, alphaSrcFactorShift, factorMask)) ||
-    usesSecondarySource(get(state, alphaDstFactorShift, factorMask))
-);
+function stateUsesSecondarySource(state) {
+    return usesSecondarySource(get(state, colorSrcFactorShift, factorMask)) ||
+        usesSecondarySource(get(state, colorDstFactorShift, factorMask)) ||
+        usesSecondarySource(get(state, alphaSrcFactorShift, factorMask)) ||
+        usesSecondarySource(get(state, alphaDstFactorShift, factorMask));
+}
 
 /**
  * BlendState is a descriptor that defines how output of fragment shader is written and blended

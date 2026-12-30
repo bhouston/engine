@@ -21,6 +21,18 @@
  */
 class AssetReference {
     /**
+     * @type {number|null}
+     * @private
+     */
+    _id = null;
+
+    /**
+     * @type {string|null}
+     * @private
+     */
+    _url = null;
+
+    /**
      * @type {EventHandle|null}
      * @private
      */
@@ -96,14 +108,14 @@ class AssetReference {
         this._scope = scope;
         this._registry = registry;
 
-        this.id = null;
-        this.url = null;
-        this.asset = null;
-
         this._onAssetLoad = callbacks.load;
         this._onAssetAdd = callbacks.add;
         this._onAssetRemove = callbacks.remove;
         this._onAssetUnload = callbacks.unload;
+
+        this.id = null;
+        this.url = null;
+        this.asset = null;
     }
 
     /**

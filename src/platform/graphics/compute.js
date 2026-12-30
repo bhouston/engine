@@ -63,7 +63,9 @@ const addVariantDefines = (defines, key) => {
  * @param {number} format - The pixel format.
  * @returns {boolean} True when the format is not filterable.
  */
-const isUnfilterable = (device, format) => !device.textureFloatFilterable && isFloat32PixelFormat(format);
+function isUnfilterable(device, format) {
+    return !device.textureFloatFilterable && isFloat32PixelFormat(format);
+}
 
 /**
  * A helper class storing a parameter value.
