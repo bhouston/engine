@@ -60,7 +60,8 @@ const _primitiveTopology = [
 /**
  * @param {string} topology - The topology.
  * @returns {boolean} True for triangles.
- * @ensures implies(result, topology.startsWith('triangle'))
+ * @ensures implies(topology === 'triangle-list' || topology === 'triangle-strip', result)
+ * @ensures implies(!topology.startsWith('triangle'), !result)
  */
 function _usesDepthBias(topology) {
     return topology === 'triangle-list' || topology === 'triangle-strip';

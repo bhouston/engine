@@ -152,6 +152,7 @@ function lerp(a, b, alpha) {
  * @returns {number} The linear interpolation of two numbers.
  * @requires Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(b - a)
  * @ensures implies(alpha === 0, result === a)
+ * @ensures implies(a === 0 && b === 10 && alpha === 1.5, result === 15) && implies(a === 0 && b === 10 && alpha === -0.5, result === -5)
  * @example
  * math.lerpUnclamped(0, 10, -0.5); // returns -5
  * math.lerpUnclamped(0, 10, 0.5);  // returns 5

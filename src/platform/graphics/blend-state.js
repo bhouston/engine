@@ -44,7 +44,8 @@ const maxAttachments = 8;
 /**
  * @param {number} factor - The blend mode.
  * @returns {boolean} True if the mode reads the second source.
- * @ensures implies(result, factor >= BLENDMODE_SRC1_COLOR)
+ * @ensures implies(factor < BLENDMODE_SRC1_COLOR || factor > BLENDMODE_ONE_MINUS_SRC1_ALPHA, !result)
+ * @ensures implies(factor === BLENDMODE_SRC1_COLOR || factor === BLENDMODE_ONE_MINUS_SRC1_ALPHA, result)
  */
 function usesSecondarySource(factor) {
     return factor >= BLENDMODE_SRC1_COLOR && factor <= BLENDMODE_ONE_MINUS_SRC1_ALPHA;

@@ -108,6 +108,8 @@ class GlbResources {
  * @param {string} uri - The URI.
  * @returns {boolean} True for a data URI.
  * @ensures implies(result, uri.includes(','))
+ * @ensures implies(uri === 'data:text/plain,a', result)
+ * @ensures implies(uri === '' || uri === 'model.bin', !result)
  */
 function isDataURI(uri) {
     return /^data:[^\n\r,\u2028\u2029]*,.*$/i.test(uri);

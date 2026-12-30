@@ -68,6 +68,7 @@ class Bundle extends EventHandler {
      * @param {string} url - The original file URL. Make sure you have called decodeURIComponent on
      * the URL first.
      * @returns {boolean} True of false.
+     * @ensures implies(this._index.size === 0, !result)
      */
     has(url) {
         return this._index.has(url);
@@ -86,6 +87,7 @@ class Bundle extends EventHandler {
 
     /**
      * Destroys the bundle.
+     * @ensures this._index.size === 0
      */
     destroy() {
         this._index.clear();

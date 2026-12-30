@@ -8,6 +8,7 @@
  * @param {unknown} value - The value.
  * @returns {boolean} True for a finite number.
  * @ensures implies(result, typeof value === 'number')
+ * @ensures implies(value === 0 || value === 0.5, result)
  */
 const isNumber = value => typeof value === 'number' && Number.isFinite(value);
 

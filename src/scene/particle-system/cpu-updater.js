@@ -40,6 +40,7 @@ function saturate(x) {
  * @returns {number} The remainder, with the sign of the divisor.
  * @requires Number.isFinite(x) && y > 0 && Number.isFinite(y)
  * @ensures implies(x === 0, result === 0)
+ * @ensures implies(x === 5 && y === 3, result === 2) && implies(x === -1 && y === 3, result === 2)
  */
 function glMod(x, y) {
     return x - y * Math.floor(x / y);
