@@ -78,11 +78,11 @@ class FramePassCameraFrame extends FramePass {
 
     prePass = null;
 
-    scenePass;
+    scenePass = null;
 
-    composePass;
+    composePass = null;
 
-    scenePassHalf;
+    scenePassHalf = null;
 
     /** @type {FramePassColorGrab|null} */
     colorGrabPass = null;

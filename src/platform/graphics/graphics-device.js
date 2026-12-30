@@ -286,7 +286,7 @@ class GraphicsDevice extends EventHandler {
      * @ignore
      * @type {boolean}
      */
-    supportsStencil;
+    supportsStencil = false;
 
     /**
      * True while the rendering context is lost.

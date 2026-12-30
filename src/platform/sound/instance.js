@@ -108,6 +108,15 @@ class SoundInstance extends EventHandler {
     source = null;
 
     /**
+     * The panner node of a 3D sound, which {@link SoundInstance3d} creates.
+     *
+     * @type {PannerNode|null}
+     * @protected
+     * @ignore
+     */
+    panner = null;
+
+    /**
      * Create a new SoundInstance instance.
      *
      * @param {SoundManager} manager - The sound manager.

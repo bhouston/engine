@@ -16,6 +16,29 @@ import { AnimTransition } from './anim-transition.js';
  * @import { EventHandler } from '../../../core/event-handler.js'
  */
 
+/**
+ * Returns true if an exit time falls within the current frame.
+ *
+ * @param {number} progressBefore - The progress of the state before the frame.
+ * @param {number} progress - The progress of the state after the frame.
+ * @param {number} exitTime - The exit time.
+ * @param {boolean} loop - True if the state is looping.
+ * @returns {boolean} True if the exit time falls within the frame.
+ */
+function isExitTimeInFrame(progressBefore, progress, exitTime, loop) {
+    // when the exit time is smaller than 1 and the state is looping, we should check for an exit each loop
+    if (exitTime < 1.0 && loop) {
+        progressBefore -= Math.floor(progressBefore);
+        progress -= Math.floor(progress);
+    }
+    // if the delta time is 0 and the progress matches the exit time, the exitTime condition has been met
+    if (progress === progressBefore) {
+        return progress === exitTime;
+    }
+    // otherwise if the delta time is greater than 0, return false if exit time isn't within the frames delta time
+    return exitTime > progressBefore && exitTime <= progress;
+}
+
 // The START and END states play no animation, so they have no timeline to measure the exit time
 // of a transition out of them against.
 function hasTimeline(stateName) {
@@ -435,20 +458,9 @@ class AnimController {
         // when an exit time is present, we should only exit if it falls within the current frame delta time.
         // A transition out of a state without a timeline ignores its exit time, as it could never be met
         if (transition.hasExitTime && hasTimeline(transition.from)) {
-            let progressBefore = this._getActiveStateProgressForTime(this._timeInStateBefore);
-            let progress = this._getActiveStateProgressForTime(this._timeInState);
-            // when the exit time is smaller than 1 and the state is looping, we should check for an exit each loop
-            if (transition.exitTime < 1.0 && this.activeState.loop) {
-                progressBefore -= Math.floor(progressBefore);
-                progress -= Math.floor(progress);
-            }
-            // if the delta time is 0 and the progress matches the exit time, the exitTime condition has been met
-            if (progress === progressBefore) {
-                if (progress !== transition.exitTime) {
-                    return false;
-                }
-            // otherwise if the delta time is greater than 0, return false if exit time isn't within the frames delta time
-            } else if (!(transition.exitTime > progressBefore && transition.exitTime <= progress)) {
+            const progressBefore = this._getActiveStateProgressForTime(this._timeInStateBefore);
+            const progress = this._getActiveStateProgressForTime(this._timeInState);
+            if (!isExitTimeInFrame(progressBefore, progress, transition.exitTime, this.activeState.loop)) {
                 return false;
             }
         }
