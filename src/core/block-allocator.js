@@ -739,7 +739,7 @@ class BlockAllocator {
      * allocated {@link MemBlock}.
      *
      * @param {MemBlock[]} toFree - Blocks to release.
-     * @param {Array<number|MemBlock>} toAllocate - Sizes to allocate. Modified in-place: numbers
+     * @param {Array<number|MemBlock|null>} toAllocate - Sizes to allocate. Modified in-place: numbers
      * are replaced with MemBlock instances.
      * @returns {boolean} True if a full defrag was performed (all existing blocks have new
      * offsets and must be re-rendered), false if only incremental allocations were made.
