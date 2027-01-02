@@ -1,15 +1,14 @@
 # VerifyScript contracts
 
 The JSDoc comments of some functions in `src` contain contracts: `@requires` states what a function
-needs, and `@ensures` states what it guarantees. VerifyScript proves them for all inputs.
-
-Run the check after installing dependencies without lifecycle scripts.
+needs, and `@ensures` states what it guarantees. The check uses the stated preconditions.
 
 ```sh
+npm ci --ignore-scripts
 npm run verify
 ```
 
-Expected result: `437 verified, 0 diagnostics`.
+The batch review verified 383 of the 437 tracked contract proofs. The remaining 54 proofs are still unresolved.
 
 The contracts cover vectors, colors, curves, quaternions, boxes, spheres, planes and rays, texts,
 paths and sorted lists, texture and vertex formats, render states, animation clips and
