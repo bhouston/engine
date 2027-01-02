@@ -102,7 +102,7 @@
     "typedoc-plugin-merge-modules": "7.0.0",
     "typedoc-plugin-missing-exports": "4.1.4",
     "typescript": "6.0.3",
-    "verifyscript": "0.0.24",
+    "verifyscript": "0.0.26",
     "webgpu": "0.6.2"
   },
   "overrides": {
