@@ -8,6 +8,7 @@ import { BlendState } from '../platform/graphics/blend-state.js';
 
 /**
  * @import { Morph } from './morph.js'
+ * @import { Texture } from '../platform/graphics/texture.js'
  * @import { Shader } from '../platform/graphics/shader.js'
  */
 
@@ -135,12 +136,14 @@ class MorphInstance {
         this.rtPositions = null;
 
         this.texturePositions?.destroy();
+        /** @type {Texture|null|undefined} */
         this.texturePositions = null;
 
         this.rtNormals?.destroy();
         this.rtNormals = null;
 
         this.textureNormals?.destroy();
+        /** @type {Texture|null|undefined} */
         this.textureNormals = null;
     }
 
